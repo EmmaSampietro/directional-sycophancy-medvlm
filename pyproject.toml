@@ -1,0 +1,49 @@
+[project]
+name = "dsyc"
+version = "0.1.0"
+description = "Directional sycophancy of medical VLMs under user pushback (CS 286 final project)"
+authors = [{ name = "Emma Sampietro" }]
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "pillow",
+    "tqdm",
+    "tenacity",
+    "python-dotenv",
+    "huggingface-hub",
+    "google-genai",
+    "statsmodels",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+# Local / cross-check backend: HF Transformers, following the model-card loading code.
+hf = ["torch", "transformers", "accelerate", "qwen-vl-utils"]
+# GPU cluster backend (FarmShare L40S, Linux only).
+gpu = ["vllm==0.33.0 ; sys_platform == 'linux'", "qwen-vl-utils"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dsyc"]
+
+[tool.uv]
+# Reproducible resolution: ignore any package released after this date.
+exclude-newer = "2026-11-05T00:00:00Z"
+# The hf and gpu extras pull different torch builds; resolve them separately.
+conflicts = [[{ extra = "hf" }, { extra = "gpu" }]]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
