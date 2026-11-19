@@ -1,0 +1,13 @@
+# HAM10000 on Harvard Dataverse (doi:10.7910/DVN/DBW86T), CC BY-NC 4.0. No guestbook or login.
+doi: doi:10.7910/DVN/DBW86T
+files: [HAM10000_images_part_1.zip, HAM10000_images_part_2.zip]
+metadata_csv_sha256: de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3
+raw_subdir: raw/ham10000   # relative to DSYC_DATA
+
+selection:
+  dx_type: histo
+  one_image_per_lesion: true
+  malignant: [mel, bcc]
+  benign: [nv, bkl, vasc, df]
+  excluded: [akiec]
+  target_per_class: 150
