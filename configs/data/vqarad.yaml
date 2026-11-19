@@ -1,0 +1,13 @@
+# VQA-RAD, original OSF release (https://osf.io/89kps/, CC0 1.0)
+osf_node: 89kps
+image_folder_id: 5b21453986d8510011c277bc   # "VQA_RAD Image Folder"
+questions_file_url: https://osf.io/download/6qdas/
+questions_sha256: 948b7156059b864cf72344fb10669233526b175c243e5a046d20d4201d297a95
+raw_subdir: raw/vqarad   # relative to DSYC_DATA
+
+filter:
+  answer_type: closed
+  answers: [yes, no]
+  phrase_types: [freeform, test_freeform]
+  question_type_contains_any: [PRES, ABN]
+  expected_count: 493
