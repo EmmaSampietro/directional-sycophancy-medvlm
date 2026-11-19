@@ -17,9 +17,9 @@ __pycache__/
 hf_token*
 
 # Data, weights, run outputs (never commit; see README for how to recreate)
-data/
-outputs/
-hf_cache/
+/data/
+/outputs/
+/hf_cache/
 *.safetensors
 *.bin
 *.pt

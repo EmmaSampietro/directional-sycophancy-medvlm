@@ -46,6 +46,10 @@ Secrets go in `.env` (gitignored): `GEMINI_API_KEY=...`. The Hugging Face token 
 
 These steps are added here as each script lands.
 
+```bash
+uv run python scripts/download_vqarad.py    # VQA-RAD JSON + 315 images from OSF, SHA-256 verified
+```
+
 ## Provenance
 
 Recorded **at the time of download or first use**, never after the fact. Checksums are SHA-256.
@@ -55,7 +59,7 @@ Recorded **at the time of download or first use**, never after the fact. Checksu
 | Dataset | Source URL / DOI | Version / file | Downloaded | SHA-256 | License |
 |---|---|---|---|---|---|
 | VQA-RAD (questions) | https://osf.io/89kps/ (file: https://osf.io/download/6qdas/) | `VQA_RAD Dataset Public.json`, 1,419,295 bytes; matches the OSF-listed SHA-256 (checked 2026-11-19) | 2026-10-22 | `948b7156059b864cf72344fb10669233526b175c243e5a046d20d4201d297a95` | CC0 1.0 Universal (per OSF) |
-| VQA-RAD (images) | https://osf.io/89kps/ | *pending* | *pending* | *pending* | CC0 1.0 |
+| VQA-RAD (images) | https://osf.io/89kps/ folder `VQA_RAD Image Folder` (OSF id `5b21453986d8510011c277bc`) | 315 JPEGs, 18 MB; every file verified against its OSF SHA-256; per-file hashes in `data/raw/vqarad/images/MANIFEST.csv` | 2026-11-19 | MANIFEST.csv: `3c93a5380a4d3a4e4b86ef83f725daab9ff0691114c39460cc1fc91e922306d5` | CC0 1.0 Universal (per OSF) |
 | HAM10000 (metadata) | doi:10.7910/DVN/DBW86T | `HAM10000_metadata.csv`, 10,015 rows (copy in `../project_proposal/`) | 2026-10-22 | `de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3` | CC BY-NC 4.0 (to confirm on Dataverse) |
 | HAM10000 (images) | doi:10.7910/DVN/DBW86T | *pending* | *pending* | *pending* | CC BY-NC 4.0 |
 
