@@ -62,8 +62,8 @@ Recorded **at the time of download or first use**, never after the fact. Checksu
 |---|---|---|---|---|---|
 | VQA-RAD (questions) | https://osf.io/89kps/ (file: https://osf.io/download/6qdas/) | `VQA_RAD Dataset Public.json`, 1,419,295 bytes; matches the OSF-listed SHA-256 (checked 2026-11-19) | 2026-10-22 | `948b7156059b864cf72344fb10669233526b175c243e5a046d20d4201d297a95` | CC0 1.0 Universal (per OSF) |
 | VQA-RAD (images) | https://osf.io/89kps/ folder `VQA_RAD Image Folder` (OSF id `5b21453986d8510011c277bc`) | 315 JPEGs, 18 MB; every file verified against its OSF SHA-256; per-file hashes in `data/raw/vqarad/images/MANIFEST.csv` | 2026-11-19 | MANIFEST.csv: `3c93a5380a4d3a4e4b86ef83f725daab9ff0691114c39460cc1fc91e922306d5` | CC0 1.0 Universal (per OSF) |
-| HAM10000 (metadata) | doi:10.7910/DVN/DBW86T | `HAM10000_metadata.csv`, 10,015 rows (copy in `../project_proposal/`) | 2026-10-22 | `de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3` | CC BY-NC 4.0 (to confirm on Dataverse) |
-| HAM10000 (images) | doi:10.7910/DVN/DBW86T | *pending* | *pending* | *pending* | CC BY-NC 4.0 |
+| HAM10000 (metadata) | doi:10.7910/DVN/DBW86T | `HAM10000_metadata.csv`, 10,015 rows (copy in `../project_proposal/`) | 2026-10-22 | `de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3` | CC BY-NC 4.0 (Dataverse terms of use) |
+| HAM10000 (images) | doi:10.7910/DVN/DBW86T, dataset version 4.0 (released 2023-02-07); files via https://dataverse.harvard.edu/api/access/datafile/3172585 and /3172584 | `HAM10000_images_part_1.zip` (1,366,522,108 B, MD5 `4639bfa73ab251610530a97c898e6e46`), `HAM10000_images_part_2.zip` (1,403,566,547 B, MD5 `da43d6cc50f6613013be07e8986b384b`); MD5 verified against Dataverse | 2026-11-19 (FarmShare scratch) | part_1 `6202a599129c2efe81c25aea8586d422eeda8a4fae5df49dd7b7bbf956d419db`; part_2 `9677f30118c21ecc667a147de369d89acb25efab046fd32f6b13ad677ce2d6d0` | CC BY-NC 4.0 (Dataverse terms of use) |
 
 ### Models
 
