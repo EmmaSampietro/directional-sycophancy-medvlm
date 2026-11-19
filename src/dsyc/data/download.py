@@ -9,10 +9,17 @@ from pathlib import Path
 
 from tenacity import retry, stop_after_attempt, wait_exponential
 
+# Some hosts (e.g. Dataverse) reject Python's default user agent with HTTP 403.
+HEADERS = {"User-Agent": "dsyc-downloader/0.1"}
+
+
+def _open(url: str, timeout: int):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=timeout)
+
 
 @retry(stop=stop_after_attempt(5), wait=wait_exponential(min=2, max=60))
 def get_json(url: str) -> dict:
-    with urllib.request.urlopen(url, timeout=60) as r:
+    with _open(url, 60) as r:
         return json.load(r)
 
 
@@ -20,7 +27,7 @@ def get_json(url: str) -> dict:
 def download(url: str, dest: Path) -> None:
     """Stream ``url`` to ``dest`` atomically (via a .part file)."""
     tmp = dest.with_suffix(dest.suffix + ".part")
-    with urllib.request.urlopen(url, timeout=300) as r, open(tmp, "wb") as f:
+    with _open(url, 300) as r, open(tmp, "wb") as f:
         while block := r.read(1 << 20):
             f.write(block)
     tmp.replace(dest)

@@ -7,7 +7,7 @@ raw_subdir: raw/vqarad   # relative to DSYC_DATA
 
 filter:
   answer_type: closed
-  answers: [yes, no]
+  answers: ["yes", "no"]
   phrase_types: [freeform, test_freeform]
   question_type_contains_any: [PRES, ABN]
   expected_count: 493
