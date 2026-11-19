@@ -11,3 +11,4 @@ selection:
   benign: [nv, bkl, vasc, df]
   excluded: [akiec]
   target_per_class: 150
+  benign_strategy: equal_capped   # decided 2026-11-19: vasc 33, df 29, nv 44, bkl 44
