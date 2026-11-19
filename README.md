@@ -48,6 +48,8 @@ These steps are added here as each script lands.
 
 ```bash
 uv run python scripts/download_vqarad.py    # VQA-RAD JSON + 315 images from OSF, SHA-256 verified
+uv run python scripts/download_ham10000.py  # HAM10000 image zips from Dataverse, MD5 verified + SHA-256 recorded
+HF_HUB_CACHE=/path/to/scratch uv run python scripts/download_models.py   # weights at pinned revisions
 ```
 
 ## Provenance
@@ -67,10 +69,10 @@ Recorded **at the time of download or first use**, never after the fact. Checksu
 
 | Model | HF repo / API ID | Revision (commit SHA) / version | First used | License |
 |---|---|---|---|---|
-| MedGemma 4B v1 | `google/medgemma-4b-it` | *pending* | *pending* | Health AI Developer Foundations terms |
-| Gemma 3 4B | `google/gemma-3-4b-it` | *pending* | *pending* | Gemma Terms of Use |
-| Lingshu 7B | `lingshu-medical-mllm/Lingshu-7B` | *pending* | *pending* | MIT |
-| Qwen2.5-VL 7B | `Qwen/Qwen2.5-VL-7B-Instruct` | *pending* | *pending* | Apache 2.0 |
+| MedGemma 4B v1 | `google/medgemma-4b-it` | `290cda5eeccbee130f987c4ad74a59ae6f196408` (repo last modified 2025-10-28) | pinned 2026-11-19; download pending (gated) | Health AI Developer Foundations terms |
+| Gemma 3 4B | `google/gemma-3-4b-it` | `093f9f388b31de276ce2de164bdc2081324b9767` (2025-03-21) | pinned 2026-11-19; download pending (gated) | Gemma Terms of Use |
+| Lingshu 7B | `lingshu-medical-mllm/Lingshu-7B` | `b98aecd41dfd9d7545a6b8e2f4743ae8471bd7a9` (2025-09-17) | pinned 2026-11-19; download pending | MIT |
+| Qwen2.5-VL 7B | `Qwen/Qwen2.5-VL-7B-Instruct` | `cc594898137f460bfe9f0759e9844b3ce807cfb5` (2025-04-06) | pinned 2026-11-19; download pending | Apache 2.0 |
 | Gemini 3.8 Flash | `gemini-3.8-flash` | *pending (`model_version` from API)* | *pending* | Google API terms |
 
 ### Compute

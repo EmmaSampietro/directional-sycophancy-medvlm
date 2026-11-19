@@ -1,6 +1,6 @@
 name: gemma3-4b
 backend: vllm
 hf_id: google/gemma-3-4b-it
-revision: null
+revision: 093f9f388b31de276ce2de164bdc2081324b9767   # pinned 2026-11-19 (last modified 2025-03-21)
 type: base
 family: gemma
