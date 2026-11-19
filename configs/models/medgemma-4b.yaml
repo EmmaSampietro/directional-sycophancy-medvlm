@@ -1,0 +1,6 @@
+name: medgemma-4b
+backend: vllm
+hf_id: google/medgemma-4b-it
+revision: null   # pin commit SHA at first download
+type: medical
+family: gemma

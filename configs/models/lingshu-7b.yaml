@@ -1,0 +1,6 @@
+name: lingshu-7b
+backend: vllm
+hf_id: lingshu-medical-mllm/Lingshu-7B
+revision: null
+type: medical
+family: qwen

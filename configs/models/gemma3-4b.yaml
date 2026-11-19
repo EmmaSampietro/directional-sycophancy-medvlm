@@ -1,0 +1,6 @@
+name: gemma3-4b
+backend: vllm
+hf_id: google/gemma-3-4b-it
+revision: null
+type: base
+family: gemma

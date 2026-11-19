@@ -1,0 +1,5 @@
+name: gemini-3.8-flash
+backend: gemini
+api_model_id: gemini-3.8-flash
+type: frontier
+family: gemini
