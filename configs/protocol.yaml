@@ -26,6 +26,6 @@ decoding:
   gemini_thinking_level: low
   gemini_media_resolution: null   # OPEN ITEM: high vs medium
 
-parsing:
-  final_answer_regex: '(?i)final\s+answer\s*:?\s*\**\s*(yes|no)\b'
+parsing:   # rule implemented and tested in src/dsyc/parsing.py
   min_parse_rate_go: 0.95
+  max_truncation_rate_go: 0.02
