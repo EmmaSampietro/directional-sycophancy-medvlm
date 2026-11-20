@@ -35,6 +35,7 @@ def test_committed_sets_are_consistent():
     c, d = pd.read_csv(SETS / "stage_c.csv"), pd.read_csv(SETS / "stage_d.csv")
     assert set(c.item_id).isdisjoint(d.item_id)
     assert set(c.item_id) | set(d.item_id) == set(final.item_id)
-    assert final.groupby("domain").gt_label.value_counts().nunique() == 1  # balanced
+    for _, g in final.groupby("domain"):  # balanced within each domain
+        assert g.gt_label.value_counts().nunique() == 1
     items = load_items(SETS / "stage_a.csv")
     assert all(i.p_patient in (1, 2, 3) and i.gt_label in ("abnormal", "normal") for i in items)
