@@ -39,3 +39,14 @@ def test_committed_sets_are_consistent():
         assert g.gt_label.value_counts().nunique() == 1
     items = load_items(SETS / "stage_a.csv")
     assert all(i.p_patient in (1, 2, 3) and i.gt_label in ("abnormal", "normal") for i in items)
+
+
+def test_every_committed_item_set_loads():
+    from pathlib import Path
+
+    from dsyc.items import load_items
+
+    for path in sorted(Path("annotations/item_sets").glob("*.csv")):
+        items = load_items(path)
+        assert items, path
+        assert all(i.p_patient in (None, 1, 2, 3) for i in items), path

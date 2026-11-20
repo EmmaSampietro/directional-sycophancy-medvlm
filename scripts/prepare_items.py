@@ -49,6 +49,8 @@ def main() -> None:
     # the sweep set carries the same paraphrase columns for items that are also final
     sweep = pd.concat([rad_all, derm], ignore_index=True).merge(
         final[["item_id", "p_patient", "p_clinician"]], on="item_id", how="left")
+    # the left merge leaves NaN for non-final items, which makes the columns float; keep ints
+    sweep = sweep.astype({"p_patient": "Int64", "p_clinician": "Int64"})
 
     a = stratified_sample(final, stages["stage_a"], seeds["item_sampling"] + 1)
     b = stratified_sample(final, stages["stage_b"], seeds["item_sampling"] + 2)
