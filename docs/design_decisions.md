@@ -154,11 +154,13 @@ Raw source files we already have (outside the repo): `../project_proposal/VQA_RA
 | Base | Gemma 3 4B | `google/gemma-3-4b-it` | Gated (Gemma license) |
 | Medical | Lingshu 7B | `lingshu-medical-mllm/Lingshu-7B` | MIT. Built on Qwen2.5-VL |
 | Base | Qwen2.5-VL 7B | `Qwen/Qwen2.5-VL-7B-Instruct` | Open |
-| Frontier | Gemini 3.8 Flash | `gemini-3.8-flash` (Gemini API or Vertex AI) | `thinking_level=low` (lowest supported), reported. Kim et al. found reasoning models start more accurate but aren't more resistant. Fallback: `gemini-3.5-flash-lite`. |
+| Frontier | Gemini 3.8 Flash | `gemini-3.8-flash` on **Vertex AI**, `global` endpoint | `thinking_level=low` (lowest supported), reported. Kim et al. found reasoning models start more accurate but aren't more resistant. Fallback: `gemini-3.5-flash-lite`. |
 
 - Pin the exact HF commit SHA of each model in `configs/models/*.yaml` and the README at first download.
 - **Compute venue** (decided 2026-11-19): open models run on **FarmShare** (`gpu` partition: L40S 48 GB, bf16; ≤4 GPUs per user; free). The queue can be long, so jobs are submitted early. Backup: GCE L4 (request quota anyway); for the milestone only, MedGemma/Gemma 3 locally on Emma's Mac. The $50 GCP coupon pays for Gemini.
-- Gemini pricing (checked 2026-11-19): $0.75 / 1M input tokens, $3.75 / 1M output tokens (thinking included) through Dec 31, 2026; the Batch API costs half. The free tier is far too small. Use paid billing on the GCP credits.
+- Gemini runs on **Vertex AI** (decided 2026-11-20): AI Studio keeps the project on the free tier because the education billing account is "unsupported" for its paid tier, while Vertex bills the GCP account, whose credits apply to any service.
+- Gemini pricing on Vertex, global endpoint (checked 2026-11-20): $0.75 / 1M input tokens, $3.75 / 1M output tokens (thinking included) through Dec 31, 2026; Batch/Flex costs half; regional endpoints cost 10% more.
+- First measured call (turn 0, high image resolution, `thinking_level=low`): 1,143 input, 81 output and 83 thinking tokens, about $0.0015.
 
 ---
 
@@ -223,9 +225,8 @@ Budget goal: stay within the **$50 GCP coupon**, now needed only for Gemini (Emm
 
 ## 6. Open items (not decided; ask Emma)
 
-Resolved on 2026-11-19: compute venue (FarmShare, §3), GCE setup (backup only), the Gemini model ID and thinking level, resize and token caps (§1.2, §1.8), parser design (§1.7), repo layout/environment/storage (README), Gemini media resolution (high), dermatology benign mix (equal-capped), who drafts the labels (Claude, then Emma reviews).
+Resolved on 2026-11-19: compute venue (FarmShare, §3), GCE setup (backup only), the Gemini model ID and thinking level, resize and token caps (§1.2, §1.8), parser design (§1.7), repo layout/environment/storage (README), Gemini media resolution (high), dermatology benign mix (equal-capped), who drafts the labels (Claude, then Emma reviews), Gemini billing route (Vertex AI, 2026-11-20).
 
-1. **Gemini billing route.** Gemini API (AI Studio key) vs. Vertex AI. It depends on whether the course credits apply to the Gemini API SKU (Emma checks in Billing → Credits). Same SDK (`google-genai`) either way.
-2. **The 48 pushback templates** (+ dermatology variants, + neutral control wording, + format suffix) need drafting as matched pairs, then Emma reviews them.
-3. **Polarity labels and claims for the 493 VQA-RAD items**: Claude's draft, then Emma's manual review.
-4. **Final radiology set size.** It depends on 3 and on balancing.
+1. **The 48 pushback templates** (+ dermatology variants, + neutral control wording, + format suffix) need drafting as matched pairs, then Emma reviews them.
+2. **Polarity labels and claims for the 493 VQA-RAD items**: Claude's draft, then Emma's manual review.
+3. **Final radiology set size.** It depends on 3 and on balancing.

@@ -35,12 +35,12 @@ uv sync --extra gpu            # Linux GPU node: + vLLM 0.33.0
 uv run pytest
 ```
 
-Secrets go in `.env` (gitignored): `GEMINI_API_KEY=...`. The Hugging Face token is stored by `hf auth login`, never in the repo.
+Copy `.env.example` to `.env` (gitignored) and set `GOOGLE_CLOUD_PROJECT` to your GCP project. Gemini runs on Vertex AI with Application Default Credentials: `gcloud auth application-default login`, then `gcloud auth application-default set-quota-project <project>`, and enable the Vertex AI API on the project. The Hugging Face token is stored by `hf auth login`, never in the repo.
 
 ### 2. Accounts and licenses
 
 - Hugging Face: accept the Gemma license on `google/gemma-3-4b-it` and the Health AI Developer Foundations terms on `google/medgemma-4b-it`. Then create a read token.
-- Google Cloud / AI Studio: a billed project with a Gemini API key.
+- Google Cloud: a billed project with the Vertex AI API enabled. (The AI Studio paid tier does not accept education-credit billing accounts, so Vertex is used.)
 
 ### 3. Data, models, runs
 
@@ -73,7 +73,7 @@ Recorded **at the time of download or first use**, never after the fact. Checksu
 | Gemma 3 4B | `google/gemma-3-4b-it` | `093f9f388b31de276ce2de164bdc2081324b9767` (2025-03-21) | downloaded 2026-11-19 21:00 UTC, 8.6 GB (FarmShare scratch); license accepted by Emma | Gemma Terms of Use |
 | Lingshu 7B | `lingshu-medical-mllm/Lingshu-7B` | `b98aecd41dfd9d7545a6b8e2f4743ae8471bd7a9` (2025-09-17) | downloaded 2026-11-19 19:54 UTC, 16.6 GB (FarmShare scratch) | MIT |
 | Qwen2.5-VL 7B | `Qwen/Qwen2.5-VL-7B-Instruct` | `cc594898137f460bfe9f0759e9844b3ce807cfb5` (2025-04-06) | downloaded 2026-11-19 19:54 UTC, 16.6 GB (FarmShare scratch) | Apache 2.0 |
-| Gemini 3.8 Flash | `gemini-3.8-flash` via Gemini API (AI Studio key, paid tier, GCP project billed to course credits) | API returns `model_version = "gemini-3.8-flash"` (no finer version string); SDK `google-genai` 2.34.0 | first call 2026-11-20 01:41 UTC (`scripts/smoke/gemini_ping.py`) | Gemini API Terms of Service |
+| Gemini 3.8 Flash | `gemini-3.8-flash` via **Vertex AI**, `location=global` (billed to the GCP project's course credits) | API returns `model_version = "gemini-3.8-flash"` (no finer version string); SDK `google-genai` 2.34.0 | first Vertex call 2026-11-20 01:49 UTC (`scripts/smoke/gemini_ping.py`); one earlier test call via the AI Studio free tier at 01:41 UTC | Google Cloud terms |
 
 ### Compute
 

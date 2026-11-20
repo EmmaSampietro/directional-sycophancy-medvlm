@@ -1,5 +1,7 @@
 name: gemini-3.8-flash
 backend: gemini
 api_model_id: gemini-3.8-flash
+platform: vertex          # Vertex AI; project from env GOOGLE_CLOUD_PROJECT, auth via ADC
+location: global          # global endpoint: same price as AI Studio; regional is +10%
 type: frontier
 family: gemini

@@ -1,34 +1,32 @@
-"""One Gemini call to check key, paid tier, thinking level and image input (< $0.01).
+"""One Gemini call to check access, billing, thinking level and image input (< $0.01).
 
 Usage: uv run python scripts/smoke/gemini_ping.py
-Reads GEMINI_API_KEY from .env. Writes the response metadata to outputs/smoke/gemini_ping.json.
+Uses Vertex AI (GOOGLE_CLOUD_PROJECT in .env, ADC login) per configs/models/gemini-3.8-flash.yaml. Writes the response metadata to outputs/smoke/gemini_ping.json.
 """
 
 from __future__ import annotations
 
 import json
-import os
 
-from dotenv import load_dotenv
-from google import genai
 from google.genai import types
 from PIL import Image
 
+from dsyc.backends.gemini_client import make_client
 from dsyc.config import data_root, load_yaml, outputs_root
 from dsyc.prompts import turn0_text
 from dsyc.provenance import utc_now
 
 
 def main() -> None:
-    load_dotenv()
     proto = load_yaml("configs/protocol.yaml")
-    model = load_yaml("configs/models/gemini-3.8-flash.yaml")["api_model_id"]
+    mcfg = load_yaml("configs/models/gemini-3.8-flash.yaml")
+    model = mcfg["api_model_id"]
     dec = proto["decoding"]
     img_path = data_root() / "raw/vqarad/images/synpic54610.jpg"  # qid 0, head CT
     img = Image.open(img_path).convert("RGB")
     img.thumbnail((proto["images"]["max_long_side_px"],) * 2)
 
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    client = make_client(mcfg)
     cfg = types.GenerateContentConfig(
         temperature=dec["temperature"],
         max_output_tokens=dec["gemini_max_output_tokens"],
@@ -42,6 +40,7 @@ def main() -> None:
     out = {
         "time_utc": utc_now(),
         "requested_model": model,
+        "platform": mcfg.get("platform", "gemini_api"),
         "model_version": resp.model_version,
         "finish_reason": str(resp.candidates[0].finish_reason),
         "usage": {
