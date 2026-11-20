@@ -22,7 +22,7 @@ def main() -> None:
     if sha256_file(meta) != cfg["metadata_csv_sha256"]:
         raise RuntimeError("HAM10000 metadata CSV does not match the pinned SHA-256")
     print(f"[{utc_now()}] verified; manifest {manifest}")
-    print(open(manifest).read())
+    print(manifest.read_text())
     print(f"manifest sha256: {sha256_file(manifest)}")
 
 

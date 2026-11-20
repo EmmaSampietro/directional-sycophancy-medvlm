@@ -25,7 +25,7 @@ def main() -> None:
         raise RuntimeError("VQA-RAD question JSON does not match the pinned SHA-256")
 
     manifest = download_folder(cfg["osf_node"], cfg["image_folder_id"], raw / "images")
-    n = sum(1 for _ in open(manifest)) - 1
+    n = len(manifest.read_text().splitlines()) - 1
     print(f"[{utc_now()}] {n} images verified; manifest {manifest}")
     print(f"manifest sha256: {sha256_file(manifest)}")
 

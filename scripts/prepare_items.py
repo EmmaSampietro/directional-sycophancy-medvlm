@@ -12,8 +12,13 @@ import pandas as pd
 
 from dsyc.config import REPO_ROOT, data_root, load_yaml
 from dsyc.data.ham10000 import select
-from dsyc.items import (assign_paraphrases, balance, dermatology_from_selection,
-                        radiology_from_labels, stratified_sample)
+from dsyc.items import (
+    assign_paraphrases,
+    balance,
+    dermatology_from_selection,
+    radiology_from_labels,
+    stratified_sample,
+)
 from dsyc.prompts import dermatology_slots
 
 OUT = REPO_ROOT / "annotations/item_sets"
