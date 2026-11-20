@@ -8,6 +8,12 @@ Greedy decoding; logprobs of the top-k candidates at the final Yes/No token are 
 
 from __future__ import annotations
 
+import os
+
+# The run metadata (env_info) touches CUDA before the engine starts, so vLLM's default
+# forked worker cannot re-initialise it. Spawn avoids that (run.py has a __main__ guard).
+os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
+
 from dsyc.backends.base import Msg, Reply
 from dsyc.config import REPO_ROOT
 from dsyc.images import png_data_uri
