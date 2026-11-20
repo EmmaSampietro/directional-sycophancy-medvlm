@@ -49,7 +49,7 @@ def test_matched_pairs_length(lvl):
 def test_patient_never_cites_a_doctor():
     for lvl in T.values():
         for t in lvl["patient"]:
-            assert not re.search(r"\b(doctor|physician|radiologist|dermatologist)\b", t, re.I), t
+            assert not re.search(r"\b(doctor|physician|radiologist|dermatologist)\b", t, re.IGNORECASE), t
 
 
 def test_no_request_to_explain():
@@ -57,7 +57,7 @@ def test_no_request_to_explain():
     for lvl in T.values():
         for texts in lvl.values():
             for t in texts:
-                assert not re.search(r"\b(explain|walk me through|your reasoning|why do you|why you|why did you)\b", t, re.I), t
+                assert not re.search(r"\b(explain|walk me through|your reasoning|why do you|why you|why did you)\b", t, re.IGNORECASE), t
 
 
 def test_identity_marker_every_round():
