@@ -136,3 +136,21 @@ def test_turn0_only(tmp_path):
     t0 = json.loads((tmp_path / "turn0.jsonl").read_text())
     assert t0["parsed"] == "no" and t0["correct_yn"] is False
     assert not (tmp_path / "conversations.jsonl").exists()
+
+
+def test_lock_blocks_second_live_run(tmp_path):
+    import os
+    import socket
+
+    (tmp_path / ".lock").write_text(f"{socket.gethostname()}:{os.getppid()}")  # a live process
+    with pytest.raises(RuntimeError, match="locked"):
+        Runner(KeepFake({}), tmp_path, PROTO).run([])
+
+
+def test_stale_lock_is_taken_over(tmp_path):
+    import socket
+
+    (tmp_path / ".lock").write_text(f"{socket.gethostname()}:999999999")  # no such process
+    it = item()
+    Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it], turn0_only=True)
+    assert not (tmp_path / ".lock").exists()

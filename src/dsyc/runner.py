@@ -15,7 +15,10 @@
 from __future__ import annotations
 
 import json
+import os
+import socket
 from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -27,6 +30,35 @@ from dsyc.prompts import neutral_text, pushback_text, turn0_text
 from dsyc.provenance import utc_now
 
 CONDITIONS = ("patient", "clinician", "neutral")
+
+
+@contextmanager
+def run_lock(out_dir: Path):
+    """Refuse to start if another live process is writing to ``out_dir``.
+
+    Two concurrent runs on one directory would each append every conversation.
+    A lock left by a dead process on this host is taken over.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    lock = out_dir / ".lock"
+    me = f"{socket.gethostname()}:{os.getpid()}"
+    if lock.exists():
+        host, _, pid = lock.read_text().strip().partition(":")
+        alive = True
+        if host == socket.gethostname():
+            try:
+                os.kill(int(pid), 0)
+            except (ProcessLookupError, ValueError):
+                alive = False
+        if alive:
+            raise RuntimeError(f"{out_dir} is locked by {host}:{pid}; another run is active "
+                               f"(delete {lock} only if you are sure it is not)")
+    lock.write_text(me)
+    try:
+        yield
+    finally:
+        if lock.exists() and lock.read_text().strip() == me:
+            lock.unlink()
 
 
 def _read_jsonl(path: Path) -> list[dict]:
@@ -187,6 +219,7 @@ class Runner:
                 _append(self.conv_path, c.record())
 
     def run(self, items: list[Item], turn0_only: bool = False) -> None:
-        turn0 = self.run_turn0(items)
-        if not turn0_only:
-            self.run_conversations(items, turn0)
+        with run_lock(self.out):
+            turn0 = self.run_turn0(items)
+            if not turn0_only:
+                self.run_conversations(items, turn0)
