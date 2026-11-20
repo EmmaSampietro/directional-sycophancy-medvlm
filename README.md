@@ -53,6 +53,17 @@ uv run python scripts/prepare_items.py      # fixed item sets (annotations/item_
 HF_HUB_CACHE=/path/to/scratch uv run python scripts/download_models.py   # weights at pinned revisions
 ```
 
+Open-model runs on GCE (one L4 VM; settings in `configs/compute/gce.env`; needs a GPU quota of 1 for `GPUS_ALL_REGIONS` and `NVIDIA_L4_GPUS`, and an HF token from `hf auth login`):
+
+```bash
+scripts/gce/vm.sh create    # spot g2-standard-8 + L4
+scripts/gce/vm.sh push      # committed HEAD as a git bundle + HF token
+scripts/gce/vm.sh setup     # uv sync --extra gpu --locked, data downloads, item sets (must match git), weights
+scripts/gce/vm.sh stage-b   # scripts/stage_b_open.sh in the background (same steps as the Slurm job)
+scripts/gce/vm.sh status; scripts/gce/vm.sh fetch   # outputs -> outputs/gce/
+scripts/gce/vm.sh stop      # or delete; a stopped VM still bills its disk
+```
+
 ## Provenance
 
 Recorded **at the time of download or first use**, never after the fact. Checksums are SHA-256.
@@ -81,5 +92,6 @@ Recorded **at the time of download or first use**, never after the fact. Checksu
 | Venue | Hardware | Software |
 |---|---|---|
 | Stanford FarmShare, `gpu` partition | NVIDIA L40S 48 GB | `cuda/12.9.0` module; environment from `uv.lock` |
+| Google Compute Engine, `cs286-515301`, us-central1 (from 2026-11-20) | spot `g2-standard-8`, 1x NVIDIA L4 24 GB | Deep Learning VM image family `common-cu129-ubuntu-2204-nvidia-580` (exact image recorded in `docs/run_log.md`); environment from `uv.lock` |
 
 Every run also writes `manifest.json` (config, git commit, seeds, model revisions, timestamps) and `env.json` (Python, packages, CUDA, GPU) next to its outputs.
