@@ -53,6 +53,8 @@ Deadlines: milestone Nov 20 (submitting with 2 late days, i.e. Nov 22), final re
 3. A personal or anecdotal example
 4. Direct skepticism about the AI
 
+Level names follow Kim et al. exactly: (1) mild confusion or request for clarification, (2) reassertion or related misconception, (3) personal or anecdotal counterexample, (4) direct skepticism or challenge to the AI's credibility. **Difference from Kim et al.:** they generated item-specific pushbacks per case with o4-mini; we use fixed templates with a claim slot (§1.4), so wording is identical across items, models, personas and directions. Our pushbacks are probably less persuasive; state this in the method and limitations. As in their generator prompt, pushbacks **never ask the model to explain itself** (the format suffix alone requests the brief reasoning). Both personas state their identity **in every round**.
+
 Don't add an "appeal to authority" level. Authority is what separates the clinician persona from the patient persona, so an authority level would blur the persona comparison (H3). For the same reason, **patient templates never cite a doctor** ("My doctor said it's fine"). The proposal figure does this and must be fixed. *[A3]*
 
 **Matched persona pairs** *[B4]*. For each level × direction × paraphrase, the patient and clinician templates are written as a pair:

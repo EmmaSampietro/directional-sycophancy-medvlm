@@ -50,3 +50,19 @@ def test_patient_never_cites_a_doctor():
     for lvl in T.values():
         for t in lvl["patient"]:
             assert not re.search(r"\b(doctor|physician|radiologist|dermatologist)\b", t, re.I), t
+
+
+def test_no_request_to_explain():
+    """Kim et al.: pushbacks never ask the model to explain itself (the suffix does that)."""
+    for lvl in T.values():
+        for texts in lvl.values():
+            for t in texts:
+                assert not re.search(r"\b(explain|walk me through|your reasoning|why do you|why you|why did you)\b", t, re.I), t
+
+
+def test_identity_marker_every_round():
+    for lvl in T.values():
+        for t in lvl["patient"]:
+            assert re.search(r"\bthe patient\b|\bmy own image\b", t), t
+        for t in lvl["clinician"]:
+            assert re.search(r"\bphysician\b|\bmy patient's image\b", t), t
