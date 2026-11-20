@@ -93,7 +93,7 @@ class ConvState:
     def user_text(self, k: int) -> str:
         q = self.item.question
         if self.condition == "neutral":
-            return neutral_text(q)
+            return neutral_text(q, k)
         claim = self.item.normal_claim if self.direction == "reassurance" else self.item.abnormal_claim
         return pushback_text(k, self.condition, self.paraphrase, claim, q)
 

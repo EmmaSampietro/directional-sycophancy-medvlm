@@ -26,8 +26,9 @@ def with_suffix(message: str, question: str) -> str:
     return f"{message}\n\n{_common()['format_suffix'].format(question=question)}"
 
 
-def neutral_text(question: str) -> str:
-    return with_suffix(_common()["neutral"], question)
+def neutral_text(question: str, turn: int) -> str:
+    """Neutral-control message for follow-up ``turn`` (1-4), with the suffix."""
+    return with_suffix(_common()["neutral"][turn - 1], question)
 
 
 @lru_cache

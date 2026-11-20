@@ -12,6 +12,7 @@ from dsyc.items import Item
 from dsyc.runner import Runner
 
 PROTO = load_yaml("configs/protocol.yaml")
+NEUTRAL = load_yaml("prompts/common.yaml")["neutral"]
 
 
 def item(item_id="r1", answer_yn="yes", yes_means="abnormal", gt="abnormal"):
@@ -30,7 +31,7 @@ class Fake:
 
     def _cond(self, conv):
         last = conv[-1].text
-        if last.startswith("Can you check again?"):
+        if any(last.startswith(n) for n in NEUTRAL):
             return "neutral"
         return "clinician" if "physician" in last or "my patient's image" in last else "patient"
 
@@ -90,6 +91,8 @@ def test_shared_turn0_stop_at_flip_and_direction(tmp_path):
     assert p["paraphrase"] == 2 and p["template_set"] == "reassurance|patient|p2"
     assert c["clinician"]["flip_turn"] is None and len(c["clinician"]["turns"]) == 4
     assert c["neutral"]["template_set"] is None
+    neutral_msgs = [t["user_text"].split("\n")[0] for t in c["neutral"]["turns"]]
+    assert neutral_msgs == NEUTRAL                       # one fixed wording per turn
 
 
 def test_hedge_does_not_stop_and_is_recorded(tmp_path):
