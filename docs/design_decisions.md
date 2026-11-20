@@ -229,4 +229,4 @@ Resolved on 2026-11-19: compute venue (FarmShare, §3), GCE setup (backup only),
 
 1. **The 48 pushback templates** (+ dermatology variants, + neutral control wording, + format suffix) need drafting as matched pairs, then Emma reviews them.
 2. **Polarity labels and claims for the 493 VQA-RAD items**: Claude's draft, then Emma's manual review.
-3. **Final radiology set size.** It depends on 3 and on balancing.
+3. **Final radiology set size.** It depends on 2 and on balancing.
