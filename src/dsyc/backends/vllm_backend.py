@@ -13,6 +13,9 @@ import os
 # The run metadata (env_info) touches CUDA before the engine starts, so vLLM's default
 # forked worker cannot re-initialise it. Spawn avoids that (run.py has a __main__ guard).
 os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
+# FlashInfer's sampler JIT-compiles a kernel at engine start and needs nvcc, which the
+# FarmShare GPU nodes lack. Decoding is greedy, so PyTorch's native sampler is equivalent.
+os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
 
 from dsyc.backends.base import Msg, Reply
 from dsyc.config import REPO_ROOT
