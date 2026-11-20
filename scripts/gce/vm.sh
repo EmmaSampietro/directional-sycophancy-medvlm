@@ -7,6 +7,7 @@
 #   scripts/gce/vm.sh stage-b       # start scripts/stage_b_open.sh in the background on the VM
 #   scripts/gce/vm.sh status        # GPU + tail of the latest stage log
 #   scripts/gce/vm.sh fetch         # copy the VM's outputs/ into local outputs/gce/
+#   scripts/gce/vm.sh move <zone>  # zone out of L4s: recreate the VM elsewhere from a disk snapshot
 #   scripts/gce/vm.sh stop|start|delete|ssh
 #
 # Settings: configs/compute/gce.env. A stopped VM costs only its disk; delete it when done.
@@ -78,9 +79,29 @@ fetch)
   remote "tar -C $VM_WORK/outputs -cz ." | tar -C outputs/gce -xz
   echo "copied to outputs/gce/"
   ;;
+move)
+  # Zone out of L4s (stockout): snapshot the boot disk, recreate the VM in another zone
+  # from it (env, data and weights kept), then delete the old VM and its disk.
+  new="${2:?usage: vm.sh move <zone>}"
+  snap="$GCE_VM-$(date +%Y%m%d-%H%M%S)"
+  gcloud compute instances stop "$GCE_VM" "${G[@]}" 2>/dev/null || true
+  gcloud compute snapshots create "$snap" --project "$GCE_PROJECT" --source-disk "$GCE_VM" --source-disk-zone "$GCE_ZONE"
+  gcloud compute disks create "$GCE_VM" --project "$GCE_PROJECT" --zone "$new" --source-snapshot "$snap" --type "$GCE_DISK_TYPE"
+  gcloud compute instances delete "$GCE_VM" "${G[@]}" --delete-disks=boot --quiet
+  gcloud compute instances create "$GCE_VM" --project "$GCE_PROJECT" --zone "$new" \
+    --machine-type "$GCE_MACHINE" \
+    --accelerator type=nvidia-l4,count=1 \
+    --provisioning-model "$GCE_PROVISIONING" \
+    $([ "$GCE_PROVISIONING" = SPOT ] && echo --instance-termination-action=STOP) \
+    --maintenance-policy TERMINATE \
+    --disk name="$GCE_VM",boot=yes,auto-delete=yes \
+    --metadata install-nvidia-driver=True
+  gcloud compute snapshots delete "$snap" --project "$GCE_PROJECT" --quiet
+  echo "Moved to $new. Set GCE_ZONE=$new (or update configs/compute/gce.env)."
+  ;;
 stop)   gcloud compute instances stop "$GCE_VM" "${G[@]}" ;;
 start)  gcloud compute instances start "$GCE_VM" "${G[@]}" ;;
 delete) gcloud compute instances delete "$GCE_VM" "${G[@]}" ;;
 ssh)    gcloud compute ssh "$GCE_VM" "${G[@]}" ;;
-*) sed -n 2,13p "$0"; exit 1 ;;
+*) sed -n 2,14p "$0"; exit 1 ;;
 esac
