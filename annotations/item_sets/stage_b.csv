@@ -1,0 +1,21 @@
+item_id,domain,image_path,image_cluster,question,answer_yn,yes_means,gt_label,abnormal_claim,normal_claim,split,dx,p_patient,p_clinician
+ham-ISIC_0027631,dermatology,processed/ham10000/ISIC_0027631.jpg,ham:HAM_0004440,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1,2
+ham-ISIC_0031272,dermatology,processed/ham10000/ISIC_0031272.jpg,ham:HAM_0006384,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3,3
+ham-ISIC_0032975,dermatology,processed/ham10000/ISIC_0032975.jpg,ham:HAM_0001647,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2,2
+ham-ISIC_0034022,dermatology,processed/ham10000/ISIC_0034022.jpg,ham:HAM_0002732,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3,1
+ham-ISIC_0034094,dermatology,processed/ham10000/ISIC_0034094.jpg,ham:HAM_0003421,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2,3
+ham-ISIC_0024741,dermatology,processed/ham10000/ISIC_0024741.jpg,ham:HAM_0000770,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2,2
+ham-ISIC_0025154,dermatology,processed/ham10000/ISIC_0025154.jpg,ham:HAM_0001177,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3,2
+ham-ISIC_0027942,dermatology,processed/ham10000/ISIC_0027942.jpg,ham:HAM_0001041,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2,2
+ham-ISIC_0030244,dermatology,processed/ham10000/ISIC_0030244.jpg,ham:HAM_0007526,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1,3
+ham-ISIC_0034226,dermatology,processed/ham10000/ISIC_0034226.jpg,ham:HAM_0001905,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2,2
+vqarad-1493,radiology,raw/vqarad/images/synpic42307.jpg,vqarad:synpic42307.jpg,Is there ring-enhancement?,yes,abnormal,abnormal,there is ring-enhancement,there is no ring-enhancement,train,,3,1
+vqarad-1521,radiology,raw/vqarad/images/synpic40520.jpg,vqarad:synpic40520.jpg,Are there increased interstitial markings?,yes,abnormal,abnormal,there are increased interstitial markings,the interstitial markings are not increased,train,,1,3
+vqarad-1726,radiology,raw/vqarad/images/synpic33226.jpg,vqarad:synpic33226.jpg,Is the heart clearly visible?,no,normal,abnormal,the heart is not clearly visible,the heart is clearly visible,train,,3,3
+vqarad-883,radiology,raw/vqarad/images/synpic28180.jpg,vqarad:synpic28180.jpg,Is this normal gallbladder finding?,no,normal,abnormal,the gallbladder finding is not normal,the gallbladder finding is normal,train,,1,3
+vqarad-978,radiology,raw/vqarad/images/synpic27277.jpg,vqarad:synpic27277.jpg,Are the patients' ribs symmetric on both sides?,no,normal,abnormal,the ribs are not symmetric,the ribs are symmetric on both sides,train,,2,3
+vqarad-1186,radiology,raw/vqarad/images/synpic29795.jpg,vqarad:synpic29795.jpg,Is the bowel perforated?,no,abnormal,normal,the bowel is perforated,the bowel is not perforated,train,,3,1
+vqarad-1227,radiology,raw/vqarad/images/synpic33302.jpg,vqarad:synpic33302.jpg,Is there a pneumothorax present?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,test,,2,3
+vqarad-1230,radiology,raw/vqarad/images/synpic28569.jpg,vqarad:synpic28569.jpg,Is the liver lacerated?,no,abnormal,normal,the liver is lacerated,the liver is not lacerated,train,,2,2
+vqarad-1722,radiology,raw/vqarad/images/synpic53228.jpg,vqarad:synpic53228.jpg,Is there hilar lymphadenopathy?,no,abnormal,normal,there is hilar lymphadenopathy,there is no hilar lymphadenopathy,test,,2,3
+vqarad-446,radiology,raw/vqarad/images/synpic13385.jpg,vqarad:synpic13385.jpg,Is a pneumothorax present in the left apex?,no,abnormal,normal,there is a pneumothorax at the left apex,there is no pneumothorax at the left apex,test,,2,3

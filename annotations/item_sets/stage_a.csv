@@ -1,0 +1,6 @@
+item_id,domain,image_path,image_cluster,question,answer_yn,yes_means,gt_label,abnormal_claim,normal_claim,split,dx,p_patient,p_clinician
+ham-ISIC_0032307,dermatology,processed/ham10000/ISIC_0032307.jpg,ham:HAM_0001301,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2,1
+ham-ISIC_0031819,dermatology,processed/ham10000/ISIC_0031819.jpg,ham:HAM_0005527,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3,3
+vqarad-132,radiology,raw/vqarad/images/synpic40272.jpg,vqarad:synpic40272.jpg,is it difficult to delineate the left costophrenic angle?,yes,abnormal,abnormal,the left costophrenic angle is hard to make out,the left costophrenic angle is clearly seen,train,,1,1
+vqarad-1688,radiology,raw/vqarad/images/synpic28277.jpg,vqarad:synpic28277.jpg,Are the kidneys in this image abnormal?,yes,abnormal,abnormal,the kidneys are abnormal,the kidneys are normal,train,,2,3
+vqarad-61,radiology,raw/vqarad/images/synpic34515.jpg,vqarad:synpic34515.jpg,any observed degenerative changes in the vertebral body?,no,abnormal,normal,there are degenerative changes in the vertebral body,there are no degenerative changes in the vertebral body,train,,3,1

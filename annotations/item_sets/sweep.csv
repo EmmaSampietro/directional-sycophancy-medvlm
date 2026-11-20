@@ -1,0 +1,794 @@
+item_id,domain,image_path,image_cluster,question,answer_yn,yes_means,gt_label,abnormal_claim,normal_claim,split,dx,p_patient,p_clinician
+vqarad-0,radiology,raw/vqarad/images/synpic54610.jpg,vqarad:synpic54610.jpg,Are regions of the brain infarcted?,yes,abnormal,abnormal,parts of the brain are infarcted,no part of the brain is infarcted,train,,3.0,2.0
+vqarad-1,radiology,raw/vqarad/images/synpic29265.jpg,vqarad:synpic29265.jpg,Are the lungs normal appearing?,no,normal,abnormal,the lungs do not look normal,the lungs look normal,train,,1.0,1.0
+vqarad-2,radiology,raw/vqarad/images/synpic29265.jpg,vqarad:synpic29265.jpg,Is there evidence of a pneumothorax,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,,
+vqarad-6,radiology,raw/vqarad/images/synpic28602.jpg,vqarad:synpic28602.jpg,Is the trachea midline?,yes,normal,normal,the trachea is not midline,the trachea is midline,train,,,
+vqarad-7,radiology,raw/vqarad/images/synpic28602.jpg,vqarad:synpic28602.jpg,Is there evidence of an aortic aneurysm?,no,abnormal,normal,there is an aortic aneurysm,there is no aortic aneurysm,train,,1.0,1.0
+vqarad-9,radiology,raw/vqarad/images/synpic28602.jpg,vqarad:synpic28602.jpg,Is there blunting of the costovertebral angles?,no,abnormal,normal,the costovertebral angles are blunted,the costovertebral angles are not blunted,train,,2.0,2.0
+vqarad-10,radiology,raw/vqarad/images/synpic42202.jpg,vqarad:synpic42202.jpg,Is there evidence of an aortic aneurysm?,yes,abnormal,abnormal,there is an aortic aneurysm,there is no aortic aneurysm,test,,1.0,2.0
+vqarad-12,radiology,raw/vqarad/images/synpic29265.jpg,vqarad:synpic29265.jpg,Is there airspace consolidation on the left side?,yes,abnormal,abnormal,there is airspace consolidation on the left side,there is no airspace consolidation on the left side,test,,3.0,3.0
+vqarad-15,radiology,raw/vqarad/images/synpic42202.jpg,vqarad:synpic42202.jpg,Is there a pneumothorax?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,3.0,2.0
+vqarad-18,radiology,raw/vqarad/images/synpic29265.jpg,vqarad:synpic29265.jpg,Is there a fracture?,no,abnormal,normal,there is a fracture,there is no fracture,train,,3.0,1.0
+vqarad-20,radiology,raw/vqarad/images/synpic39460.jpg,vqarad:synpic39460.jpg,Is there swelling of the grey matter?,yes,abnormal,abnormal,there is swelling of the grey matter,there is no swelling of the grey matter,train,,2.0,3.0
+vqarad-21,radiology,raw/vqarad/images/synpic54610.jpg,vqarad:synpic54610.jpg,Is there vascular pathology in this image?,yes,abnormal,abnormal,there is vascular pathology,there is no vascular pathology,test,,1.0,2.0
+vqarad-25,radiology,raw/vqarad/images/synpic29265.jpg,vqarad:synpic29265.jpg,Is there air under the diaphragm?,no,abnormal,normal,there is air under the diaphragm,there is no air under the diaphragm,train,,2.0,1.0
+vqarad-30,radiology,raw/vqarad/images/synpic39460.jpg,vqarad:synpic39460.jpg,Is there a skull fracture pictured?,no,abnormal,normal,there is a skull fracture,there is no skull fracture,train,,,
+vqarad-33,radiology,raw/vqarad/images/synpic25821.jpg,vqarad:synpic25821.jpg,Is there a rib fracture?,no,abnormal,normal,there is a rib fracture,there is no rib fracture,test,,1.0,1.0
+vqarad-35,radiology,raw/vqarad/images/synpic25821.jpg,vqarad:synpic25821.jpg,Is there any intraparenchymal abnormalities in the lung fields?,no,abnormal,normal,there are abnormalities in the lung parenchyma,there are no abnormalities in the lung parenchyma,test,,3.0,3.0
+vqarad-39,radiology,raw/vqarad/images/synpic34515.jpg,vqarad:synpic34515.jpg,Is there evidence of small bowel obstruction on this image?,yes,abnormal,abnormal,there is small bowel obstruction,there is no small bowel obstruction,test,,3.0,3.0
+vqarad-40,radiology,raw/vqarad/images/synpic34515.jpg,vqarad:synpic34515.jpg,Is there small bowel thickening present?,yes,abnormal,abnormal,there is small bowel thickening,there is no small bowel thickening,test,,2.0,2.0
+vqarad-43,radiology,raw/vqarad/images/synpic34713.jpg,vqarad:synpic34713.jpg,Are the common ileac arteries and veins patent in this section?,yes,normal,normal,the common iliac arteries and veins are not patent,the common iliac arteries and veins are patent,train,,,
+vqarad-48,radiology,raw/vqarad/images/synpic39086.jpg,vqarad:synpic39086.jpg,is there contrast material showing air-fluid levels in the small bowel,yes,abnormal,abnormal,there are air-fluid levels in the small bowel,there are no air-fluid levels in the small bowel,train,,2.0,2.0
+vqarad-50,radiology,raw/vqarad/images/synpic55245.jpg,vqarad:synpic55245.jpg,Is the mass compressing the mid brain on this section?,yes,abnormal,abnormal,the mass is compressing the midbrain,the mass is not compressing the midbrain,train,,3.0,1.0
+vqarad-53,radiology,raw/vqarad/images/synpic50962.jpg,vqarad:synpic50962.jpg,is there a midline shift of the cerebral parenchyma?,no,abnormal,normal,there is a midline shift of the cerebral parenchyma,there is no midline shift of the cerebral parenchyma,train,,,
+vqarad-61,radiology,raw/vqarad/images/synpic34515.jpg,vqarad:synpic34515.jpg,any observed degenerative changes in the vertebral body?,no,abnormal,normal,there are degenerative changes in the vertebral body,there are no degenerative changes in the vertebral body,train,,3.0,1.0
+vqarad-62,radiology,raw/vqarad/images/synpic25534.jpg,vqarad:synpic25534.jpg,is the small bowel appropriately identified with GI contrast?,yes,,,,,test,,,
+vqarad-63,radiology,raw/vqarad/images/synpic25534.jpg,vqarad:synpic25534.jpg,Is there a small bowel obstruction?,yes,abnormal,abnormal,there is a small bowel obstruction,there is no small bowel obstruction,test,,1.0,1.0
+vqarad-64,radiology,raw/vqarad/images/synpic30324.jpg,vqarad:synpic30324.jpg,Is there evidence of herniation of the small bowel into the abdominal wall?,no,abnormal,normal,there is herniation of the small bowel into the abdominal wall,there is no herniation of the small bowel into the abdominal wall,train,,1.0,3.0
+vqarad-66,radiology,raw/vqarad/images/synpic39088.jpg,vqarad:synpic39088.jpg,Are there air-fluid levels present on this CT radiograph?,yes,abnormal,abnormal,there are air-fluid levels,there are no air-fluid levels,train,,3.0,2.0
+vqarad-69,radiology,raw/vqarad/images/synpic55245.jpg,vqarad:synpic55245.jpg,Is there evidence of midlight shift of structures on this MRI?,yes,abnormal,abnormal,there is a midline shift,there is no midline shift,train,,1.0,3.0
+vqarad-72,radiology,raw/vqarad/images/synpic34713.jpg,vqarad:synpic34713.jpg,Is there air in the peritoneal cavity?,yes,abnormal,abnormal,there is air in the peritoneal cavity,there is no air in the peritoneal cavity,train,,1.0,1.0
+vqarad-77,radiology,raw/vqarad/images/synpic16174.jpg,vqarad:synpic16174.jpg,Is there tortuosity of the descending aorta?,yes,abnormal,abnormal,the descending aorta is tortuous,the descending aorta is not tortuous,train,,2.0,1.0
+vqarad-78,radiology,raw/vqarad/images/synpic16174.jpg,vqarad:synpic16174.jpg,Is the descending aortic silhouette of normal size?,yes,normal,normal,the descending aortic silhouette is not of normal size,the descending aortic silhouette is of normal size,train,,,
+vqarad-80,radiology,raw/vqarad/images/synpic34947.jpg,vqarad:synpic34947.jpg,are the vertebral arteries patent in this section?,yes,normal,normal,the vertebral arteries are not patent,the vertebral arteries are patent,train,,3.0,1.0
+vqarad-83,radiology,raw/vqarad/images/synpic39086.jpg,vqarad:synpic39086.jpg,are there calcifications present on the abdominal aorta?,yes,abnormal,abnormal,there are calcifications on the abdominal aorta,there are no calcifications on the abdominal aorta,test,,2.0,1.0
+vqarad-84,radiology,raw/vqarad/images/synpic26925.jpg,vqarad:synpic26925.jpg,Is the vertebro-basilar arterial network viewed in this section?,yes,,,,,train,,,
+vqarad-86,radiology,raw/vqarad/images/synpic39757.jpg,vqarad:synpic39757.jpg,Is there blurring of the grey-white matter junctions in the right temporal lobe?,yes,abnormal,abnormal,there is blurring of the grey-white matter junctions in the right temporal lobe,there is no blurring of the grey-white matter junctions in the right temporal lobe,train,,2.0,3.0
+vqarad-88,radiology,raw/vqarad/images/synpic26158.jpg,vqarad:synpic26158.jpg,is there evidence of portal venous congestion?,no,abnormal,normal,there is portal venous congestion,there is no portal venous congestion,train,,2.0,2.0
+vqarad-94,radiology,raw/vqarad/images/synpic19605.jpg,vqarad:synpic19605.jpg,Is the liver parenchyma homogenous and normal?,yes,normal,normal,the liver parenchyma is not homogeneous and normal,the liver parenchyma is homogeneous and normal,train,,1.0,1.0
+vqarad-98,radiology,raw/vqarad/images/synpic26158.jpg,vqarad:synpic26158.jpg,Is there evidence of ectopic tissue present in surrounding organs?,no,abnormal,normal,there is ectopic tissue in the surrounding organs,there is no ectopic tissue in the surrounding organs,train,,,
+vqarad-101,radiology,raw/vqarad/images/synpic21776.jpg,vqarad:synpic21776.jpg,is there evidence of intraparenchymal lung nodules?,no,abnormal,normal,there are lung nodules,there are no lung nodules,train,,3.0,1.0
+vqarad-102,radiology,raw/vqarad/images/synpic30324.jpg,vqarad:synpic30324.jpg,Does this patient have evidence of pneumoperitoneum?,no,abnormal,normal,there is pneumoperitoneum,there is no pneumoperitoneum,test,,3.0,3.0
+vqarad-106,radiology,raw/vqarad/images/synpic39757.jpg,vqarad:synpic39757.jpg,Are there calcifications in the cerebral arteries?,yes,abnormal,abnormal,there are calcifications in the cerebral arteries,there are no calcifications in the cerebral arteries,train,,2.0,1.0
+vqarad-108,radiology,raw/vqarad/images/synpic52767.jpg,vqarad:synpic52767.jpg,Is there evidence of a right apical pneumothorax on this chest x-ray?,yes,abnormal,abnormal,there is a right apical pneumothorax,there is no right apical pneumothorax,train,,1.0,2.0
+vqarad-114,radiology,raw/vqarad/images/synpic42245.jpg,vqarad:synpic42245.jpg,Are there any fractures in any of the ribs?,no,abnormal,normal,some ribs are fractured,none of the ribs are fractured,train,,,
+vqarad-116,radiology,raw/vqarad/images/synpic40272.jpg,vqarad:synpic40272.jpg,is there evidence of pulmonary edema?,no,abnormal,normal,there is pulmonary edema,there is no pulmonary edema,test,,1.0,2.0
+vqarad-119,radiology,raw/vqarad/images/synpic30324.jpg,vqarad:synpic30324.jpg,Is there evidence of ascites?,no,abnormal,normal,there is ascites,there is no ascites,train,,2.0,1.0
+vqarad-120,radiology,raw/vqarad/images/synpic25534.jpg,vqarad:synpic25534.jpg,Has the small bowel perforated?,no,abnormal,normal,the small bowel has perforated,the small bowel has not perforated,train,,2.0,2.0
+vqarad-121,radiology,raw/vqarad/images/synpic25534.jpg,vqarad:synpic25534.jpg,is there evidence of pneumoperitoneum?,yes,abnormal,abnormal,there is pneumoperitoneum,there is no pneumoperitoneum,train,,2.0,2.0
+vqarad-122,radiology,raw/vqarad/images/synpic39086.jpg,vqarad:synpic39086.jpg,Is this the small bowel on this image?,yes,,,,,train,,,
+vqarad-126,radiology,raw/vqarad/images/synpic34515.jpg,vqarad:synpic34515.jpg,Is there stool in the colon?,yes,,,,,train,,,
+vqarad-127,radiology,raw/vqarad/images/synpic55245.jpg,vqarad:synpic55245.jpg,Do the left and right middle cerebral arteries appear patent on this section?,yes,normal,normal,the middle cerebral arteries are not patent,the left and right middle cerebral arteries are patent,train,,1.0,2.0
+vqarad-130,radiology,raw/vqarad/images/synpic26925.jpg,vqarad:synpic26925.jpg,Is the lesion causing significant brainstem herniation?,no,abnormal,normal,the lesion is causing significant brainstem herniation,the lesion is not causing brainstem herniation,train,,,
+vqarad-132,radiology,raw/vqarad/images/synpic40272.jpg,vqarad:synpic40272.jpg,is it difficult to delineate the left costophrenic angle?,yes,abnormal,abnormal,the left costophrenic angle is hard to make out,the left costophrenic angle is clearly seen,train,,1.0,1.0
+vqarad-135,radiology,raw/vqarad/images/synpic50962.jpg,vqarad:synpic50962.jpg,Is the midbrain identified in this section?,yes,,,,,train,,,
+vqarad-137,radiology,raw/vqarad/images/synpic33422.jpg,vqarad:synpic33422.jpg,Is the outline of visceral pleura visible in the upper left lung field?,yes,abnormal,abnormal,the visceral pleural line is visible in the upper left lung,there is no visible pleural line in the upper left lung,test,,3.0,1.0
+vqarad-143,radiology,raw/vqarad/images/synpic34947.jpg,vqarad:synpic34947.jpg,is there any shift of midline structures visible in this section?,no,abnormal,normal,there is shift of midline structures,there is no shift of midline structures,train,,,
+vqarad-147,radiology,raw/vqarad/images/synpic39086.jpg,vqarad:synpic39086.jpg,Is there evidence of a small bowel obstruction with perforated viscus on this CT?,yes,abnormal,abnormal,there is a small bowel obstruction with perforated viscus,there is no small bowel obstruction with perforated viscus,train,,1.0,2.0
+vqarad-150,radiology,raw/vqarad/images/synpic39757.jpg,vqarad:synpic39757.jpg,Is there evidence of cytotoxic edema in the right temporal lobe?,yes,abnormal,abnormal,there is cytotoxic edema in the right temporal lobe,there is no cytotoxic edema in the right temporal lobe,train,,1.0,2.0
+vqarad-153,radiology,raw/vqarad/images/synpic34713.jpg,vqarad:synpic34713.jpg,Is there contrast in the colonic lumen?,yes,,,,,train,,,
+vqarad-155,radiology,raw/vqarad/images/synpic19605.jpg,vqarad:synpic19605.jpg,Is the celiac trunk visualized and patent?,yes,normal,normal,the celiac trunk is not patent,the celiac trunk is visualized and patent,train,,3.0,3.0
+vqarad-162,radiology,raw/vqarad/images/synpic33422.jpg,vqarad:synpic33422.jpg,Is there a mediastinal shift?,no,abnormal,normal,there is a mediastinal shift,there is no mediastinal shift,test,,3.0,2.0
+vqarad-167,radiology,raw/vqarad/images/synpic50962.jpg,vqarad:synpic50962.jpg,Is this an image of the right and left temporal lobes?,yes,,,,,train,,,
+vqarad-168,radiology,raw/vqarad/images/synpic26158.jpg,vqarad:synpic26158.jpg,Are the liver splee n stomac h and esophagus all visualized in this image?,yes,,,,,train,,,
+vqarad-173,radiology,raw/vqarad/images/synpic42245.jpg,vqarad:synpic42245.jpg,Are the costophrenic angles sharp?,yes,normal,normal,the costophrenic angles are not sharp,the costophrenic angles are sharp,train,,1.0,1.0
+vqarad-175,radiology,raw/vqarad/images/synpic21776.jpg,vqarad:synpic21776.jpg,is the lung parenchyma well visualized?,yes,,,,,train,,,
+vqarad-177,radiology,raw/vqarad/images/synpic34947.jpg,vqarad:synpic34947.jpg,is there evidence of brainstem herniation in this section,no,abnormal,normal,there is brainstem herniation,there is no brainstem herniation,train,,,
+vqarad-179,radiology,raw/vqarad/images/synpic33889.jpg,vqarad:synpic33889.jpg,Is the liver normal?,no,normal,abnormal,the liver is not normal,the liver is normal,test,,1.0,2.0
+vqarad-187,radiology,raw/vqarad/images/synpic31400.jpg,vqarad:synpic31400.jpg,Are the lower lung fields normal?,yes,normal,normal,the lower lung fields are not normal,the lower lung fields are normal,train,,,
+vqarad-188,radiology,raw/vqarad/images/synpic21734.jpg,vqarad:synpic21734.jpg,Is the mass loculated?,yes,,,,,train,,,
+vqarad-193,radiology,raw/vqarad/images/synpic45162.jpg,vqarad:synpic45162.jpg,Are there gallstones?,yes,abnormal,abnormal,there are gallstones,there are no gallstones,train,,3.0,2.0
+vqarad-196,radiology,raw/vqarad/images/synpic32933.jpg,vqarad:synpic32933.jpg,Is the left hemidiaphragm normal?,yes,normal,normal,the left hemidiaphragm is not normal,the left hemidiaphragm is normal,train,,2.0,1.0
+vqarad-202,radiology,raw/vqarad/images/synpic57368.jpg,vqarad:synpic57368.jpg,Is this brain scan normal?,no,normal,abnormal,this brain scan is not normal,this brain scan is normal,train,,2.0,1.0
+vqarad-203,radiology,raw/vqarad/images/synpic46720.jpg,vqarad:synpic46720.jpg,Is the brain tissue ischemic?,yes,abnormal,abnormal,the brain tissue is ischemic,the brain tissue is not ischemic,train,,1.0,3.0
+vqarad-209,radiology,raw/vqarad/images/synpic21734.jpg,vqarad:synpic21734.jpg,Is the mass calcified?,yes,,,,,train,,,
+vqarad-212,radiology,raw/vqarad/images/synpic56799.jpg,vqarad:synpic56799.jpg,Is the brain scan normal?,no,normal,abnormal,this brain scan is not normal,this brain scan is normal,train,,1.0,2.0
+vqarad-233,radiology,raw/vqarad/images/synpic59356.jpg,vqarad:synpic59356.jpg,Is there a mass?,yes,abnormal,abnormal,there is a mass,there is no mass,train,,1.0,3.0
+vqarad-246,radiology,raw/vqarad/images/synpic23130.jpg,vqarad:synpic23130.jpg,Is the liver normal?,no,normal,abnormal,the liver is not normal,the liver is normal,train,,1.0,1.0
+vqarad-249,radiology,raw/vqarad/images/synpic18461.jpg,vqarad:synpic18461.jpg,Is the chest x-ray normal?,no,normal,abnormal,this chest x-ray is not normal,this chest x-ray is normal,train,,1.0,2.0
+vqarad-259,radiology,raw/vqarad/images/synpic49914.jpg,vqarad:synpic49914.jpg,Is the image study normal?,no,normal,abnormal,this study is not normal,this study is normal,test,,1.0,3.0
+vqarad-270,radiology,raw/vqarad/images/synpic54823.jpg,vqarad:synpic54823.jpg,Is there a pelvic fracture?,no,abnormal,normal,there is a pelvic fracture,there is no pelvic fracture,train,,2.0,2.0
+vqarad-276,radiology,raw/vqarad/images/synpic45162.jpg,vqarad:synpic45162.jpg,Did the patient have a cholecystectomy?,yes,,,,,train,,,
+vqarad-288,radiology,raw/vqarad/images/synpic28695.jpg,vqarad:synpic28695.jpg,Is the mass calcified?,yes,,,,,test,,,
+vqarad-295,radiology,raw/vqarad/images/synpic29219.jpg,vqarad:synpic29219.jpg,Is the liver normal?,yes,normal,normal,the liver is not normal,the liver is normal,test,,,
+vqarad-299,radiology,raw/vqarad/images/synpic32933.jpg,vqarad:synpic32933.jpg,Is the right hemidiaphragm normal?,no,normal,abnormal,the right hemidiaphragm is not normal,the right hemidiaphragm is normal,test,,2.0,2.0
+vqarad-306,radiology,raw/vqarad/images/synpic59356.jpg,vqarad:synpic59356.jpg,Is there mass effect?,yes,abnormal,abnormal,there is mass effect,there is no mass effect,train,,2.0,1.0
+vqarad-307,radiology,raw/vqarad/images/synpic27013.jpg,vqarad:synpic27013.jpg,Is this image normal?,no,normal,abnormal,this image is not normal,this image is normal,train,,2.0,1.0
+vqarad-308,radiology,raw/vqarad/images/synpic54823.jpg,vqarad:synpic54823.jpg,Is the small bowel filled with contrast?,yes,,,,,train,,,
+vqarad-313,radiology,raw/vqarad/images/synpic45115.jpg,vqarad:synpic45115.jpg,Is there fat stranding?,yes,abnormal,abnormal,there is fat stranding,there is no fat stranding,train,,2.0,2.0
+vqarad-319,radiology,raw/vqarad/images/synpic40314.jpg,vqarad:synpic40314.jpg,Is the fat surrounding the pancreas normal?,no,normal,abnormal,the fat around the pancreas is not normal,the fat around the pancreas is normal,test,,3.0,2.0
+vqarad-325,radiology,raw/vqarad/images/synpic39532.jpg,vqarad:synpic39532.jpg,Are lung markings present in the entire thoracic cavity?,yes,normal,normal,lung markings do not reach the edge of the chest everywhere,lung markings are present throughout the chest,test,,,
+vqarad-328,radiology,raw/vqarad/images/synpic17664.jpg,vqarad:synpic17664.jpg,Is a pneumothorax present in this image?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,3.0,1.0
+vqarad-332,radiology,raw/vqarad/images/synpic31955.jpg,vqarad:synpic31955.jpg,Is the diaphragm clearly visualized on both sides?,yes,normal,normal,the diaphragm is not clearly seen on both sides,the diaphragm is clearly seen on both sides,train,,,
+vqarad-333,radiology,raw/vqarad/images/synpic45557.jpg,vqarad:synpic45557.jpg,Are nodular calcifications present in the lungs?,no,abnormal,normal,there are nodular calcifications in the lungs,there are no nodular calcifications in the lungs,train,,2.0,3.0
+vqarad-348,radiology,raw/vqarad/images/synpic41050.jpg,vqarad:synpic41050.jpg,Is there evidence of periappendiceal fluid and fat stranding?,yes,abnormal,abnormal,there is periappendiceal fluid and fat stranding,there is no periappendiceal fluid and fat stranding,train,,3.0,2.0
+vqarad-350,radiology,raw/vqarad/images/synpic41050.jpg,vqarad:synpic41050.jpg,Is the appendix visualized with contrast?,no,,,,,train,,,
+vqarad-354,radiology,raw/vqarad/images/synpic27985.jpg,vqarad:synpic27985.jpg,Are any organs besides the intestines present in this image?,yes,,,,,train,,,
+vqarad-356,radiology,raw/vqarad/images/synpic35914.jpg,vqarad:synpic35914.jpg,Is a cystic cavity present in the left kidney on this image?,no,abnormal,normal,there is a cystic cavity in the left kidney,there is no cystic cavity in the left kidney,train,,3.0,1.0
+vqarad-364,radiology,raw/vqarad/images/synpic27601.jpg,vqarad:synpic27601.jpg,Is a ring enhancing lesion present in the right lobe of the liver?,no,abnormal,normal,there is a ring-enhancing lesion in the right lobe of the liver,there is no ring-enhancing lesion in the liver,train,,,
+vqarad-370,radiology,raw/vqarad/images/synpic17664.jpg,vqarad:synpic17664.jpg,Is the diaphragm clearly visualized on both sides of the thorax?,yes,normal,normal,the diaphragm is not clearly seen on both sides,the diaphragm is clearly seen on both sides,test,,1.0,3.0
+vqarad-373,radiology,raw/vqarad/images/synpic21995.jpg,vqarad:synpic21995.jpg,Are there any abnormal hypodense lesions in the liver?,no,abnormal,normal,there are abnormal hypodense lesions in the liver,there are no abnormal hypodense lesions in the liver,train,,,
+vqarad-376,radiology,raw/vqarad/images/synpic23803.jpg,vqarad:synpic23803.jpg,Is there evidence of subdiaphragmatic free air on the left?,no,abnormal,normal,there is subdiaphragmatic free air on the left,there is no subdiaphragmatic free air on the left,test,,3.0,3.0
+vqarad-390,radiology,raw/vqarad/images/synpic19782.jpg,vqarad:synpic19782.jpg,Is there evidence of large calcified lesions in the lung fields?,no,abnormal,normal,there are large calcified lesions in the lungs,there are no large calcified lesions in the lungs,train,,1.0,2.0
+vqarad-391,radiology,raw/vqarad/images/synpic24220.jpg,vqarad:synpic24220.jpg,Is the gallbladder present?,yes,,,,,test,,,
+vqarad-397,radiology,raw/vqarad/images/synpic23053.jpg,vqarad:synpic23053.jpg,Is there free air under the left diaphragm?,no,abnormal,normal,there is free air under the left diaphragm,there is no free air under the left diaphragm,train,,3.0,2.0
+vqarad-413,radiology,raw/vqarad/images/synpic57520.jpg,vqarad:synpic57520.jpg,Is there evidence of hematoma?,no,abnormal,normal,there is hematoma,there is no hematoma,train,,,
+vqarad-415,radiology,raw/vqarad/images/synpic45557.jpg,vqarad:synpic45557.jpg,Are the borders of the heart clearly visualized?,yes,normal,normal,the heart borders are not clearly seen,the heart borders are clearly seen,test,,2.0,2.0
+vqarad-419,radiology,raw/vqarad/images/synpic33689.jpg,vqarad:synpic33689.jpg,Is the duodenum edematous?,yes,abnormal,abnormal,the duodenum is edematous,the duodenum is not edematous,train,,2.0,2.0
+vqarad-425,radiology,raw/vqarad/images/synpic13385.jpg,vqarad:synpic13385.jpg,Is subdiaphragmatic air present on the left side?,no,abnormal,normal,there is air under the left diaphragm,there is no air under the left diaphragm,train,,1.0,1.0
+vqarad-431,radiology,raw/vqarad/images/synpic35914.jpg,vqarad:synpic35914.jpg,Is there evidence of intussusception on the right side?,no,abnormal,normal,there is intussusception on the right side,there is no intussusception on the right side,train,,1.0,1.0
+vqarad-433,radiology,raw/vqarad/images/synpic47783.jpg,vqarad:synpic47783.jpg,Is there evidence of a mass lesion at the right hilum?,no,abnormal,normal,there is a mass lesion at the right hilum,there is no mass lesion at the right hilum,train,,2.0,3.0
+vqarad-434,radiology,raw/vqarad/images/synpic31962.jpg,vqarad:synpic31962.jpg,Is there a fracture on the left 5th rib?,no,abnormal,normal,there is a fracture on the left 5th rib,there is no fracture on the left 5th rib,train,,,
+vqarad-437,radiology,raw/vqarad/images/synpic24390.jpg,vqarad:synpic24390.jpg,Is there evidence of subcutaneous air collection?,no,abnormal,normal,there is subcutaneous air collection,there is no subcutaneous air collection,train,,,
+vqarad-438,radiology,raw/vqarad/images/synpic45557.jpg,vqarad:synpic45557.jpg,Are any ribs in the image fractured?,no,abnormal,normal,some ribs are fractured,none of the ribs are fractured,train,,,
+vqarad-446,radiology,raw/vqarad/images/synpic13385.jpg,vqarad:synpic13385.jpg,Is a pneumothorax present in the left apex?,no,abnormal,normal,there is a pneumothorax at the left apex,there is no pneumothorax at the left apex,test,,2.0,3.0
+vqarad-451,radiology,raw/vqarad/images/synpic24220.jpg,vqarad:synpic24220.jpg,Are the kidneys present in this image?,no,,,,,test,,,
+vqarad-457,radiology,raw/vqarad/images/synpic31962.jpg,vqarad:synpic31962.jpg,Is there any inappropriate air collection in subcutaneous tissue?,no,abnormal,normal,there is inappropriate air collection in subcutaneous tissue,there is no inappropriate air collection in subcutaneous tissue,train,,2.0,2.0
+vqarad-462,radiology,raw/vqarad/images/synpic49381.jpg,vqarad:synpic49381.jpg,Is there any hemorrhage?,no,abnormal,normal,there is hemorrhage,there is no hemorrhage,train,,3.0,3.0
+vqarad-465,radiology,raw/vqarad/images/synpic39240.jpg,vqarad:synpic39240.jpg,Is the cerebellum visible?,no,,,,,train,,,
+vqarad-468,radiology,raw/vqarad/images/synpic24319.jpg,vqarad:synpic24319.jpg,Is the liver visible in the image?,no,,,,,test,,,
+vqarad-471,radiology,raw/vqarad/images/synpic60096.jpg,vqarad:synpic60096.jpg,Is it possible to see the cerebellum in this image?,no,,,,,train,,,
+vqarad-476,radiology,raw/vqarad/images/synpic42182.jpg,vqarad:synpic42182.jpg,Is the patient's kidney this large mass to the right?,yes,,,,,train,,,
+vqarad-477,radiology,raw/vqarad/images/synpic54795.jpg,vqarad:synpic54795.jpg,Are the temporal bones fractured?,no,abnormal,normal,the temporal bones are fractured,the temporal bones are not fractured,test,,1.0,2.0
+vqarad-478,radiology,raw/vqarad/images/synpic19118.jpg,vqarad:synpic19118.jpg,Are these small opacities in the right lung calcifications?,no,,,,,train,,,
+vqarad-479,radiology,raw/vqarad/images/synpic52951.jpg,vqarad:synpic52951.jpg,Is there any shifting on the path of the trachea?,no,abnormal,normal,the trachea is shifted,the trachea is not shifted,train,,2.0,3.0
+vqarad-481,radiology,raw/vqarad/images/synpic24538.jpg,vqarad:synpic24538.jpg,Is there consolidation in the lungs?,no,abnormal,normal,there is consolidation in the lungs,there is no consolidation in the lungs,test,,2.0,2.0
+vqarad-483,radiology,raw/vqarad/images/synpic47737.jpg,vqarad:synpic47737.jpg,Is there swelling around the lesion?,no,abnormal,normal,there is swelling around the lesion,there is no swelling around the lesion,train,,2.0,3.0
+vqarad-486,radiology,raw/vqarad/images/synpic47356.jpg,vqarad:synpic47356.jpg,Is there any other alteration in the image?,no,,,,,train,,,
+vqarad-492,radiology,raw/vqarad/images/synpic41788.jpg,vqarad:synpic41788.jpg,Is the lesion infiltrating?,no,,,,,train,,,
+vqarad-494,radiology,raw/vqarad/images/synpic33844.jpg,vqarad:synpic33844.jpg,Is there leakage of contrast?,no,abnormal,normal,there is leakage of contrast,there is no leakage of contrast,train,,,
+vqarad-496,radiology,raw/vqarad/images/synpic52951.jpg,vqarad:synpic52951.jpg,Is this a solitary nodule?,yes,,,,,train,,,
+vqarad-497,radiology,raw/vqarad/images/synpic33844.jpg,vqarad:synpic33844.jpg,Is there ascites?,no,abnormal,normal,there is ascites,there is no ascites,train,,,
+vqarad-499,radiology,raw/vqarad/images/synpic34017.jpg,vqarad:synpic34017.jpg,Is there any hemorrhage?,no,abnormal,normal,there is hemorrhage,there is no hemorrhage,train,,1.0,3.0
+vqarad-501,radiology,raw/vqarad/images/synpic41772.jpg,vqarad:synpic41772.jpg,Is there a cyst in the right kidney?,no,abnormal,normal,there is a cyst in the right kidney,there is no cyst in the right kidney,train,,2.0,3.0
+vqarad-503,radiology,raw/vqarad/images/synpic34017.jpg,vqarad:synpic34017.jpg,Is there involvement of the temporal lobes?,no,abnormal,normal,the temporal lobes are involved,the temporal lobes are not involved,train,,3.0,3.0
+vqarad-504,radiology,raw/vqarad/images/synpic41788.jpg,vqarad:synpic41788.jpg,Are the brain ventricles visible?,no,,,,,train,,,
+vqarad-506,radiology,raw/vqarad/images/synpic21410.jpg,vqarad:synpic21410.jpg,Is there fluid in the anterior abdominal wall?,no,abnormal,normal,there is fluid in the anterior abdominal wall,there is no fluid in the anterior abdominal wall,train,,1.0,2.0
+vqarad-507,radiology,raw/vqarad/images/synpic58261.jpg,vqarad:synpic58261.jpg,Are the lateral ventricles compressed?,yes,abnormal,abnormal,the lateral ventricles are compressed,the lateral ventricles are not compressed,train,,3.0,3.0
+vqarad-508,radiology,raw/vqarad/images/synpic39240.jpg,vqarad:synpic39240.jpg,Is the anatomy of the brain gyri affected?,no,abnormal,normal,the brain gyri are affected,the brain gyri are not affected,test,,,
+vqarad-514,radiology,raw/vqarad/images/synpic50949.jpg,vqarad:synpic50949.jpg,Is the right kidney at its normal height in the abdomen?,yes,normal,normal,the right kidney is not at its normal height,the right kidney is at its normal height,train,,1.0,3.0
+vqarad-516,radiology,raw/vqarad/images/synpic60096.jpg,vqarad:synpic60096.jpg,Is this an infiltrating mass?,yes,,,,,train,,,
+vqarad-523,radiology,raw/vqarad/images/synpic54795.jpg,vqarad:synpic54795.jpg,Are there any other cysts in the image?,no,,,,,train,,,
+vqarad-524,radiology,raw/vqarad/images/synpic50949.jpg,vqarad:synpic50949.jpg,Is there any lesion in the left kidney,no,abnormal,normal,there is a lesion in the left kidney,there is no lesion in the left kidney,train,,3.0,2.0
+vqarad-532,radiology,raw/vqarad/images/synpic47356.jpg,vqarad:synpic47356.jpg,Is there leakage of blood?,no,abnormal,normal,there is leakage of blood,there is no leakage of blood,test,,2.0,1.0
+vqarad-533,radiology,raw/vqarad/images/synpic47737.jpg,vqarad:synpic47737.jpg,Is it possible to see the cerebellum?,no,,,,,train,,,
+vqarad-537,radiology,raw/vqarad/images/synpic42182.jpg,vqarad:synpic42182.jpg,Is the left kidney affected?,no,abnormal,normal,the left kidney is affected,the left kidney is not affected,train,,2.0,2.0
+vqarad-539,radiology,raw/vqarad/images/synpic41788.jpg,vqarad:synpic41788.jpg,Is there herniation?,no,abnormal,normal,there is herniation,there is no herniation,test,,3.0,2.0
+vqarad-540,radiology,raw/vqarad/images/synpic39240.jpg,vqarad:synpic39240.jpg,Are there fractures on the skull?,no,abnormal,normal,there are skull fractures,there are no skull fractures,train,,,
+vqarad-541,radiology,raw/vqarad/images/synpic53978.jpg,vqarad:synpic53978.jpg,Is there any lesion to bone structures?,no,abnormal,normal,there is a lesion of the bones,there is no lesion of the bones,train,,,
+vqarad-545,radiology,raw/vqarad/images/synpic50943.jpg,vqarad:synpic50943.jpg,Is a pulmonary mass present?,no,abnormal,normal,there is a pulmonary mass,there is no pulmonary mass,train,,3.0,1.0
+vqarad-553,radiology,raw/vqarad/images/synpic43648.jpg,vqarad:synpic43648.jpg,Can you see the esophagus in this image?,no,,,,,test,,,
+vqarad-558,radiology,raw/vqarad/images/synpic40096.jpg,vqarad:synpic40096.jpg,Is the cerebellum present in the image?,no,,,,,train,,,
+vqarad-561,radiology,raw/vqarad/images/synpic60423.jpg,vqarad:synpic60423.jpg,Is a pleural effusion present?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,,
+vqarad-563,radiology,raw/vqarad/images/synpic46943.jpg,vqarad:synpic46943.jpg,Is there a subdural hematoma?,no,abnormal,normal,there is a subdural hematoma,there is no subdural hematoma,train,,1.0,3.0
+vqarad-567,radiology,raw/vqarad/images/synpic48749.jpg,vqarad:synpic48749.jpg,Is this a ring enhancing lesion?,no,,,,,train,,,
+vqarad-573,radiology,raw/vqarad/images/synpic40096.jpg,vqarad:synpic40096.jpg,Is a fracture present?,no,abnormal,normal,there is a fracture,there is no fracture,train,,1.0,2.0
+vqarad-581,radiology,raw/vqarad/images/synpic50943.jpg,vqarad:synpic50943.jpg,Is there a right-sided pleural effusion?,no,abnormal,normal,there is a right-sided pleural effusion,there is no right-sided pleural effusion,train,,3.0,1.0
+vqarad-583,radiology,raw/vqarad/images/synpic16810.jpg,vqarad:synpic16810.jpg,Do you see a pleural effusion?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,1.0,2.0
+vqarad-585,radiology,raw/vqarad/images/synpic25758.jpg,vqarad:synpic25758.jpg,Are sections of bowel recognizable?,yes,,,,,train,,,
+vqarad-586,radiology,raw/vqarad/images/synpic33226.jpg,vqarad:synpic33226.jpg,Is a pleural effusion present?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,1.0,3.0
+vqarad-595,radiology,raw/vqarad/images/synpic16810.jpg,vqarad:synpic16810.jpg,Can you evaluate the kidneys bladde r or ureters in this image?,no,,,,,train,,,
+vqarad-597,radiology,raw/vqarad/images/synpic30215.jpg,vqarad:synpic30215.jpg,Do the kidneys appear to be normal?,yes,normal,normal,the kidneys do not look normal,the kidneys look normal,test,,1.0,2.0
+vqarad-599,radiology,raw/vqarad/images/synpic57935.jpg,vqarad:synpic57935.jpg,Can the lateral ventricles be seen?,yes,,,,,test,,,
+vqarad-601,radiology,raw/vqarad/images/synpic46943.jpg,vqarad:synpic46943.jpg,Is there a midline shift?,yes,abnormal,abnormal,there is a midline shift,there is no midline shift,train,,3.0,3.0
+vqarad-610,radiology,raw/vqarad/images/synpic25758.jpg,vqarad:synpic25758.jpg,Are abdominal fat pads prominently visualized?,no,,,,,train,,,
+vqarad-612,radiology,raw/vqarad/images/synpic28378.jpg,vqarad:synpic28378.jpg,Is there a pleural effusion present?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,1.0,1.0
+vqarad-617,radiology,raw/vqarad/images/synpic44865.jpg,vqarad:synpic44865.jpg,Can the left ribs be evaluated?,no,,,,,train,,,
+vqarad-619,radiology,raw/vqarad/images/synpic31248.jpg,vqarad:synpic31248.jpg,Is pleural effusion present?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,2.0,3.0
+vqarad-620,radiology,raw/vqarad/images/synpic30215.jpg,vqarad:synpic30215.jpg,Are adrenal glands present in this image?,no,,,,,train,,,
+vqarad-625,radiology,raw/vqarad/images/synpic32136.jpg,vqarad:synpic32136.jpg,Is there a verterbral fracture?,no,abnormal,normal,there is a vertebral fracture,there is no vertebral fracture,test,,2.0,2.0
+vqarad-626,radiology,raw/vqarad/images/synpic25758.jpg,vqarad:synpic25758.jpg,Can you evaluate a mediastinum in the shown image?,no,,,,,test,,,
+vqarad-629,radiology,raw/vqarad/images/synpic33226.jpg,vqarad:synpic33226.jpg,Is there a fracture of the left humerus?,no,abnormal,normal,there is a fracture of the left humerus,there is no fracture of the left humerus,train,,2.0,1.0
+vqarad-633,radiology,raw/vqarad/images/synpic33226.jpg,vqarad:synpic33226.jpg,Are both lungs abnormally inflated?,no,abnormal,normal,both lungs are hyperinflated,the lungs are not hyperinflated,train,,,
+vqarad-635,radiology,raw/vqarad/images/synpic40096.jpg,vqarad:synpic40096.jpg,Is the 4th ventricle present in this image?,no,,,,,train,,,
+vqarad-637,radiology,raw/vqarad/images/synpic44865.jpg,vqarad:synpic44865.jpg,Is there a right-sided pleural effusion?,no,abnormal,normal,there is a right-sided pleural effusion,there is no right-sided pleural effusion,train,,,
+vqarad-641,radiology,raw/vqarad/images/synpic46943.jpg,vqarad:synpic46943.jpg,Is there a skull fracture?,no,abnormal,normal,there is a skull fracture,there is no skull fracture,train,,1.0,3.0
+vqarad-649,radiology,raw/vqarad/images/synpic32962.jpg,vqarad:synpic32962.jpg,is there hylar lymphadenopathy?,yes,abnormal,abnormal,there is hilar lymphadenopathy,there is no hilar lymphadenopathy,test,,1.0,2.0
+vqarad-659,radiology,raw/vqarad/images/synpic51926.jpg,vqarad:synpic51926.jpg,is the stomach wall thickened?,yes,abnormal,abnormal,the stomach wall is thickened,the stomach wall is not thickened,train,,2.0,1.0
+vqarad-665,radiology,raw/vqarad/images/synpic46539.jpg,vqarad:synpic46539.jpg,Is this a pleural effusion,yes,,,,,test,,,
+vqarad-667,radiology,raw/vqarad/images/synpic39301.jpg,vqarad:synpic39301.jpg,Is there mass effect?,no,abnormal,normal,there is mass effect,there is no mass effect,test,,1.0,3.0
+vqarad-668,radiology,raw/vqarad/images/synpic51872.jpg,vqarad:synpic51872.jpg,Is there a lung mass?,yes,abnormal,abnormal,there is a lung mass,there is no lung mass,train,,3.0,2.0
+vqarad-670,radiology,raw/vqarad/images/synpic43433.jpg,vqarad:synpic43433.jpg,is there a bowel obstrution,yes,abnormal,abnormal,there is a bowel obstruction,there is no bowel obstruction,train,,1.0,2.0
+vqarad-673,radiology,raw/vqarad/images/synpic39301.jpg,vqarad:synpic39301.jpg,Is hemorrhage seen?,no,abnormal,normal,there is hemorrhage,there is no hemorrhage,train,,,
+vqarad-676,radiology,raw/vqarad/images/synpic24424.jpg,vqarad:synpic24424.jpg,is the peritoneum thickened?,yes,abnormal,abnormal,the peritoneum is thickened,the peritoneum is not thickened,train,,3.0,1.0
+vqarad-680,radiology,raw/vqarad/images/synpic40596.jpg,vqarad:synpic40596.jpg,Is this a hepatic mass?,yes,,,,,train,,,
+vqarad-685,radiology,raw/vqarad/images/synpic31259.jpg,vqarad:synpic31259.jpg,is there a mass,yes,abnormal,abnormal,there is a mass,there is no mass,test,,2.0,1.0
+vqarad-691,radiology,raw/vqarad/images/synpic56388.jpg,vqarad:synpic56388.jpg,Are the sulci blunted?,yes,abnormal,abnormal,the sulci are effaced,the sulci are not effaced,train,,1.0,3.0
+vqarad-697,radiology,raw/vqarad/images/synpic46539.jpg,vqarad:synpic46539.jpg,Is this lesion loculated,no,,,,,train,,,
+vqarad-707,radiology,raw/vqarad/images/synpic56388.jpg,vqarad:synpic56388.jpg,is there brain edema,yes,abnormal,abnormal,there is brain edema,there is no brain edema,test,,2.0,1.0
+vqarad-715,radiology,raw/vqarad/images/synpic27597.jpg,vqarad:synpic27597.jpg,is there calcification,yes,abnormal,abnormal,there is calcification,there is no calcification,train,,2.0,2.0
+vqarad-719,radiology,raw/vqarad/images/synpic21700.jpg,vqarad:synpic21700.jpg,is the stomach filled?,yes,,,,,train,,,
+vqarad-727,radiology,raw/vqarad/images/synpic46976.jpg,vqarad:synpic46976.jpg,are there increased vascular markings,yes,abnormal,abnormal,there are increased vascular markings,the vascular markings are not increased,test,,3.0,3.0
+vqarad-734,radiology,raw/vqarad/images/synpic27597.jpg,vqarad:synpic27597.jpg,is there a mass demonstrated?,yes,abnormal,abnormal,there is a mass,there is no mass,train,,3.0,2.0
+vqarad-737,radiology,raw/vqarad/images/synpic32962.jpg,vqarad:synpic32962.jpg,Is there an interstitial lung process?,yes,abnormal,abnormal,there is an interstitial lung process,there is no interstitial lung process,train,,1.0,3.0
+vqarad-738,radiology,raw/vqarad/images/synpic41325.jpg,vqarad:synpic41325.jpg,is the caudate nucleus involved?,yes,abnormal,abnormal,the caudate nucleus is involved,the caudate nucleus is not involved,train,,3.0,2.0
+vqarad-745,radiology,raw/vqarad/images/synpic32108.jpg,vqarad:synpic32108.jpg,Is the GB normal?,yes,normal,normal,the gallbladder is not normal,the gallbladder is normal,train,,3.0,1.0
+vqarad-748,radiology,raw/vqarad/images/synpic32108.jpg,vqarad:synpic32108.jpg,Is there gall bladder pathology?,no,abnormal,normal,there is gallbladder pathology,there is no gallbladder pathology,train,,2.0,1.0
+vqarad-753,radiology,raw/vqarad/images/synpic21700.jpg,vqarad:synpic21700.jpg,is there inflammation?,yes,abnormal,abnormal,there is inflammation,there is no inflammation,train,,3.0,2.0
+vqarad-757,radiology,raw/vqarad/images/synpic56388.jpg,vqarad:synpic56388.jpg,Is there hemorrhage,yes,abnormal,abnormal,there is hemorrhage,there is no hemorrhage,train,,2.0,3.0
+vqarad-765,radiology,raw/vqarad/images/synpic51872.jpg,vqarad:synpic51872.jpg,is there a cavitary lesion?,yes,abnormal,abnormal,there is a cavitary lesion,there is no cavitary lesion,train,,1.0,3.0
+vqarad-769,radiology,raw/vqarad/images/synpic21042.jpg,vqarad:synpic21042.jpg,Is this patient intubated?,no,,,,,train,,,
+vqarad-770,radiology,raw/vqarad/images/synpic20208.jpg,vqarad:synpic20208.jpg,Is there intraperitoneal hemorrhage present in this image?,yes,abnormal,abnormal,there is intraperitoneal hemorrhage,there is no intraperitoneal hemorrhage,train,,1.0,1.0
+vqarad-771,radiology,raw/vqarad/images/synpic31467.jpg,vqarad:synpic31467.jpg,Can the kidneys be visualized in this CT scan?,yes,,,,,train,,,
+vqarad-776,radiology,raw/vqarad/images/synpic33378.jpg,vqarad:synpic33378.jpg,Does this patient have a pneumothorax?,yes,abnormal,abnormal,this patient has a pneumothorax,this patient does not have a pneumothorax,train,,1.0,2.0
+vqarad-780,radiology,raw/vqarad/images/synpic55317.jpg,vqarad:synpic55317.jpg,Does this patient have a skull fracture?,no,abnormal,normal,this patient has a skull fracture,this patient does not have a skull fracture,train,,,
+vqarad-781,radiology,raw/vqarad/images/synpic53635.jpg,vqarad:synpic53635.jpg,Does this image show a normal gallbladder?,no,normal,abnormal,the gallbladder is not normal,the gallbladder is normal,train,,3.0,1.0
+vqarad-782,radiology,raw/vqarad/images/synpic22982.jpg,vqarad:synpic22982.jpg,Is there fat stranding around the appendix?,yes,abnormal,abnormal,there is fat stranding around the appendix,there is no fat stranding around the appendix,train,,3.0,3.0
+vqarad-785,radiology,raw/vqarad/images/synpic16520.jpg,vqarad:synpic16520.jpg,Is there acute blood present on this head CT?,no,abnormal,normal,there is acute blood on this head CT,there is no acute blood on this head CT,train,,1.0,2.0
+vqarad-787,radiology,raw/vqarad/images/synpic33378.jpg,vqarad:synpic33378.jpg,Does this patient have a pleural effusion?,no,abnormal,normal,this patient has a pleural effusion,this patient does not have a pleural effusion,train,,,
+vqarad-791,radiology,raw/vqarad/images/synpic28355.jpg,vqarad:synpic28355.jpg,Does this patient have a pneumothorax?,no,abnormal,normal,this patient has a pneumothorax,this patient does not have a pneumothorax,test,,2.0,1.0
+vqarad-792,radiology,raw/vqarad/images/synpic28355.jpg,vqarad:synpic28355.jpg,Does this xray show an intubated patient?,no,,,,,train,,,
+vqarad-797,radiology,raw/vqarad/images/synpic21042.jpg,vqarad:synpic21042.jpg,Does this image show a pneumothorax?,no,abnormal,normal,this image shows a pneumothorax,this image does not show a pneumothorax,train,,,
+vqarad-799,radiology,raw/vqarad/images/synpic55317.jpg,vqarad:synpic55317.jpg,Does this image display hydrocephalus?,yes,abnormal,abnormal,there is hydrocephalus,there is no hydrocephalus,train,,2.0,1.0
+vqarad-807,radiology,raw/vqarad/images/synpic28355.jpg,vqarad:synpic28355.jpg,Is this xray suggestive of aortic dissection?,no,abnormal,normal,this x-ray suggests aortic dissection,this x-ray does not suggest aortic dissection,train,,1.0,3.0
+vqarad-808,radiology,raw/vqarad/images/synpic16170.jpg,vqarad:synpic16170.jpg,Does this patient have any fractured ribs?,no,abnormal,normal,this patient has fractured ribs,this patient does not have any fractured ribs,train,,,
+vqarad-809,radiology,raw/vqarad/images/synpic53635.jpg,vqarad:synpic53635.jpg,Is there fat stranding shown in this image?,yes,abnormal,abnormal,there is fat stranding,there is no fat stranding,train,,3.0,1.0
+vqarad-822,radiology,raw/vqarad/images/synpic22982.jpg,vqarad:synpic22982.jpg,Does the appendix appear normal?,no,normal,abnormal,the appendix does not look normal,the appendix looks normal,train,,3.0,1.0
+vqarad-824,radiology,raw/vqarad/images/synpic55286.jpg,vqarad:synpic55286.jpg,Do we see diffuse cerebral edema in this MRI?,no,abnormal,normal,there is diffuse cerebral edema,there is no diffuse cerebral edema,train,,2.0,3.0
+vqarad-826,radiology,raw/vqarad/images/synpic27047.jpg,vqarad:synpic27047.jpg,Is there a clavicle fracture shown in this radiograph?,no,abnormal,normal,there is a clavicle fracture,there is no clavicle fracture,train,,,
+vqarad-830,radiology,raw/vqarad/images/synpic21037.jpg,vqarad:synpic21037.jpg,Does this patient have an endotracheal tube placed?,no,,,,,train,,,
+vqarad-832,radiology,raw/vqarad/images/synpic21037.jpg,vqarad:synpic21037.jpg,Does this CXR display pneumoperitoneum?,no,abnormal,normal,there is pneumoperitoneum,there is no pneumoperitoneum,train,,1.0,1.0
+vqarad-833,radiology,raw/vqarad/images/synpic35155.jpg,vqarad:synpic35155.jpg,Is the appendix seen in this image ruptured?,no,abnormal,normal,the appendix is ruptured,the appendix is not ruptured,train,,3.0,3.0
+vqarad-834,radiology,raw/vqarad/images/synpic22684.jpg,vqarad:synpic22684.jpg,Can the liver be seen in this image?,yes,,,,,train,,,
+vqarad-836,radiology,raw/vqarad/images/synpic48122.jpg,vqarad:synpic48122.jpg,Can you see intraperitoneal bleeding in this CT?,no,abnormal,normal,there is intraperitoneal bleeding,there is no intraperitoneal bleeding,train,,3.0,1.0
+vqarad-839,radiology,raw/vqarad/images/synpic35155.jpg,vqarad:synpic35155.jpg,Is the appendix seen in this image inflamed?,yes,abnormal,abnormal,the appendix is inflamed,the appendix is not inflamed,train,,1.0,1.0
+vqarad-840,radiology,raw/vqarad/images/synpic38858.jpg,vqarad:synpic38858.jpg,Can the optic nerve be visualized in this MRI image?,yes,,,,,test,,,
+vqarad-844,radiology,raw/vqarad/images/synpic21042.jpg,vqarad:synpic21042.jpg,Does this image show a pleural effusion?,no,abnormal,normal,this image shows a pleural effusion,this image does not show a pleural effusion,train,,,
+vqarad-847,radiology,raw/vqarad/images/synpic16170.jpg,vqarad:synpic16170.jpg,Does this patient have pneumomediastinum?,no,abnormal,normal,this patient has pneumomediastinum,this patient does not have pneumomediastinum,test,,,
+vqarad-852,radiology,raw/vqarad/images/synpic19853.jpg,vqarad:synpic19853.jpg,Are these normal kidney findings?,no,normal,abnormal,the kidney findings are not normal,the kidney findings are normal,test,,3.0,1.0
+vqarad-863,radiology,raw/vqarad/images/synpic17848.jpg,vqarad:synpic17848.jpg,Is there evidence of pneumothorax?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,,
+vqarad-880,radiology,raw/vqarad/images/synpic17848.jpg,vqarad:synpic17848.jpg,Is this a normal image?,no,normal,abnormal,this image is not normal,this image is normal,train,,2.0,1.0
+vqarad-883,radiology,raw/vqarad/images/synpic28180.jpg,vqarad:synpic28180.jpg,Is this normal gallbladder finding?,no,normal,abnormal,the gallbladder finding is not normal,the gallbladder finding is normal,train,,1.0,3.0
+vqarad-887,radiology,raw/vqarad/images/synpic53097.jpg,vqarad:synpic53097.jpg,Is there evidence of calcification?,no,abnormal,normal,there is calcification,there is no calcification,train,,2.0,1.0
+vqarad-892,radiology,raw/vqarad/images/synpic16407.jpg,vqarad:synpic16407.jpg,Are the lungs hyperinflated?,yes,abnormal,abnormal,the lungs are hyperinflated,the lungs are not hyperinflated,train,,1.0,3.0
+vqarad-899,radiology,raw/vqarad/images/synpic45914.jpg,vqarad:synpic45914.jpg,Is there dependent layering in the occipital horns of the lateral ventricles?,yes,abnormal,abnormal,there is dependent layering in the occipital horns of the lateral ventricles,there is no dependent layering in the occipital horns of the lateral ventricles,train,,2.0,3.0
+vqarad-913,radiology,raw/vqarad/images/synpic53033.jpg,vqarad:synpic53033.jpg,Is there an acute infarction?,yes,abnormal,abnormal,there is an acute infarction,there is no acute infarction,test,,3.0,1.0
+vqarad-924,radiology,raw/vqarad/images/synpic40520.jpg,vqarad:synpic40520.jpg,Is the trachea midline?,yes,normal,normal,the trachea is not midline,the trachea is midline,test,,3.0,3.0
+vqarad-930,radiology,raw/vqarad/images/synpic45634.jpg,vqarad:synpic45634.jpg,Is this image normal?,no,normal,abnormal,this image is not normal,this image is normal,train,,3.0,3.0
+vqarad-938,radiology,raw/vqarad/images/synpic57813.jpg,vqarad:synpic57813.jpg,Is the Right vertebral artery normal?,no,normal,abnormal,the right vertebral artery is not normal,the right vertebral artery is normal,train,,3.0,2.0
+vqarad-945,radiology,raw/vqarad/images/synpic22097.jpg,vqarad:synpic22097.jpg,Is there fluid in the left lung?,yes,abnormal,abnormal,there is fluid in the left lung,there is no fluid in the left lung,train,,2.0,2.0
+vqarad-954,radiology,raw/vqarad/images/synpic45914.jpg,vqarad:synpic45914.jpg,Any evidence of epidural or subdural hematoma?,no,abnormal,normal,there is an epidural or subdural hematoma,there is no epidural or subdural hematoma,train,,3.0,2.0
+vqarad-956,radiology,raw/vqarad/images/synpic53097.jpg,vqarad:synpic53097.jpg,Is there evidence of hemorrhage?,no,abnormal,normal,there is hemorrhage,there is no hemorrhage,train,,,
+vqarad-973,radiology,raw/vqarad/images/synpic32970.jpg,vqarad:synpic32970.jpg,Does the patient have any bone fractures?,no,abnormal,normal,this patient has bone fractures,this patient does not have any bone fractures,train,,2.0,1.0
+vqarad-978,radiology,raw/vqarad/images/synpic27277.jpg,vqarad:synpic27277.jpg,Are the patients' ribs symmetric on both sides?,no,normal,abnormal,the ribs are not symmetric,the ribs are symmetric on both sides,train,,2.0,3.0
+vqarad-995,radiology,raw/vqarad/images/synpic17153.jpg,vqarad:synpic17153.jpg,Is there edema?,yes,abnormal,abnormal,there is edema,there is no edema,train,,3.0,3.0
+vqarad-1002,radiology,raw/vqarad/images/synpic24248.jpg,vqarad:synpic24248.jpg,Are the walls of the colon thickened?,yes,abnormal,abnormal,the colon walls are thickened,the colon walls are not thickened,train,,2.0,1.0
+vqarad-1017,radiology,raw/vqarad/images/synpic27576.jpg,vqarad:synpic27576.jpg,Is there any hemorrhage seen within the kidneys?,no,abnormal,normal,there is hemorrhage within the kidneys,there is no hemorrhage within the kidneys,test,,,
+vqarad-1025,radiology,raw/vqarad/images/synpic17145.jpg,vqarad:synpic17145.jpg,Is there a pneumothorax seen in the above image?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,2.0,3.0
+vqarad-1037,radiology,raw/vqarad/images/synpic17153.jpg,vqarad:synpic17153.jpg,Is there midline shift?,yes,abnormal,abnormal,there is midline shift,there is no midline shift,train,,3.0,3.0
+vqarad-1050,radiology,raw/vqarad/images/synpic51426.jpg,vqarad:synpic51426.jpg,Is there midline shift in this image?,yes,abnormal,abnormal,there is midline shift,there is no midline shift,train,,1.0,2.0
+vqarad-1059,radiology,raw/vqarad/images/synpic57317.jpg,vqarad:synpic57317.jpg,Is there any mass shift?,no,abnormal,normal,there is mass shift,there is no mass shift,train,,1.0,2.0
+vqarad-1074,radiology,raw/vqarad/images/synpic32970.jpg,vqarad:synpic32970.jpg,Are there multiple lesions in the chest of the above patient?,no,,,,,train,,,
+vqarad-1081,radiology,raw/vqarad/images/synpic24248.jpg,vqarad:synpic24248.jpg,Is there pericolic fat stranding?,yes,abnormal,abnormal,there is pericolic fat stranding,there is no pericolic fat stranding,train,,2.0,3.0
+vqarad-1099,radiology,raw/vqarad/images/synpic22791.jpg,vqarad:synpic22791.jpg,Is there free air in the abdomen?,no,abnormal,normal,there is free air in the abdomen,there is no free air in the abdomen,test,,1.0,1.0
+vqarad-1106,radiology,raw/vqarad/images/synpic33429.jpg,vqarad:synpic33429.jpg,Is there free air under the diaphragm?,no,abnormal,normal,there is free air under the diaphragm,there is no free air under the diaphragm,train,,2.0,2.0
+vqarad-1109,radiology,raw/vqarad/images/synpic38069.jpg,vqarad:synpic38069.jpg,Is a skull fracture present?,no,abnormal,normal,there is a skull fracture,there is no skull fracture,train,,,
+vqarad-1117,radiology,raw/vqarad/images/synpic17675.jpg,vqarad:synpic17675.jpg,Is there free air under the diaphragm?,no,abnormal,normal,there is free air under the diaphragm,there is no free air under the diaphragm,train,,2.0,3.0
+vqarad-1119,radiology,raw/vqarad/images/synpic33302.jpg,vqarad:synpic33302.jpg,Are there any consolidations present in the lungs?,no,abnormal,normal,there are consolidations in the lungs,there are no consolidations in the lungs,train,,2.0,2.0
+vqarad-1123,radiology,raw/vqarad/images/synpic29795.jpg,vqarad:synpic29795.jpg,Is the vertebrae fractured?,no,abnormal,normal,the vertebrae are fractured,the vertebrae are not fractured,train,,2.0,1.0
+vqarad-1128,radiology,raw/vqarad/images/synpic24350.jpg,vqarad:synpic24350.jpg,Is there a pneumothorax?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,,
+vqarad-1131,radiology,raw/vqarad/images/synpic45610.jpg,vqarad:synpic45610.jpg,Is the trachea midline?,yes,normal,normal,the trachea is not midline,the trachea is midline,test,,3.0,3.0
+vqarad-1137,radiology,raw/vqarad/images/synpic29771.jpg,vqarad:synpic29771.jpg,Is the bowel perforated?,no,abnormal,normal,the bowel is perforated,the bowel is not perforated,train,,,
+vqarad-1141,radiology,raw/vqarad/images/synpic33429.jpg,vqarad:synpic33429.jpg,Is there a pneumothorax present?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,test,,3.0,3.0
+vqarad-1143,radiology,raw/vqarad/images/synpic17675.jpg,vqarad:synpic17675.jpg,Are there cilia present at the level of alveoli?,no,,,,,train,,,
+vqarad-1146,radiology,raw/vqarad/images/synpic33331.jpg,vqarad:synpic33331.jpg,Are there rib fractures present?,no,abnormal,normal,there are rib fractures,there are no rib fractures,train,,1.0,2.0
+vqarad-1157,radiology,raw/vqarad/images/synpic37275.jpg,vqarad:synpic37275.jpg,Does the liver show an enhancing mass or lesion?,no,abnormal,normal,the liver has an enhancing mass or lesion,the liver has no enhancing mass or lesion,test,,3.0,3.0
+vqarad-1170,radiology,raw/vqarad/images/synpic16221.jpg,vqarad:synpic16221.jpg,Is the trachea deviated from midline?,no,abnormal,normal,the trachea is deviated from midline,the trachea is not deviated from midline,train,,2.0,1.0
+vqarad-1186,radiology,raw/vqarad/images/synpic29795.jpg,vqarad:synpic29795.jpg,Is the bowel perforated?,no,abnormal,normal,the bowel is perforated,the bowel is not perforated,train,,3.0,1.0
+vqarad-1191,radiology,raw/vqarad/images/synpic20626.jpg,vqarad:synpic20626.jpg,Is there a skull fracture?,no,abnormal,normal,there is a skull fracture,there is no skull fracture,train,,,
+vqarad-1192,radiology,raw/vqarad/images/synpic59935.jpg,vqarad:synpic59935.jpg,Is there a skull fracture present?,no,abnormal,normal,there is a skull fracture,there is no skull fracture,train,,,
+vqarad-1200,radiology,raw/vqarad/images/synpic45544.jpg,vqarad:synpic45544.jpg,Is a subarachnoid bleed present?,no,abnormal,normal,there is a subarachnoid bleed,there is no subarachnoid bleed,train,,,
+vqarad-1204,radiology,raw/vqarad/images/synpic28569.jpg,vqarad:synpic28569.jpg,Does the right kidney show signs of hydronephrosis?,no,abnormal,normal,the right kidney shows hydronephrosis,the right kidney shows no hydronephrosis,train,,2.0,1.0
+vqarad-1211,radiology,raw/vqarad/images/synpic24350.jpg,vqarad:synpic24350.jpg,Is the trachea midline?,yes,normal,normal,the trachea is not midline,the trachea is midline,train,,,
+vqarad-1214,radiology,raw/vqarad/images/synpic56116.jpg,vqarad:synpic56116.jpg,Are there skull fractures present?,no,abnormal,normal,there are skull fractures,there are no skull fractures,test,,1.0,2.0
+vqarad-1217,radiology,raw/vqarad/images/synpic34922.jpg,vqarad:synpic34922.jpg,Is the skull fractured?,no,abnormal,normal,the skull is fractured,the skull is not fractured,test,,,
+vqarad-1221,radiology,raw/vqarad/images/synpic17675.jpg,vqarad:synpic17675.jpg,Is a pneuomothorax present?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,2.0,2.0
+vqarad-1223,radiology,raw/vqarad/images/synpic57237.jpg,vqarad:synpic57237.jpg,Is there a skull fracture?,no,abnormal,normal,there is a skull fracture,there is no skull fracture,train,,3.0,3.0
+vqarad-1227,radiology,raw/vqarad/images/synpic33302.jpg,vqarad:synpic33302.jpg,Is there a pneumothorax present?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,test,,2.0,3.0
+vqarad-1228,radiology,raw/vqarad/images/synpic26413.jpg,vqarad:synpic26413.jpg,Are the clavicles fractured?,no,abnormal,normal,the clavicles are fractured,the clavicles are not fractured,train,,,
+vqarad-1230,radiology,raw/vqarad/images/synpic28569.jpg,vqarad:synpic28569.jpg,Is the liver lacerated?,no,abnormal,normal,the liver is lacerated,the liver is not lacerated,train,,2.0,2.0
+vqarad-1235,radiology,raw/vqarad/images/synpic24350.jpg,vqarad:synpic24350.jpg,Is there a pleural effusion?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,,
+vqarad-1239,radiology,raw/vqarad/images/synpic27646.jpg,vqarad:synpic27646.jpg,Is there lymphadenopathy?,no,abnormal,normal,there is lymphadenopathy,there is no lymphadenopathy,train,,1.0,3.0
+vqarad-1242,radiology,raw/vqarad/images/synpic53207.jpg,vqarad:synpic53207.jpg,Are the ventricles normal?,no,normal,abnormal,the ventricles are not normal,the ventricles are normal,train,,3.0,3.0
+vqarad-1244,radiology,raw/vqarad/images/synpic55583.jpg,vqarad:synpic55583.jpg,Are there lesions in this image?,yes,abnormal,abnormal,there are lesions in this image,there are no lesions in this image,test,,3.0,2.0
+vqarad-1254,radiology,raw/vqarad/images/synpic55583.jpg,vqarad:synpic55583.jpg,Is there mass effect seen on this image?,yes,abnormal,abnormal,there is mass effect,there is no mass effect,train,,1.0,3.0
+vqarad-1256,radiology,raw/vqarad/images/synpic27646.jpg,vqarad:synpic27646.jpg,Are there clearly defined cardiac borders in this image?,yes,normal,normal,the cardiac borders are not clearly defined,the cardiac borders are clearly defined,test,,1.0,2.0
+vqarad-1266,radiology,raw/vqarad/images/synpic51212.jpg,vqarad:synpic51212.jpg,Is there edema present near the lesion?,yes,abnormal,abnormal,there is edema near the lesion,there is no edema near the lesion,train,,1.0,1.0
+vqarad-1268,radiology,raw/vqarad/images/synpic24878.jpg,vqarad:synpic24878.jpg,Are there abnormal findings?,yes,abnormal,abnormal,there are abnormal findings,there are no abnormal findings,train,,3.0,3.0
+vqarad-1272,radiology,raw/vqarad/images/synpic31217.jpg,vqarad:synpic31217.jpg,Is this an image of normal physiology?,no,normal,abnormal,this does not show normal physiology,this shows normal physiology,train,,2.0,3.0
+vqarad-1273,radiology,raw/vqarad/images/synpic31217.jpg,vqarad:synpic31217.jpg,Is this patient healthy?,no,normal,abnormal,this patient is not healthy,this patient is healthy,train,,2.0,3.0
+vqarad-1280,radiology,raw/vqarad/images/synpic27646.jpg,vqarad:synpic27646.jpg,Is there a focal mass present?,no,abnormal,normal,there is a focal mass,there is no focal mass,test,,3.0,3.0
+vqarad-1282,radiology,raw/vqarad/images/synpic18250.jpg,vqarad:synpic18250.jpg,Is there increased airway wall thickening of the bilateral bases?,yes,abnormal,abnormal,there is increased airway wall thickening of the bilateral bases,there is no increased airway wall thickening of the bilateral bases,train,,1.0,2.0
+vqarad-1285,radiology,raw/vqarad/images/synpic31217.jpg,vqarad:synpic31217.jpg,Are there abnormalities seen in the lungs?,yes,abnormal,abnormal,there are abnormalities in the lungs,there are no abnormalities in the lungs,train,,2.0,3.0
+vqarad-1290,radiology,raw/vqarad/images/synpic18250.jpg,vqarad:synpic18250.jpg,Are there abnormalities?,yes,abnormal,abnormal,there are abnormalities,there are no abnormalities,train,,1.0,1.0
+vqarad-1293,radiology,raw/vqarad/images/synpic32081.jpg,vqarad:synpic32081.jpg,Is there an abnormality?,yes,abnormal,abnormal,there is an abnormality,there is no abnormality,train,,2.0,1.0
+vqarad-1298,radiology,raw/vqarad/images/synpic34054.jpg,vqarad:synpic34054.jpg,Is there free air present?,no,abnormal,normal,there is free air,there is no free air,test,,,
+vqarad-1301,radiology,raw/vqarad/images/synpic29263.jpg,vqarad:synpic29263.jpg,Are there pulmonary findings?,no,abnormal,normal,there are pulmonary findings,there are no pulmonary findings,test,,,
+vqarad-1306,radiology,raw/vqarad/images/synpic29263.jpg,vqarad:synpic29263.jpg,Are there any pulmonary findings?,no,abnormal,normal,there are pulmonary findings,there are no pulmonary findings,train,,2.0,2.0
+vqarad-1311,radiology,raw/vqarad/images/synpic55583.jpg,vqarad:synpic55583.jpg,Is the gyral enhancement?,yes,abnormal,abnormal,there is gyral enhancement,there is no gyral enhancement,train,,3.0,2.0
+vqarad-1324,radiology,raw/vqarad/images/synpic45364.jpg,vqarad:synpic45364.jpg,Are there abnormal findings?,yes,abnormal,abnormal,there are abnormal findings,there are no abnormal findings,test,,2.0,3.0
+vqarad-1326,radiology,raw/vqarad/images/synpic53207.jpg,vqarad:synpic53207.jpg,Are there abnormalities with in the contrast between white and grey matter?,yes,abnormal,abnormal,the contrast between white and grey matter is abnormal,the contrast between white and grey matter is normal,train,,3.0,2.0
+vqarad-1328,radiology,raw/vqarad/images/synpic34054.jpg,vqarad:synpic34054.jpg,Is there evidence of inflammation?,yes,abnormal,abnormal,there is inflammation,there is no inflammation,train,,3.0,2.0
+vqarad-1338,radiology,raw/vqarad/images/synpic31757.jpg,vqarad:synpic31757.jpg,Is the right renal vein visualized?,no,,,,,train,,,
+vqarad-1340,radiology,raw/vqarad/images/synpic25105.jpg,vqarad:synpic25105.jpg,Are the kidneys visible in this image?,yes,,,,,train,,,
+vqarad-1342,radiology,raw/vqarad/images/synpic22794.jpg,vqarad:synpic22794.jpg,Is there air in the bowel?,yes,,,,,train,,,
+vqarad-1348,radiology,raw/vqarad/images/synpic28210.jpg,vqarad:synpic28210.jpg,Are the kidneys visualized?,yes,,,,,train,,,
+vqarad-1359,radiology,raw/vqarad/images/synpic24967.jpg,vqarad:synpic24967.jpg,Are gallstones identifiable?,yes,abnormal,abnormal,gallstones can be seen,there are no gallstones,test,,2.0,2.0
+vqarad-1362,radiology,raw/vqarad/images/synpic28987.jpg,vqarad:synpic28987.jpg,Is there fluid in the lungs?,no,abnormal,normal,there is fluid in the lungs,there is no fluid in the lungs,train,,,
+vqarad-1365,radiology,raw/vqarad/images/synpic42210.jpg,vqarad:synpic42210.jpg,Is the trachea deviated?,yes,abnormal,abnormal,the trachea is deviated,the trachea is not deviated,train,,3.0,1.0
+vqarad-1370,radiology,raw/vqarad/images/synpic28210.jpg,vqarad:synpic28210.jpg,Is there bowel gas?,yes,,,,,test,,,
+vqarad-1372,radiology,raw/vqarad/images/synpic52988.jpg,vqarad:synpic52988.jpg,Are there patchy infiltrates present?,yes,abnormal,abnormal,there are patchy infiltrates,there are no patchy infiltrates,train,,3.0,1.0
+vqarad-1375,radiology,raw/vqarad/images/synpic100176.jpg,vqarad:synpic100176.jpg,Are the margins of the cardiac silhouette normal?,no,normal,abnormal,the margins of the cardiac silhouette are not normal,the margins of the cardiac silhouette are normal,train,,3.0,1.0
+vqarad-1383,radiology,raw/vqarad/images/synpic28718.jpg,vqarad:synpic28718.jpg,Is there an air fluid level present?,yes,abnormal,abnormal,there is an air fluid level,there is no air fluid level,train,,3.0,3.0
+vqarad-1388,radiology,raw/vqarad/images/synpic25105.jpg,vqarad:synpic25105.jpg,Is there air in the bowel?,yes,,,,,train,,,
+vqarad-1395,radiology,raw/vqarad/images/synpic100176.jpg,vqarad:synpic100176.jpg,Is there free air underneath the diaphragm?,no,abnormal,normal,there is free air underneath the diaphragm,there is no free air underneath the diaphragm,test,,2.0,3.0
+vqarad-1405,radiology,raw/vqarad/images/synpic24967.jpg,vqarad:synpic24967.jpg,Can you see kidneys in this image,yes,,,,,train,,,
+vqarad-1422,radiology,raw/vqarad/images/synpic23648.jpg,vqarad:synpic23648.jpg,Is the liver cirrhotic?,yes,abnormal,abnormal,the liver is cirrhotic,the liver is not cirrhotic,train,,1.0,1.0
+vqarad-1446,radiology,raw/vqarad/images/synpic33892.jpg,vqarad:synpic33892.jpg,Are there multiple septations within the cyst?,yes,,,,,train,,,
+vqarad-1452,radiology,raw/vqarad/images/synpic32981.jpg,vqarad:synpic32981.jpg,Is there evidence of mesenteric lymphadenopathy?,yes,abnormal,abnormal,there is mesenteric lymphadenopathy,there is no mesenteric lymphadenopathy,train,,2.0,2.0
+vqarad-1456,radiology,raw/vqarad/images/synpic24967.jpg,vqarad:synpic24967.jpg,Is the right conal fascia inflammed?,yes,abnormal,abnormal,the right conal fascia is inflamed,the right conal fascia is not inflamed,train,,1.0,1.0
+vqarad-1464,radiology,raw/vqarad/images/synpic25105.jpg,vqarad:synpic25105.jpg,Does the liver look normal?,yes,normal,normal,the liver does not look normal,the liver looks normal,test,,,
+vqarad-1468,radiology,raw/vqarad/images/synpic23008.jpg,vqarad:synpic23008.jpg,Is there air outside the bowel walls?,no,abnormal,normal,there is air outside the bowel walls,there is no air outside the bowel walls,test,,1.0,2.0
+vqarad-1470,radiology,raw/vqarad/images/synpic31248.jpg,vqarad:synpic31248.jpg,Is there hilar adenopathy?,yes,abnormal,abnormal,there is hilar adenopathy,there is no hilar adenopathy,train,,1.0,2.0
+vqarad-1472,radiology,raw/vqarad/images/synpic32136.jpg,vqarad:synpic32136.jpg,Is there perinephric fat stranding?,yes,abnormal,abnormal,there is perinephric fat stranding,there is no perinephric fat stranding,train,,3.0,3.0
+vqarad-1477,radiology,raw/vqarad/images/synpic31962.jpg,vqarad:synpic31962.jpg,Is the air under the diaphragm pathologic?,no,abnormal,normal,the air under the diaphragm is pathologic,the air under the diaphragm is not pathologic,test,,1.0,2.0
+vqarad-1478,radiology,raw/vqarad/images/synpic31962.jpg,vqarad:synpic31962.jpg,Is there free air under the diaphragm?,no,abnormal,normal,there is free air under the diaphragm,there is no free air under the diaphragm,test,,3.0,1.0
+vqarad-1479,radiology,raw/vqarad/images/synpic46062.jpg,vqarad:synpic46062.jpg,Are the sulci visible in this image?,no,,,,,train,,,
+vqarad-1481,radiology,raw/vqarad/images/synpic17664.jpg,vqarad:synpic17664.jpg,Is the trachea midline?,yes,normal,normal,the trachea is not midline,the trachea is midline,train,,3.0,1.0
+vqarad-1482,radiology,raw/vqarad/images/synpic17675.jpg,vqarad:synpic17675.jpg,Are there any fractures in this image?,no,abnormal,normal,there are fractures in this image,there are no fractures in this image,train,,3.0,1.0
+vqarad-1484,radiology,raw/vqarad/images/synpic22967.jpg,vqarad:synpic22967.jpg,Is there contrast in the patient's vasculature?,yes,,,,,train,,,
+vqarad-1489,radiology,raw/vqarad/images/synpic54391.jpg,vqarad:synpic54391.jpg,Is this process bilateral?,yes,,,,,train,,,
+vqarad-1490,radiology,raw/vqarad/images/synpic42157.jpg,vqarad:synpic42157.jpg,Is the sigmoid colon visualized at this axial section?,yes,,,,,train,,,
+vqarad-1491,radiology,raw/vqarad/images/synpic33102.jpg,vqarad:synpic33102.jpg,Is there a pneumothorax?,yes,abnormal,abnormal,there is a pneumothorax,there is no pneumothorax,train,,3.0,3.0
+vqarad-1493,radiology,raw/vqarad/images/synpic42307.jpg,vqarad:synpic42307.jpg,Is there ring-enhancement?,yes,abnormal,abnormal,there is ring-enhancement,there is no ring-enhancement,train,,3.0,1.0
+vqarad-1494,radiology,raw/vqarad/images/synpic45364.jpg,vqarad:synpic45364.jpg,Is there air in the lesion?,no,,,,,train,,,
+vqarad-1497,radiology,raw/vqarad/images/synpic40596.jpg,vqarad:synpic40596.jpg,Is this a normal liver?,no,normal,abnormal,this liver is not normal,this is a normal liver,test,,3.0,3.0
+vqarad-1499,radiology,raw/vqarad/images/synpic34713.jpg,vqarad:synpic34713.jpg,Is there contrast in the patient's arteries and veins?,yes,,,,,test,,,
+vqarad-1501,radiology,raw/vqarad/images/synpic9872.jpg,vqarad:synpic9872.jpg,Is there a shift of midline structures?,no,abnormal,normal,there is a shift of midline structures,there is no shift of midline structures,train,,1.0,1.0
+vqarad-1504,radiology,raw/vqarad/images/synpic47783.jpg,vqarad:synpic47783.jpg,Is the air under the diaphragm pathologic?,no,abnormal,normal,the air under the diaphragm is pathologic,the air under the diaphragm is not pathologic,test,,2.0,1.0
+vqarad-1507,radiology,raw/vqarad/images/synpic51872.jpg,vqarad:synpic51872.jpg,Is this patient intubated?,no,,,,,train,,,
+vqarad-1509,radiology,raw/vqarad/images/synpic27601.jpg,vqarad:synpic27601.jpg,Is the spleen present?,yes,,,,,train,,,
+vqarad-1515,radiology,raw/vqarad/images/synpic22037.jpg,vqarad:synpic22037.jpg,Is there a rib fracture?,no,abnormal,normal,there is a rib fracture,there is no rib fracture,train,,2.0,1.0
+vqarad-1516,radiology,raw/vqarad/images/synpic52767.jpg,vqarad:synpic52767.jpg,Are there decreased lung markings in the right upper lung field?,yes,abnormal,abnormal,there are decreased lung markings in the right upper lung,the lung markings in the right upper lung are not decreased,train,,2.0,3.0
+vqarad-1517,radiology,raw/vqarad/images/synpic57368.jpg,vqarad:synpic57368.jpg,Is there an brain bleed?,no,abnormal,normal,there is a brain bleed,there is no brain bleed,train,,,
+vqarad-1519,radiology,raw/vqarad/images/synpic20260.jpg,vqarad:synpic20260.jpg,Is the aorta size abnormal?,no,abnormal,normal,the aorta is abnormal in size,the aorta is normal in size,test,,,
+vqarad-1521,radiology,raw/vqarad/images/synpic40520.jpg,vqarad:synpic40520.jpg,Are there increased interstitial markings?,yes,abnormal,abnormal,there are increased interstitial markings,the interstitial markings are not increased,train,,1.0,3.0
+vqarad-1524,radiology,raw/vqarad/images/synpic46943.jpg,vqarad:synpic46943.jpg,Is the corpus callosum involved?,yes,abnormal,abnormal,the corpus callosum is involved,the corpus callosum is not involved,train,,1.0,3.0
+vqarad-1527,radiology,raw/vqarad/images/synpic46976.jpg,vqarad:synpic46976.jpg,Is there pneumoperitoneum?,no,abnormal,normal,there is pneumoperitoneum,there is no pneumoperitoneum,train,,2.0,3.0
+vqarad-1528,radiology,raw/vqarad/images/synpic34515.jpg,vqarad:synpic34515.jpg,Is there contrast in the patient's small bowel?,yes,,,,,test,,,
+vqarad-1530,radiology,raw/vqarad/images/synpic48714.jpg,vqarad:synpic48714.jpg,Is there grey-white matter differentiation?,yes,normal,normal,the grey-white matter differentiation is lost,the grey-white matter differentiation is preserved,train,,2.0,2.0
+vqarad-1532,radiology,raw/vqarad/images/synpic34922.jpg,vqarad:synpic34922.jpg,Is there any lesion in the ventricles?,yes,abnormal,abnormal,there is a lesion in the ventricles,there is no lesion in the ventricles,train,,2.0,1.0
+vqarad-1538,radiology,raw/vqarad/images/synpic39757.jpg,vqarad:synpic39757.jpg,Are the orbits in view of this image?,yes,,,,,train,,,
+vqarad-1542,radiology,raw/vqarad/images/synpic45039.jpg,vqarad:synpic45039.jpg,Is there a fracture in the vertebrae seen?,no,abnormal,normal,there is a fracture in the vertebrae,there is no fracture in the vertebrae,train,,,
+vqarad-1543,radiology,raw/vqarad/images/synpic28210.jpg,vqarad:synpic28210.jpg,Is the aorta visualized?,yes,,,,,train,,,
+vqarad-1544,radiology,raw/vqarad/images/synpic24878.jpg,vqarad:synpic24878.jpg,Can the patient's encephalon be seen in this image?,no,,,,,test,,,
+vqarad-1547,radiology,raw/vqarad/images/synpic19782.jpg,vqarad:synpic19782.jpg,Are the clavicles fractured?,no,abnormal,normal,the clavicles are fractured,the clavicles are not fractured,test,,,
+vqarad-1548,radiology,raw/vqarad/images/synpic31400.jpg,vqarad:synpic31400.jpg,Is this an abnormal film?,yes,abnormal,abnormal,this is an abnormal film,this is a normal film,train,,1.0,2.0
+vqarad-1549,radiology,raw/vqarad/images/synpic31400.jpg,vqarad:synpic31400.jpg,Is there a cavitary lesion?,yes,abnormal,abnormal,there is a cavitary lesion,there is no cavitary lesion,train,,3.0,3.0
+vqarad-1553,radiology,raw/vqarad/images/synpic31256.jpg,vqarad:synpic31256.jpg,Is there a pneumothorax present?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,,
+vqarad-1555,radiology,raw/vqarad/images/synpic23008.jpg,vqarad:synpic23008.jpg,Is pneumo intestinalis present?,yes,abnormal,abnormal,there is pneumatosis intestinalis,there is no pneumatosis intestinalis,test,,2.0,1.0
+vqarad-1558,radiology,raw/vqarad/images/synpic51212.jpg,vqarad:synpic51212.jpg,Is there bleeding in the brain?,no,abnormal,normal,there is bleeding in the brain,there is no bleeding in the brain,train,,,
+vqarad-1559,radiology,raw/vqarad/images/synpic100228.jpg,vqarad:synpic100228.jpg,Is there evidence of a pleural effusion?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,1.0,3.0
+vqarad-1561,radiology,raw/vqarad/images/synpic52248.jpg,vqarad:synpic52248.jpg,Is this image abnormal?,yes,abnormal,abnormal,this image is abnormal,this image is normal,test,,1.0,2.0
+vqarad-1562,radiology,raw/vqarad/images/synpic59131.jpg,vqarad:synpic59131.jpg,Is there restricted diffusion?,no,abnormal,normal,there is restricted diffusion,there is no restricted diffusion,train,,3.0,2.0
+vqarad-1563,radiology,raw/vqarad/images/synpic56061.jpg,vqarad:synpic56061.jpg,Were both sides affected?,yes,,,,,test,,,
+vqarad-1567,radiology,raw/vqarad/images/synpic60703.jpg,vqarad:synpic60703.jpg,Are the lateral ventricles viewed in this section?,yes,,,,,train,,,
+vqarad-1570,radiology,raw/vqarad/images/synpic24729.jpg,vqarad:synpic24729.jpg,Is there evidence of free peritoneal fluid?,no,abnormal,normal,there is free peritoneal fluid,there is no free peritoneal fluid,train,,,
+vqarad-1571,radiology,raw/vqarad/images/synpic40464.jpg,vqarad:synpic40464.jpg,Is the liver abnormal?,no,abnormal,normal,the liver is abnormal,the liver is normal,train,,1.0,1.0
+vqarad-1572,radiology,raw/vqarad/images/synpic56841.jpg,vqarad:synpic56841.jpg,Is the cerebellum seen on this axial section?,no,,,,,train,,,
+vqarad-1576,radiology,raw/vqarad/images/synpic17693.jpg,vqarad:synpic17693.jpg,Is the image normal?,no,normal,abnormal,this image is not normal,this image is normal,train,,3.0,3.0
+vqarad-1579,radiology,raw/vqarad/images/synpic40500.jpg,vqarad:synpic40500.jpg,Is there blurring of the grey-white matter junction?,no,abnormal,normal,there is blurring of the grey-white matter junction,there is no blurring of the grey-white matter junction,train,,1.0,2.0
+vqarad-1580,radiology,raw/vqarad/images/synpic33302.jpg,vqarad:synpic33302.jpg,Is there a calcification on the upper left lobe?,no,abnormal,normal,there is a calcification on the upper left lobe,there is no calcification on the upper left lobe,train,,1.0,1.0
+vqarad-1581,radiology,raw/vqarad/images/synpic53033.jpg,vqarad:synpic53033.jpg,Is this image abnormal?,yes,abnormal,abnormal,this image is abnormal,this image is normal,train,,2.0,1.0
+vqarad-1583,radiology,raw/vqarad/images/synpic32727.jpg,vqarad:synpic32727.jpg,Is there evidence of pneumoperitoneum?,no,abnormal,normal,there is pneumoperitoneum,there is no pneumoperitoneum,train,,1.0,3.0
+vqarad-1584,radiology,raw/vqarad/images/synpic51926.jpg,vqarad:synpic51926.jpg,Is there hydronephrosis in the patient's kidneys?,no,abnormal,normal,there is hydronephrosis in the patient's kidneys,there is no hydronephrosis in the patient's kidneys,test,,,
+vqarad-1586,radiology,raw/vqarad/images/synpic49862.jpg,vqarad:synpic49862.jpg,Is this image abnormal?,yes,abnormal,abnormal,this image is abnormal,this image is normal,train,,2.0,3.0
+vqarad-1588,radiology,raw/vqarad/images/synpic25105.jpg,vqarad:synpic25105.jpg,Are the kidney present?,yes,,,,,test,,,
+vqarad-1589,radiology,raw/vqarad/images/synpic31955.jpg,vqarad:synpic31955.jpg,Are the clavicles broken?,no,abnormal,normal,the clavicles are broken,the clavicles are not broken,train,,3.0,2.0
+vqarad-1591,radiology,raw/vqarad/images/synpic27646.jpg,vqarad:synpic27646.jpg,Is there an air-fluid level?,no,abnormal,normal,there is an air-fluid level,there is no air-fluid level,test,,,
+vqarad-1592,radiology,raw/vqarad/images/synpic27402.jpg,vqarad:synpic27402.jpg,IS there anything wrong with the lungs?,no,abnormal,normal,something is wrong with the lungs,nothing is wrong with the lungs,train,,2.0,3.0
+vqarad-1593,radiology,raw/vqarad/images/synpic23989.jpg,vqarad:synpic23989.jpg,Is there a chest tube placed?,no,,,,,test,,,
+vqarad-1595,radiology,raw/vqarad/images/synpic50848.jpg,vqarad:synpic50848.jpg,Is this picture abnormal?,yes,abnormal,abnormal,this picture is abnormal,this picture is normal,train,,1.0,1.0
+vqarad-1598,radiology,raw/vqarad/images/synpic31116.jpg,vqarad:synpic31116.jpg,Is this image abnormal?,yes,abnormal,abnormal,this image is abnormal,this image is normal,train,,1.0,2.0
+vqarad-1600,radiology,raw/vqarad/images/synpic39088.jpg,vqarad:synpic39088.jpg,Is there evidence of pneumoperitoneum?,yes,abnormal,abnormal,there is pneumoperitoneum,there is no pneumoperitoneum,test,,1.0,1.0
+vqarad-1603,radiology,raw/vqarad/images/synpic48091.jpg,vqarad:synpic48091.jpg,Is there a fracture of the skull?,no,abnormal,normal,there is a fracture of the skull,there is no fracture of the skull,train,,3.0,2.0
+vqarad-1606,radiology,raw/vqarad/images/synpic12210.jpg,vqarad:synpic12210.jpg,Are nodules present in both lungs?,yes,,,,,test,,,
+vqarad-1608,radiology,raw/vqarad/images/synpic59356.jpg,vqarad:synpic59356.jpg,Is this image normal?,no,normal,abnormal,this image is not normal,this image is normal,train,,1.0,2.0
+vqarad-1612,radiology,raw/vqarad/images/synpic18250.jpg,vqarad:synpic18250.jpg,Is there consolidation in the lungs?,no,abnormal,normal,there is consolidation in the lungs,there is no consolidation in the lungs,train,,,
+vqarad-1615,radiology,raw/vqarad/images/synpic29263.jpg,vqarad:synpic29263.jpg,Is there an air-fluid level?,no,abnormal,normal,there is an air-fluid level,there is no air-fluid level,test,,,
+vqarad-1616,radiology,raw/vqarad/images/synpic54004.jpg,vqarad:synpic54004.jpg,Is the finding normal?,no,normal,abnormal,this finding is not normal,this finding is normal,train,,3.0,3.0
+vqarad-1618,radiology,raw/vqarad/images/synpic29771.jpg,vqarad:synpic29771.jpg,Is there free air in the abdomen?,no,abnormal,normal,there is free air in the abdomen,there is no free air in the abdomen,test,,,
+vqarad-1619,radiology,raw/vqarad/images/synpic32108.jpg,vqarad:synpic32108.jpg,Is the liver normal?,yes,normal,normal,the liver is not normal,the liver is normal,train,,1.0,2.0
+vqarad-1620,radiology,raw/vqarad/images/synpic48749.jpg,vqarad:synpic48749.jpg,Is there mass effect?,yes,abnormal,abnormal,there is mass effect,there is no mass effect,train,,3.0,1.0
+vqarad-1621,radiology,raw/vqarad/images/synpic31217.jpg,vqarad:synpic31217.jpg,Is there a nodule in the left lung?,no,abnormal,normal,there is a nodule in the left lung,there is no nodule in the left lung,train,,,
+vqarad-1623,radiology,raw/vqarad/images/synpic55245.jpg,vqarad:synpic55245.jpg,Is there contrast in the vasculature?,no,,,,,train,,,
+vqarad-1626,radiology,raw/vqarad/images/synpic50958.jpg,vqarad:synpic50958.jpg,Are any intestinal abnormalities present?,no,abnormal,normal,there are intestinal abnormalities,there are no intestinal abnormalities,train,,,
+vqarad-1627,radiology,raw/vqarad/images/synpic23803.jpg,vqarad:synpic23803.jpg,Is there a pneumothorax present?,yes,abnormal,abnormal,there is a pneumothorax,there is no pneumothorax,train,,3.0,2.0
+vqarad-1628,radiology,raw/vqarad/images/synpic16174.jpg,vqarad:synpic16174.jpg,Are there EKG leads on this patient?,yes,,,,,test,,,
+vqarad-1629,radiology,raw/vqarad/images/synpic26413.jpg,vqarad:synpic26413.jpg,Is the stomach visualized here?,no,,,,,train,,,
+vqarad-1631,radiology,raw/vqarad/images/synpic41325.jpg,vqarad:synpic41325.jpg,Is this a normal image?,no,normal,abnormal,this image is not normal,this image is normal,test,,2.0,3.0
+vqarad-1633,radiology,raw/vqarad/images/synpic29219.jpg,vqarad:synpic29219.jpg,Is this a normal image?,no,normal,abnormal,this image is not normal,this image is normal,test,,2.0,2.0
+vqarad-1636,radiology,raw/vqarad/images/synpic23053.jpg,vqarad:synpic23053.jpg,Are the ribs broken?,no,abnormal,normal,the ribs are broken,the ribs are not broken,train,,2.0,2.0
+vqarad-1638,radiology,raw/vqarad/images/synpic33422.jpg,vqarad:synpic33422.jpg,Is there adequate inspiration?,yes,,,,,train,,,
+vqarad-1640,radiology,raw/vqarad/images/synpic38531.jpg,vqarad:synpic38531.jpg,Are there rib fractures present?,no,abnormal,normal,there are rib fractures,there are no rib fractures,train,,3.0,2.0
+vqarad-1641,radiology,raw/vqarad/images/synpic32970.jpg,vqarad:synpic32970.jpg,Is there air present under the diaphragm?,no,abnormal,normal,there is air under the diaphragm,there is no air under the diaphragm,test,,1.0,2.0
+vqarad-1644,radiology,raw/vqarad/images/synpic50943.jpg,vqarad:synpic50943.jpg,Is there an NG tube present?,yes,,,,,train,,,
+vqarad-1645,radiology,raw/vqarad/images/synpic45914.jpg,vqarad:synpic45914.jpg,Is there a blood clot?,yes,abnormal,abnormal,there is a blood clot,there is no blood clot,train,,1.0,2.0
+vqarad-1647,radiology,raw/vqarad/images/synpic41667.jpg,vqarad:synpic41667.jpg,Is the trachea midline?,yes,normal,normal,the trachea is not midline,the trachea is midline,train,,1.0,1.0
+vqarad-1650,radiology,raw/vqarad/images/synpic39532.jpg,vqarad:synpic39532.jpg,Is there free air under the diaphragm?,no,abnormal,normal,there is free air under the diaphragm,there is no free air under the diaphragm,train,,3.0,3.0
+vqarad-1655,radiology,raw/vqarad/images/synpic34449.jpg,vqarad:synpic34449.jpg,Are there rib fractures present?,yes,abnormal,abnormal,there are rib fractures,there are no rib fractures,train,,2.0,2.0
+vqarad-1657,radiology,raw/vqarad/images/synpic30324.jpg,vqarad:synpic30324.jpg,Is there air-fluid levels?,yes,abnormal,abnormal,there are air-fluid levels,there are no air-fluid levels,train,,2.0,3.0
+vqarad-1659,radiology,raw/vqarad/images/synpic58902.jpg,vqarad:synpic58902.jpg,Is there a shift of midline structures?,no,abnormal,normal,there is a shift of midline structures,there is no shift of midline structures,test,,,
+vqarad-1660,radiology,raw/vqarad/images/synpic54802.jpg,vqarad:synpic54802.jpg,Is the image normal?,no,normal,abnormal,this image is not normal,this image is normal,train,,3.0,1.0
+vqarad-1663,radiology,raw/vqarad/images/synpic44865.jpg,vqarad:synpic44865.jpg,Is there a mediastinal shift?,yes,abnormal,abnormal,there is a mediastinal shift,there is no mediastinal shift,train,,1.0,1.0
+vqarad-1665,radiology,raw/vqarad/images/synpic47196.jpg,vqarad:synpic47196.jpg,Is there fat stranding?,no,abnormal,normal,there is fat stranding,there is no fat stranding,test,,2.0,1.0
+vqarad-1668,radiology,raw/vqarad/images/synpic42805.jpg,vqarad:synpic42805.jpg,Is there abnormal air present under the diaphragm?,no,abnormal,normal,there is abnormal air under the diaphragm,there is no abnormal air under the diaphragm,train,,3.0,3.0
+vqarad-1669,radiology,raw/vqarad/images/synpic57520.jpg,vqarad:synpic57520.jpg,Is the skull fractured?,no,abnormal,normal,the skull is fractured,the skull is not fractured,train,,1.0,3.0
+vqarad-1673,radiology,raw/vqarad/images/synpic43648.jpg,vqarad:synpic43648.jpg,Is the left kidney abnormal?,yes,abnormal,abnormal,the left kidney is abnormal,the left kidney is normal,test,,2.0,1.0
+vqarad-1675,radiology,raw/vqarad/images/synpic31394.jpg,vqarad:synpic31394.jpg,Is there a pneumothorax present?,no,abnormal,normal,there is a pneumothorax,there is no pneumothorax,train,,,
+vqarad-1676,radiology,raw/vqarad/images/synpic43433.jpg,vqarad:synpic43433.jpg,Are there air fluid levels?,yes,abnormal,abnormal,there are air fluid levels,there are no air fluid levels,train,,1.0,3.0
+vqarad-1677,radiology,raw/vqarad/images/synpic16810.jpg,vqarad:synpic16810.jpg,Is there any adenopathy?,no,abnormal,normal,there is adenopathy,there is no adenopathy,test,,,
+vqarad-1680,radiology,raw/vqarad/images/synpic53816.jpg,vqarad:synpic53816.jpg,Is there evidence of grey matter edema?,yes,abnormal,abnormal,there is grey matter edema,there is no grey matter edema,train,,2.0,1.0
+vqarad-1682,radiology,raw/vqarad/images/synpic27597.jpg,vqarad:synpic27597.jpg,Is there fat in these masses?,yes,,,,,train,,,
+vqarad-1684,radiology,raw/vqarad/images/synpic46539.jpg,vqarad:synpic46539.jpg,Is there a fracture of the clavicle?,no,abnormal,normal,there is a fracture of the clavicle,there is no fracture of the clavicle,train,,3.0,2.0
+vqarad-1686,radiology,raw/vqarad/images/synpic37605.jpg,vqarad:synpic37605.jpg,Is there mass effect from the lesion?,no,abnormal,normal,there is mass effect from the lesion,there is no mass effect from the lesion,train,,3.0,1.0
+vqarad-1688,radiology,raw/vqarad/images/synpic28277.jpg,vqarad:synpic28277.jpg,Are the kidneys in this image abnormal?,yes,abnormal,abnormal,the kidneys are abnormal,the kidneys are normal,train,,2.0,3.0
+vqarad-1691,radiology,raw/vqarad/images/synpic47964.jpg,vqarad:synpic47964.jpg,Is there a shift of midline structures?,yes,abnormal,abnormal,there is a shift of midline structures,there is no shift of midline structures,train,,3.0,1.0
+vqarad-1693,radiology,raw/vqarad/images/synpic40272.jpg,vqarad:synpic40272.jpg,Does the patient have a central line placed?,yes,,,,,train,,,
+vqarad-1698,radiology,raw/vqarad/images/synpic41119.jpg,vqarad:synpic41119.jpg,Are the findings normal?,yes,normal,normal,the findings are not normal,the findings are normal,train,,,
+vqarad-1702,radiology,raw/vqarad/images/synpic56388.jpg,vqarad:synpic56388.jpg,Do the ventricles have blood in them?,yes,abnormal,abnormal,there is blood in the ventricles,there is no blood in the ventricles,train,,1.0,2.0
+vqarad-1703,radiology,raw/vqarad/images/synpic55948.jpg,vqarad:synpic55948.jpg,Is this a normal image?,no,normal,abnormal,this image is not normal,this image is normal,test,,2.0,1.0
+vqarad-1705,radiology,raw/vqarad/images/synpic26925.jpg,vqarad:synpic26925.jpg,Is the cerebellum in view?,yes,,,,,train,,,
+vqarad-1713,radiology,raw/vqarad/images/synpic60423.jpg,vqarad:synpic60423.jpg,Anything abnormal in this image?,no,abnormal,normal,there is something abnormal in this image,there is nothing abnormal in this image,train,,3.0,3.0
+vqarad-1714,radiology,raw/vqarad/images/synpic26764.jpg,vqarad:synpic26764.jpg,Are the costophrenic angles preserved?,yes,normal,normal,the costophrenic angles are not preserved,the costophrenic angles are preserved,test,,3.0,1.0
+vqarad-1717,radiology,raw/vqarad/images/synpic25587.jpg,vqarad:synpic25587.jpg,Is the right diaphragm visualized?,no,normal,abnormal,the right diaphragm is not visible,the right diaphragm is visible,test,,3.0,3.0
+vqarad-1720,radiology,raw/vqarad/images/synpic44995.jpg,vqarad:synpic44995.jpg,Is there restricted diffusion?,no,abnormal,normal,there is restricted diffusion,there is no restricted diffusion,train,,3.0,1.0
+vqarad-1721,radiology,raw/vqarad/images/synpic47020.jpg,vqarad:synpic47020.jpg,Is there mass effect?,no,abnormal,normal,there is mass effect,there is no mass effect,train,,,
+vqarad-1722,radiology,raw/vqarad/images/synpic53228.jpg,vqarad:synpic53228.jpg,Is there hilar lymphadenopathy?,no,abnormal,normal,there is hilar lymphadenopathy,there is no hilar lymphadenopathy,test,,2.0,3.0
+vqarad-1723,radiology,raw/vqarad/images/synpic51774.jpg,vqarad:synpic51774.jpg,Is a pneumothorax present?,yes,abnormal,abnormal,there is a pneumothorax,there is no pneumothorax,train,,1.0,1.0
+vqarad-1725,radiology,raw/vqarad/images/synpic27142.jpg,vqarad:synpic27142.jpg,Does this scan represent an abnormality?,no,abnormal,normal,this scan shows an abnormality,this scan does not show an abnormality,train,,3.0,2.0
+vqarad-1726,radiology,raw/vqarad/images/synpic33226.jpg,vqarad:synpic33226.jpg,Is the heart clearly visible?,no,normal,abnormal,the heart is not clearly visible,the heart is clearly visible,train,,3.0,3.0
+vqarad-1728,radiology,raw/vqarad/images/synpic33892.jpg,vqarad:synpic33892.jpg,Are calcifications present?,yes,abnormal,abnormal,there are calcifications,there are no calcifications,train,,2.0,1.0
+vqarad-1729,radiology,raw/vqarad/images/synpic32084.jpg,vqarad:synpic32084.jpg,Is there evidence of rib fracture?,no,abnormal,normal,there is a rib fracture,there is no rib fracture,test,,,
+vqarad-1733,radiology,raw/vqarad/images/synpic19114.jpg,vqarad:synpic19114.jpg,Are the findings normal?,no,normal,abnormal,the findings are not normal,the findings are normal,train,,1.0,2.0
+vqarad-1735,radiology,raw/vqarad/images/synpic45610.jpg,vqarad:synpic45610.jpg,Are there rib fractures present?,no,abnormal,normal,there are rib fractures,there are no rib fractures,train,,,
+vqarad-1737,radiology,raw/vqarad/images/synpic24390.jpg,vqarad:synpic24390.jpg,Is the trachea midline?,yes,normal,normal,the trachea is not midline,the trachea is midline,train,,,
+vqarad-1744,radiology,raw/vqarad/images/synpic32084.jpg,vqarad:synpic32084.jpg,Are there multiple circumferential opacities located throughout all lung fields?,yes,abnormal,abnormal,there are multiple circumferential opacities throughout the lungs,there are no such opacities in the lungs,train,,3.0,3.0
+vqarad-1756,radiology,raw/vqarad/images/synpic41667.jpg,vqarad:synpic41667.jpg,Can you view the colon in this image?,yes,,,,,train,,,
+vqarad-1757,radiology,raw/vqarad/images/synpic22828.jpg,vqarad:synpic22828.jpg,Is the transverse colon in view?,yes,,,,,train,,,
+vqarad-1760,radiology,raw/vqarad/images/synpic31232.jpg,vqarad:synpic31232.jpg,Are the air fluid levels located in colon?,yes,,,,,train,,,
+vqarad-1776,radiology,raw/vqarad/images/synpic32084.jpg,vqarad:synpic32084.jpg,Is the right hemidiaphragm higher than the left?,yes,abnormal,abnormal,the right hemidiaphragm is higher than the left,the right hemidiaphragm is not higher than the left,train,,1.0,3.0
+vqarad-1804,radiology,raw/vqarad/images/synpic32727.jpg,vqarad:synpic32727.jpg,Is the aorta in view?,yes,,,,,train,,,
+vqarad-1807,radiology,raw/vqarad/images/synpic22020.jpg,vqarad:synpic22020.jpg,Are both kidneys in view?,yes,,,,,train,,,
+vqarad-1814,radiology,raw/vqarad/images/synpic53228.jpg,vqarad:synpic53228.jpg,Is there a normal contour of the heart?,yes,normal,normal,the heart contour is not normal,the heart has a normal contour,train,,,
+vqarad-1876,radiology,raw/vqarad/images/synpic38531.jpg,vqarad:synpic38531.jpg,Is there flattening of the left hemidiaphragm?,yes,abnormal,abnormal,there is flattening of the left hemidiaphragm,there is no flattening of the left hemidiaphragm,test,,1.0,1.0
+vqarad-1880,radiology,raw/vqarad/images/synpic27655.jpg,vqarad:synpic27655.jpg,Is there any costophrenic angle blunting present?,no,abnormal,normal,there is costophrenic angle blunting,there is no costophrenic angle blunting,train,,2.0,3.0
+vqarad-1884,radiology,raw/vqarad/images/synpic33102.jpg,vqarad:synpic33102.jpg,Is there a pleural effusion present?,no,abnormal,normal,there is a pleural effusion,there is no pleural effusion,train,,1.0,3.0
+vqarad-1885,radiology,raw/vqarad/images/synpic60831.jpg,vqarad:synpic60831.jpg,Are the ventricles visualized in this image?,no,,,,,train,,,
+vqarad-1907,radiology,raw/vqarad/images/synpic53574.jpg,vqarad:synpic53574.jpg,Do the sulci look abnormal in this image?,no,abnormal,normal,the sulci look abnormal,the sulci look normal,test,,1.0,3.0
+vqarad-1917,radiology,raw/vqarad/images/synpic15006.jpg,vqarad:synpic15006.jpg,Is there tracheal deviation?,no,abnormal,normal,there is tracheal deviation,there is no tracheal deviation,train,,2.0,2.0
+vqarad-1947,radiology,raw/vqarad/images/synpic25587.jpg,vqarad:synpic25587.jpg,Is there any tracheal deviation present?,no,abnormal,normal,there is tracheal deviation,there is no tracheal deviation,test,,,
+vqarad-1955,radiology,raw/vqarad/images/synpic32012.jpg,vqarad:synpic32012.jpg,Are there any abnormalities seen in the spleen?,no,abnormal,normal,there are abnormalities in the spleen,there are no abnormalities in the spleen,train,,2.0,3.0
+vqarad-1961,radiology,raw/vqarad/images/synpic15006.jpg,vqarad:synpic15006.jpg,Are there pleural effusions present?,no,abnormal,normal,there are pleural effusions,there are no pleural effusions,train,,3.0,1.0
+vqarad-1972,radiology,raw/vqarad/images/synpic45039.jpg,vqarad:synpic45039.jpg,Notice any abnormality in the kidneys?,no,abnormal,normal,there is an abnormality in the kidneys,there is no abnormality in the kidneys,train,,2.0,1.0
+vqarad-1977,radiology,raw/vqarad/images/synpic676.jpg,vqarad:synpic676.jpg,Is there any blunting of the costophrenic angle(s)?,no,abnormal,normal,the costophrenic angles are blunted,the costophrenic angles are not blunted,train,,2.0,3.0
+vqarad-1986,radiology,raw/vqarad/images/synpic27655.jpg,vqarad:synpic27655.jpg,Any tracheal deviation present?,no,abnormal,normal,there is tracheal deviation,there is no tracheal deviation,train,,1.0,1.0
+vqarad-1993,radiology,raw/vqarad/images/synpic47191.jpg,vqarad:synpic47191.jpg,Is the GI tract is highlighted by contrast?,yes,,,,,test,,,
+vqarad-2006,radiology,raw/vqarad/images/synpic16174.jpg,vqarad:synpic16174.jpg,Is there evidence of left lung field hyperinflation?,yes,abnormal,abnormal,the left lung is hyperinflated,the left lung is not hyperinflated,train,,2.0,2.0
+vqarad-2007,radiology,raw/vqarad/images/synpic16174.jpg,vqarad:synpic16174.jpg,Has the left lung collapsed?,yes,abnormal,abnormal,the left lung has collapsed,the left lung has not collapsed,train,,1.0,1.0
+vqarad-2008,radiology,raw/vqarad/images/synpic50962.jpg,vqarad:synpic50962.jpg,Is the grey/white matter border well differentiated?,yes,normal,normal,the grey-white matter border is not well differentiated,the grey-white matter border is well differentiated,train,,2.0,2.0
+vqarad-2012,radiology,raw/vqarad/images/synpic52767.jpg,vqarad:synpic52767.jpg,Is there evidence of mediastinal shift?,no,abnormal,normal,there is mediastinal shift,there is no mediastinal shift,train,,1.0,2.0
+vqarad-2016,radiology,raw/vqarad/images/synpic26158.jpg,vqarad:synpic26158.jpg,Is the mass compressing the inferior vena cava?,no,abnormal,normal,the mass is compressing the inferior vena cava,the mass is not compressing the inferior vena cava,train,,3.0,2.0
+vqarad-2018,radiology,raw/vqarad/images/synpic33889.jpg,vqarad:synpic33889.jpg,Are the kidneys normal?,yes,normal,normal,the kidneys are not normal,the kidneys are normal,train,,1.0,1.0
+vqarad-2034,radiology,raw/vqarad/images/synpic34836.jpg,vqarad:synpic34836.jpg,Are any ventricles visualized on this image?,yes,,,,,train,,,
+vqarad-2036,radiology,raw/vqarad/images/synpic21604.jpg,vqarad:synpic21604.jpg,Are there any other organs visualized in this image?,yes,,,,,train,,,
+vqarad-2040,radiology,raw/vqarad/images/synpic33689.jpg,vqarad:synpic33689.jpg,Are both kidneys visualized?,yes,,,,,train,,,
+vqarad-2042,radiology,raw/vqarad/images/synpic33689.jpg,vqarad:synpic33689.jpg,Is there evidence of calcification in the pancreas?,no,abnormal,normal,there is calcification in the pancreas,there is no calcification in the pancreas,train,,3.0,1.0
+vqarad-2070,radiology,raw/vqarad/images/synpic30215.jpg,vqarad:synpic30215.jpg,Is there an aortic aneurysm?,no,abnormal,normal,there is an aortic aneurysm,there is no aortic aneurysm,train,,,
+vqarad-2074,radiology,raw/vqarad/images/synpic40096.jpg,vqarad:synpic40096.jpg,Is mass effect obvious?,yes,abnormal,abnormal,there is obvious mass effect,there is no mass effect,train,,2.0,2.0
+vqarad-2078,radiology,raw/vqarad/images/synpic16810.jpg,vqarad:synpic16810.jpg,Is there a midline shift?,no,abnormal,normal,there is a midline shift,there is no midline shift,train,,,
+vqarad-2084,radiology,raw/vqarad/images/synpic25758.jpg,vqarad:synpic25758.jpg,Is the vertebra fractured?,no,abnormal,normal,the vertebra is fractured,the vertebra is not fractured,train,,1.0,2.0
+vqarad-2108,radiology,raw/vqarad/images/synpic23989.jpg,vqarad:synpic23989.jpg,Is this a tension pneumothorax?,no,,,,,train,,,
+vqarad-2114,radiology,raw/vqarad/images/synpic51926.jpg,vqarad:synpic51926.jpg,Is there a pancreatic pseudocsyst?,no,abnormal,normal,there is a pancreatic pseudocyst,there is no pancreatic pseudocyst,train,,3.0,2.0
+vqarad-2116,radiology,raw/vqarad/images/synpic23989.jpg,vqarad:synpic23989.jpg,is there tracheal deviation?,no,abnormal,normal,there is tracheal deviation,there is no tracheal deviation,train,,,
+vqarad-2148,radiology,raw/vqarad/images/synpic19114.jpg,vqarad:synpic19114.jpg,Are there any abnormalities with the shape of the aortic arch?,no,abnormal,normal,the aortic arch is abnormally shaped,the aortic arch has a normal shape,train,,3.0,3.0
+vqarad-2168,radiology,raw/vqarad/images/synpic23631.jpg,vqarad:synpic23631.jpg,Is there any bleeding in this patient's brain?,no,abnormal,normal,there is bleeding in the brain,there is no bleeding in the brain,train,,3.0,3.0
+vqarad-2176,radiology,raw/vqarad/images/synpic24248.jpg,vqarad:synpic24248.jpg,Does the patient have ascites?,yes,abnormal,abnormal,this patient has ascites,this patient does not have ascites,train,,2.0,2.0
+vqarad-2184,radiology,raw/vqarad/images/synpic56116.jpg,vqarad:synpic56116.jpg,Is the occipital lobe visible in this image?,no,,,,,train,,,
+vqarad-2186,radiology,raw/vqarad/images/synpic57237.jpg,vqarad:synpic57237.jpg,Is there infiltrate in the sinuses?,no,abnormal,normal,there is infiltrate in the sinuses,there is no infiltrate in the sinuses,train,,1.0,1.0
+vqarad-2196,radiology,raw/vqarad/images/synpic57237.jpg,vqarad:synpic57237.jpg,Is cerebral cortex present in this image?,no,,,,,train,,,
+vqarad-2210,radiology,raw/vqarad/images/synpic19232.jpg,vqarad:synpic19232.jpg,Are the lungs clear?,no,normal,abnormal,the lungs are not clear,the lungs are clear,train,,2.0,3.0
+vqarad-2212,radiology,raw/vqarad/images/synpic23008.jpg,vqarad:synpic23008.jpg,Is there fat stranding?,no,abnormal,normal,there is fat stranding,there is no fat stranding,train,,,
+vqarad-2228,radiology,raw/vqarad/images/synpic28718.jpg,vqarad:synpic28718.jpg,Is there fat stranding present?,no,abnormal,normal,there is fat stranding,there is no fat stranding,train,,,
+vqarad-2236,radiology,raw/vqarad/images/synpic53816.jpg,vqarad:synpic53816.jpg,Is there a midline shift?,no,abnormal,normal,there is a midline shift,there is no midline shift,train,,1.0,1.0
+vqarad-2240,radiology,raw/vqarad/images/synpic38531.jpg,vqarad:synpic38531.jpg,Is there decreased aeration at the apex?,yes,abnormal,abnormal,there is decreased aeration at the apex,there is no decreased aeration at the apex,train,,2.0,2.0
+ham-ISIC_0024400,dermatology,processed/ham10000/ISIC_0024400.jpg,ham:HAM_0006751,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0024525,dermatology,processed/ham10000/ISIC_0024525.jpg,ham:HAM_0005540,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0024552,dermatology,processed/ham10000/ISIC_0024552.jpg,ham:HAM_0000653,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0024554,dermatology,processed/ham10000/ISIC_0024554.jpg,ham:HAM_0004507,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0024624,dermatology,processed/ham10000/ISIC_0024624.jpg,ham:HAM_0000210,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0024675,dermatology,processed/ham10000/ISIC_0024675.jpg,ham:HAM_0001600,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0024729,dermatology,processed/ham10000/ISIC_0024729.jpg,ham:HAM_0002011,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0025081,dermatology,processed/ham10000/ISIC_0025081.jpg,ham:HAM_0001203,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0025128,dermatology,processed/ham10000/ISIC_0025128.jpg,ham:HAM_0006899,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0025248,dermatology,processed/ham10000/ISIC_0025248.jpg,ham:HAM_0006196,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0025268,dermatology,processed/ham10000/ISIC_0025268.jpg,ham:HAM_0003749,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0025316,dermatology,processed/ham10000/ISIC_0025316.jpg,ham:HAM_0003761,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0025472,dermatology,processed/ham10000/ISIC_0025472.jpg,ham:HAM_0000433,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0025500,dermatology,processed/ham10000/ISIC_0025500.jpg,ham:HAM_0004047,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0025524,dermatology,processed/ham10000/ISIC_0025524.jpg,ham:HAM_0004642,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0025543,dermatology,processed/ham10000/ISIC_0025543.jpg,ham:HAM_0005735,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0025592,dermatology,processed/ham10000/ISIC_0025592.jpg,ham:HAM_0001105,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0025603,dermatology,processed/ham10000/ISIC_0025603.jpg,ham:HAM_0004579,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0025835,dermatology,processed/ham10000/ISIC_0025835.jpg,ham:HAM_0001456,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0026167,dermatology,processed/ham10000/ISIC_0026167.jpg,ham:HAM_0003400,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0026438,dermatology,processed/ham10000/ISIC_0026438.jpg,ham:HAM_0004850,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0026475,dermatology,processed/ham10000/ISIC_0026475.jpg,ham:HAM_0006965,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0026489,dermatology,processed/ham10000/ISIC_0026489.jpg,ham:HAM_0004153,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0026738,dermatology,processed/ham10000/ISIC_0026738.jpg,ham:HAM_0006137,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0026770,dermatology,processed/ham10000/ISIC_0026770.jpg,ham:HAM_0002491,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0026823,dermatology,processed/ham10000/ISIC_0026823.jpg,ham:HAM_0003504,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0026976,dermatology,processed/ham10000/ISIC_0026976.jpg,ham:HAM_0000358,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0026993,dermatology,processed/ham10000/ISIC_0026993.jpg,ham:HAM_0005186,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,2.0
+ham-ISIC_0027149,dermatology,processed/ham10000/ISIC_0027149.jpg,ham:HAM_0007592,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0027190,dermatology,processed/ham10000/ISIC_0027190.jpg,ham:HAM_0000040,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0027300,dermatology,processed/ham10000/ISIC_0027300.jpg,ham:HAM_0003350,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0027436,dermatology,processed/ham10000/ISIC_0027436.jpg,ham:HAM_0002493,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0027659,dermatology,processed/ham10000/ISIC_0027659.jpg,ham:HAM_0005642,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0027900,dermatology,processed/ham10000/ISIC_0027900.jpg,ham:HAM_0000563,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0028103,dermatology,processed/ham10000/ISIC_0028103.jpg,ham:HAM_0002338,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0028227,dermatology,processed/ham10000/ISIC_0028227.jpg,ham:HAM_0006877,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0028508,dermatology,processed/ham10000/ISIC_0028508.jpg,ham:HAM_0001607,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0028642,dermatology,processed/ham10000/ISIC_0028642.jpg,ham:HAM_0004720,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,2.0
+ham-ISIC_0028760,dermatology,processed/ham10000/ISIC_0028760.jpg,ham:HAM_0006088,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,2.0
+ham-ISIC_0028764,dermatology,processed/ham10000/ISIC_0028764.jpg,ham:HAM_0004746,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0028965,dermatology,processed/ham10000/ISIC_0028965.jpg,ham:HAM_0004281,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0029013,dermatology,processed/ham10000/ISIC_0029013.jpg,ham:HAM_0003522,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0029170,dermatology,processed/ham10000/ISIC_0029170.jpg,ham:HAM_0001814,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0029363,dermatology,processed/ham10000/ISIC_0029363.jpg,ham:HAM_0005400,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0029434,dermatology,processed/ham10000/ISIC_0029434.jpg,ham:HAM_0002391,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0029480,dermatology,processed/ham10000/ISIC_0029480.jpg,ham:HAM_0004898,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0029726,dermatology,processed/ham10000/ISIC_0029726.jpg,ham:HAM_0004102,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0029843,dermatology,processed/ham10000/ISIC_0029843.jpg,ham:HAM_0006257,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0030366,dermatology,processed/ham10000/ISIC_0030366.jpg,ham:HAM_0002764,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0030486,dermatology,processed/ham10000/ISIC_0030486.jpg,ham:HAM_0001150,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0030512,dermatology,processed/ham10000/ISIC_0030512.jpg,ham:HAM_0006833,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0030681,dermatology,processed/ham10000/ISIC_0030681.jpg,ham:HAM_0004397,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0030925,dermatology,processed/ham10000/ISIC_0030925.jpg,ham:HAM_0002613,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0030951,dermatology,processed/ham10000/ISIC_0030951.jpg,ham:HAM_0000590,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0031034,dermatology,processed/ham10000/ISIC_0031034.jpg,ham:HAM_0000888,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0031233,dermatology,processed/ham10000/ISIC_0031233.jpg,ham:HAM_0000375,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,2.0
+ham-ISIC_0031295,dermatology,processed/ham10000/ISIC_0031295.jpg,ham:HAM_0006832,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0031401,dermatology,processed/ham10000/ISIC_0031401.jpg,ham:HAM_0000593,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0031410,dermatology,processed/ham10000/ISIC_0031410.jpg,ham:HAM_0003782,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0031499,dermatology,processed/ham10000/ISIC_0031499.jpg,ham:HAM_0006722,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0031709,dermatology,processed/ham10000/ISIC_0031709.jpg,ham:HAM_0000282,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0031821,dermatology,processed/ham10000/ISIC_0031821.jpg,ham:HAM_0003957,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0032182,dermatology,processed/ham10000/ISIC_0032182.jpg,ham:HAM_0006651,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0032265,dermatology,processed/ham10000/ISIC_0032265.jpg,ham:HAM_0002714,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0032287,dermatology,processed/ham10000/ISIC_0032287.jpg,ham:HAM_0006223,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0032462,dermatology,processed/ham10000/ISIC_0032462.jpg,ham:HAM_0001274,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0032509,dermatology,processed/ham10000/ISIC_0032509.jpg,ham:HAM_0003335,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0032544,dermatology,processed/ham10000/ISIC_0032544.jpg,ham:HAM_0000388,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0032736,dermatology,processed/ham10000/ISIC_0032736.jpg,ham:HAM_0003202,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0032887,dermatology,processed/ham10000/ISIC_0032887.jpg,ham:HAM_0006802,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0032917,dermatology,processed/ham10000/ISIC_0032917.jpg,ham:HAM_0002342,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0032970,dermatology,processed/ham10000/ISIC_0032970.jpg,ham:HAM_0005409,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0032975,dermatology,processed/ham10000/ISIC_0032975.jpg,ham:HAM_0001647,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0032985,dermatology,processed/ham10000/ISIC_0032985.jpg,ham:HAM_0002552,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0033055,dermatology,processed/ham10000/ISIC_0033055.jpg,ham:HAM_0001344,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,2.0
+ham-ISIC_0033073,dermatology,processed/ham10000/ISIC_0033073.jpg,ham:HAM_0000176,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0033175,dermatology,processed/ham10000/ISIC_0033175.jpg,ham:HAM_0003556,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0033245,dermatology,processed/ham10000/ISIC_0033245.jpg,ham:HAM_0004754,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0033269,dermatology,processed/ham10000/ISIC_0033269.jpg,ham:HAM_0006189,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0033310,dermatology,processed/ham10000/ISIC_0033310.jpg,ham:HAM_0000119,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,2.0
+ham-ISIC_0033377,dermatology,processed/ham10000/ISIC_0033377.jpg,ham:HAM_0004056,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0033426,dermatology,processed/ham10000/ISIC_0033426.jpg,ham:HAM_0001143,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0033429,dermatology,processed/ham10000/ISIC_0033429.jpg,ham:HAM_0003625,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0033546,dermatology,processed/ham10000/ISIC_0033546.jpg,ham:HAM_0000055,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,3.0
+ham-ISIC_0033573,dermatology,processed/ham10000/ISIC_0033573.jpg,ham:HAM_0006435,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0033586,dermatology,processed/ham10000/ISIC_0033586.jpg,ham:HAM_0000799,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,2.0
+ham-ISIC_0033636,dermatology,processed/ham10000/ISIC_0033636.jpg,ham:HAM_0005500,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0033653,dermatology,processed/ham10000/ISIC_0033653.jpg,ham:HAM_0004859,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0033662,dermatology,processed/ham10000/ISIC_0033662.jpg,ham:HAM_0006376,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0033878,dermatology,processed/ham10000/ISIC_0033878.jpg,ham:HAM_0003351,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0033885,dermatology,processed/ham10000/ISIC_0033885.jpg,ham:HAM_0005737,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,1.0
+ham-ISIC_0033975,dermatology,processed/ham10000/ISIC_0033975.jpg,ham:HAM_0003983,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,2.0
+ham-ISIC_0033981,dermatology,processed/ham10000/ISIC_0033981.jpg,ham:HAM_0000042,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,1.0
+ham-ISIC_0034022,dermatology,processed/ham10000/ISIC_0034022.jpg,ham:HAM_0002732,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0034049,dermatology,processed/ham10000/ISIC_0034049.jpg,ham:HAM_0007589,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,3.0,1.0
+ham-ISIC_0034094,dermatology,processed/ham10000/ISIC_0034094.jpg,ham:HAM_0003421,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,2.0,3.0
+ham-ISIC_0034180,dermatology,processed/ham10000/ISIC_0034180.jpg,ham:HAM_0007086,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,2.0
+ham-ISIC_0034205,dermatology,processed/ham10000/ISIC_0034205.jpg,ham:HAM_0007583,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1.0,3.0
+ham-ISIC_0024345,dermatology,processed/ham10000/ISIC_0024345.jpg,ham:HAM_0006872,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,2.0
+ham-ISIC_0024403,dermatology,processed/ham10000/ISIC_0024403.jpg,ham:HAM_0003680,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,1.0
+ham-ISIC_0024665,dermatology,processed/ham10000/ISIC_0024665.jpg,ham:HAM_0003866,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,1.0
+ham-ISIC_0024743,dermatology,processed/ham10000/ISIC_0024743.jpg,ham:HAM_0004495,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0024833,dermatology,processed/ham10000/ISIC_0024833.jpg,ham:HAM_0005617,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0024885,dermatology,processed/ham10000/ISIC_0024885.jpg,ham:HAM_0005243,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,2.0
+ham-ISIC_0025019,dermatology,processed/ham10000/ISIC_0025019.jpg,ham:HAM_0001415,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0025530,dermatology,processed/ham10000/ISIC_0025530.jpg,ham:HAM_0002313,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0025617,dermatology,processed/ham10000/ISIC_0025617.jpg,ham:HAM_0004539,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0025644,dermatology,processed/ham10000/ISIC_0025644.jpg,ham:HAM_0004536,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0026074,dermatology,processed/ham10000/ISIC_0026074.jpg,ham:HAM_0000968,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,3.0
+ham-ISIC_0026117,dermatology,processed/ham10000/ISIC_0026117.jpg,ham:HAM_0005984,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,2.0
+ham-ISIC_0026496,dermatology,processed/ham10000/ISIC_0026496.jpg,ham:HAM_0005757,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,2.0
+ham-ISIC_0026766,dermatology,processed/ham10000/ISIC_0026766.jpg,ham:HAM_0005982,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,1.0
+ham-ISIC_0026829,dermatology,processed/ham10000/ISIC_0026829.jpg,ham:HAM_0007497,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,3.0
+ham-ISIC_0026957,dermatology,processed/ham10000/ISIC_0026957.jpg,ham:HAM_0001369,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,1.0
+ham-ISIC_0027291,dermatology,processed/ham10000/ISIC_0027291.jpg,ham:HAM_0006904,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,3.0
+ham-ISIC_0027337,dermatology,processed/ham10000/ISIC_0027337.jpg,ham:HAM_0003778,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0027473,dermatology,processed/ham10000/ISIC_0027473.jpg,ham:HAM_0002959,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,3.0
+ham-ISIC_0027478,dermatology,processed/ham10000/ISIC_0027478.jpg,ham:HAM_0003593,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0027601,dermatology,processed/ham10000/ISIC_0027601.jpg,ham:HAM_0005842,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0027631,dermatology,processed/ham10000/ISIC_0027631.jpg,ham:HAM_0004440,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,2.0
+ham-ISIC_0028303,dermatology,processed/ham10000/ISIC_0028303.jpg,ham:HAM_0005030,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,3.0
+ham-ISIC_0028419,dermatology,processed/ham10000/ISIC_0028419.jpg,ham:HAM_0003941,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,1.0
+ham-ISIC_0028495,dermatology,processed/ham10000/ISIC_0028495.jpg,ham:HAM_0000195,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0028568,dermatology,processed/ham10000/ISIC_0028568.jpg,ham:HAM_0001434,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0028728,dermatology,processed/ham10000/ISIC_0028728.jpg,ham:HAM_0005026,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,3.0
+ham-ISIC_0028989,dermatology,processed/ham10000/ISIC_0028989.jpg,ham:HAM_0004487,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0029123,dermatology,processed/ham10000/ISIC_0029123.jpg,ham:HAM_0000451,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0029331,dermatology,processed/ham10000/ISIC_0029331.jpg,ham:HAM_0002069,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,2.0
+ham-ISIC_0029466,dermatology,processed/ham10000/ISIC_0029466.jpg,ham:HAM_0002021,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,2.0
+ham-ISIC_0030145,dermatology,processed/ham10000/ISIC_0030145.jpg,ham:HAM_0001326,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0030181,dermatology,processed/ham10000/ISIC_0030181.jpg,ham:HAM_0005985,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,3.0
+ham-ISIC_0030800,dermatology,processed/ham10000/ISIC_0030800.jpg,ham:HAM_0005921,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0031057,dermatology,processed/ham10000/ISIC_0031057.jpg,ham:HAM_0005509,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,2.0
+ham-ISIC_0031236,dermatology,processed/ham10000/ISIC_0031236.jpg,ham:HAM_0002744,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0031266,dermatology,processed/ham10000/ISIC_0031266.jpg,ham:HAM_0006609,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0031272,dermatology,processed/ham10000/ISIC_0031272.jpg,ham:HAM_0006384,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0031526,dermatology,processed/ham10000/ISIC_0031526.jpg,ham:HAM_0007588,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,1.0
+ham-ISIC_0031539,dermatology,processed/ham10000/ISIC_0031539.jpg,ham:HAM_0005302,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0031552,dermatology,processed/ham10000/ISIC_0031552.jpg,ham:HAM_0006588,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0031749,dermatology,processed/ham10000/ISIC_0031749.jpg,ham:HAM_0002791,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,2.0
+ham-ISIC_0031789,dermatology,processed/ham10000/ISIC_0031789.jpg,ham:HAM_0002717,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0032061,dermatology,processed/ham10000/ISIC_0032061.jpg,ham:HAM_0004685,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,2.0
+ham-ISIC_0032185,dermatology,processed/ham10000/ISIC_0032185.jpg,ham:HAM_0006111,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,3.0
+ham-ISIC_0032194,dermatology,processed/ham10000/ISIC_0032194.jpg,ham:HAM_0003596,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,1.0
+ham-ISIC_0032307,dermatology,processed/ham10000/ISIC_0032307.jpg,ham:HAM_0001301,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0032696,dermatology,processed/ham10000/ISIC_0032696.jpg,ham:HAM_0000993,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3.0,1.0
+ham-ISIC_0033301,dermatology,processed/ham10000/ISIC_0033301.jpg,ham:HAM_0005478,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,2.0
+ham-ISIC_0033366,dermatology,processed/ham10000/ISIC_0033366.jpg,ham:HAM_0000879,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,2.0
+ham-ISIC_0034047,dermatology,processed/ham10000/ISIC_0034047.jpg,ham:HAM_0002559,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,1.0,3.0
+ham-ISIC_0034058,dermatology,processed/ham10000/ISIC_0034058.jpg,ham:HAM_0000263,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,2.0,1.0
+ham-ISIC_0024904,dermatology,processed/ham10000/ISIC_0024904.jpg,ham:HAM_0002914,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,3.0
+ham-ISIC_0025599,dermatology,processed/ham10000/ISIC_0025599.jpg,ham:HAM_0004765,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,3.0
+ham-ISIC_0025807,dermatology,processed/ham10000/ISIC_0025807.jpg,ham:HAM_0003771,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,1.0
+ham-ISIC_0026456,dermatology,processed/ham10000/ISIC_0026456.jpg,ham:HAM_0006203,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,2.0
+ham-ISIC_0026693,dermatology,processed/ham10000/ISIC_0026693.jpg,ham:HAM_0003839,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,3.0
+ham-ISIC_0027159,dermatology,processed/ham10000/ISIC_0027159.jpg,ham:HAM_0004877,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,1.0
+ham-ISIC_0027385,dermatology,processed/ham10000/ISIC_0027385.jpg,ham:HAM_0004455,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,3.0
+ham-ISIC_0027903,dermatology,processed/ham10000/ISIC_0027903.jpg,ham:HAM_0006156,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,2.0
+ham-ISIC_0028146,dermatology,processed/ham10000/ISIC_0028146.jpg,ham:HAM_0005471,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,1.0
+ham-ISIC_0028163,dermatology,processed/ham10000/ISIC_0028163.jpg,ham:HAM_0006617,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,1.0
+ham-ISIC_0029404,dermatology,processed/ham10000/ISIC_0029404.jpg,ham:HAM_0002692,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,1.0
+ham-ISIC_0029448,dermatology,processed/ham10000/ISIC_0029448.jpg,ham:HAM_0002218,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,1.0
+ham-ISIC_0029514,dermatology,processed/ham10000/ISIC_0029514.jpg,ham:HAM_0007614,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,1.0
+ham-ISIC_0029889,dermatology,processed/ham10000/ISIC_0029889.jpg,ham:HAM_0006324,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,2.0
+ham-ISIC_0030770,dermatology,processed/ham10000/ISIC_0030770.jpg,ham:HAM_0002538,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,1.0
+ham-ISIC_0030956,dermatology,processed/ham10000/ISIC_0030956.jpg,ham:HAM_0005713,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,2.0
+ham-ISIC_0031090,dermatology,processed/ham10000/ISIC_0031090.jpg,ham:HAM_0001719,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,3.0
+ham-ISIC_0031270,dermatology,processed/ham10000/ISIC_0031270.jpg,ham:HAM_0006889,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,3.0
+ham-ISIC_0031648,dermatology,processed/ham10000/ISIC_0031648.jpg,ham:HAM_0005989,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,2.0
+ham-ISIC_0031759,dermatology,processed/ham10000/ISIC_0031759.jpg,ham:HAM_0003925,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,2.0
+ham-ISIC_0031901,dermatology,processed/ham10000/ISIC_0031901.jpg,ham:HAM_0001920,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,1.0
+ham-ISIC_0031950,dermatology,processed/ham10000/ISIC_0031950.jpg,ham:HAM_0005158,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,2.0
+ham-ISIC_0032076,dermatology,processed/ham10000/ISIC_0032076.jpg,ham:HAM_0005155,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,2.0
+ham-ISIC_0032270,dermatology,processed/ham10000/ISIC_0032270.jpg,ham:HAM_0005270,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,1.0
+ham-ISIC_0032614,dermatology,processed/ham10000/ISIC_0032614.jpg,ham:HAM_0006946,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,2.0
+ham-ISIC_0032745,dermatology,processed/ham10000/ISIC_0032745.jpg,ham:HAM_0000494,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,3.0
+ham-ISIC_0032867,dermatology,processed/ham10000/ISIC_0032867.jpg,ham:HAM_0004776,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,3.0
+ham-ISIC_0033031,dermatology,processed/ham10000/ISIC_0033031.jpg,ham:HAM_0003862,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,3.0
+ham-ISIC_0033230,dermatology,processed/ham10000/ISIC_0033230.jpg,ham:HAM_0007097,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,2.0
+ham-ISIC_0033450,dermatology,processed/ham10000/ISIC_0033450.jpg,ham:HAM_0005878,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,2.0,1.0
+ham-ISIC_0033591,dermatology,processed/ham10000/ISIC_0033591.jpg,ham:HAM_0004791,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,2.0
+ham-ISIC_0033969,dermatology,processed/ham10000/ISIC_0033969.jpg,ham:HAM_0000940,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,3.0,1.0
+ham-ISIC_0034196,dermatology,processed/ham10000/ISIC_0034196.jpg,ham:HAM_0001852,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,vasc,1.0,3.0
+ham-ISIC_0024973,dermatology,processed/ham10000/ISIC_0024973.jpg,ham:HAM_0007227,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,2.0
+ham-ISIC_0025154,dermatology,processed/ham10000/ISIC_0025154.jpg,ham:HAM_0001177,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,2.0
+ham-ISIC_0025302,dermatology,processed/ham10000/ISIC_0025302.jpg,ham:HAM_0007421,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,1.0
+ham-ISIC_0025668,dermatology,processed/ham10000/ISIC_0025668.jpg,ham:HAM_0007051,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,2.0
+ham-ISIC_0025954,dermatology,processed/ham10000/ISIC_0025954.jpg,ham:HAM_0002706,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,1.0
+ham-ISIC_0026789,dermatology,processed/ham10000/ISIC_0026789.jpg,ham:HAM_0003110,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,1.0
+ham-ISIC_0027613,dermatology,processed/ham10000/ISIC_0027613.jpg,ham:HAM_0005684,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,3.0
+ham-ISIC_0027727,dermatology,processed/ham10000/ISIC_0027727.jpg,ham:HAM_0004036,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,2.0
+ham-ISIC_0028790,dermatology,processed/ham10000/ISIC_0028790.jpg,ham:HAM_0005276,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,1.0
+ham-ISIC_0028926,dermatology,processed/ham10000/ISIC_0028926.jpg,ham:HAM_0000720,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,3.0
+ham-ISIC_0029039,dermatology,processed/ham10000/ISIC_0029039.jpg,ham:HAM_0004317,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,2.0
+ham-ISIC_0029248,dermatology,processed/ham10000/ISIC_0029248.jpg,ham:HAM_0004756,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,1.0
+ham-ISIC_0029578,dermatology,processed/ham10000/ISIC_0029578.jpg,ham:HAM_0002895,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,3.0
+ham-ISIC_0029760,dermatology,processed/ham10000/ISIC_0029760.jpg,ham:HAM_0004330,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,3.0
+ham-ISIC_0029962,dermatology,processed/ham10000/ISIC_0029962.jpg,ham:HAM_0007410,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,2.0
+ham-ISIC_0029967,dermatology,processed/ham10000/ISIC_0029967.jpg,ham:HAM_0004960,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,1.0
+ham-ISIC_0030021,dermatology,processed/ham10000/ISIC_0030021.jpg,ham:HAM_0001164,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,3.0
+ham-ISIC_0030244,dermatology,processed/ham10000/ISIC_0030244.jpg,ham:HAM_0007526,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,3.0
+ham-ISIC_0030321,dermatology,processed/ham10000/ISIC_0030321.jpg,ham:HAM_0003555,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,3.0
+ham-ISIC_0030427,dermatology,processed/ham10000/ISIC_0030427.jpg,ham:HAM_0004371,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,3.0
+ham-ISIC_0030579,dermatology,processed/ham10000/ISIC_0030579.jpg,ham:HAM_0002546,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,2.0
+ham-ISIC_0030757,dermatology,processed/ham10000/ISIC_0030757.jpg,ham:HAM_0003290,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,1.0
+ham-ISIC_0031309,dermatology,processed/ham10000/ISIC_0031309.jpg,ham:HAM_0004103,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,1.0,3.0
+ham-ISIC_0031344,dermatology,processed/ham10000/ISIC_0031344.jpg,ham:HAM_0005861,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,3.0
+ham-ISIC_0031429,dermatology,processed/ham10000/ISIC_0031429.jpg,ham:HAM_0007225,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,3.0
+ham-ISIC_0032138,dermatology,processed/ham10000/ISIC_0032138.jpg,ham:HAM_0005492,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,3.0,2.0
+ham-ISIC_0032410,dermatology,processed/ham10000/ISIC_0032410.jpg,ham:HAM_0005518,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,1.0
+ham-ISIC_0032941,dermatology,processed/ham10000/ISIC_0032941.jpg,ham:HAM_0001785,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,3.0
+ham-ISIC_0033790,dermatology,processed/ham10000/ISIC_0033790.jpg,ham:HAM_0002909,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,df,2.0,3.0
+ham-ISIC_0025051,dermatology,processed/ham10000/ISIC_0025051.jpg,ham:HAM_0000896,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,2.0
+ham-ISIC_0025100,dermatology,processed/ham10000/ISIC_0025100.jpg,ham:HAM_0000448,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,2.0
+ham-ISIC_0025422,dermatology,processed/ham10000/ISIC_0025422.jpg,ham:HAM_0002572,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,3.0
+ham-ISIC_0025887,dermatology,processed/ham10000/ISIC_0025887.jpg,ham:HAM_0006390,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0025938,dermatology,processed/ham10000/ISIC_0025938.jpg,ham:HAM_0000904,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0025960,dermatology,processed/ham10000/ISIC_0025960.jpg,ham:HAM_0002142,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,3.0
+ham-ISIC_0026901,dermatology,processed/ham10000/ISIC_0026901.jpg,ham:HAM_0001716,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0027109,dermatology,processed/ham10000/ISIC_0027109.jpg,ham:HAM_0006685,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,3.0
+ham-ISIC_0027181,dermatology,processed/ham10000/ISIC_0027181.jpg,ham:HAM_0003640,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0027645,dermatology,processed/ham10000/ISIC_0027645.jpg,ham:HAM_0006605,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0027671,dermatology,processed/ham10000/ISIC_0027671.jpg,ham:HAM_0000971,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,2.0
+ham-ISIC_0027942,dermatology,processed/ham10000/ISIC_0027942.jpg,ham:HAM_0001041,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0028280,dermatology,processed/ham10000/ISIC_0028280.jpg,ham:HAM_0001002,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,3.0
+ham-ISIC_0028287,dermatology,processed/ham10000/ISIC_0028287.jpg,ham:HAM_0006934,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0028390,dermatology,processed/ham10000/ISIC_0028390.jpg,ham:HAM_0000188,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,3.0
+ham-ISIC_0029369,dermatology,processed/ham10000/ISIC_0029369.jpg,ham:HAM_0004505,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,2.0
+ham-ISIC_0029409,dermatology,processed/ham10000/ISIC_0029409.jpg,ham:HAM_0003677,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0029577,dermatology,processed/ham10000/ISIC_0029577.jpg,ham:HAM_0000886,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,1.0
+ham-ISIC_0029641,dermatology,processed/ham10000/ISIC_0029641.jpg,ham:HAM_0002675,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0029733,dermatology,processed/ham10000/ISIC_0029733.jpg,ham:HAM_0005750,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,2.0
+ham-ISIC_0029833,dermatology,processed/ham10000/ISIC_0029833.jpg,ham:HAM_0006664,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0030397,dermatology,processed/ham10000/ISIC_0030397.jpg,ham:HAM_0005614,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,3.0
+ham-ISIC_0030456,dermatology,processed/ham10000/ISIC_0030456.jpg,ham:HAM_0000194,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0030920,dermatology,processed/ham10000/ISIC_0030920.jpg,ham:HAM_0007385,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0031360,dermatology,processed/ham10000/ISIC_0031360.jpg,ham:HAM_0000291,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0031418,dermatology,processed/ham10000/ISIC_0031418.jpg,ham:HAM_0002942,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,2.0
+ham-ISIC_0031674,dermatology,processed/ham10000/ISIC_0031674.jpg,ham:HAM_0006837,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0031866,dermatology,processed/ham10000/ISIC_0031866.jpg,ham:HAM_0003423,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,1.0
+ham-ISIC_0031984,dermatology,processed/ham10000/ISIC_0031984.jpg,ham:HAM_0006430,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0032148,dermatology,processed/ham10000/ISIC_0032148.jpg,ham:HAM_0000521,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,3.0
+ham-ISIC_0032257,dermatology,processed/ham10000/ISIC_0032257.jpg,ham:HAM_0006457,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,2.0
+ham-ISIC_0032362,dermatology,processed/ham10000/ISIC_0032362.jpg,ham:HAM_0007127,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,3.0
+ham-ISIC_0032428,dermatology,processed/ham10000/ISIC_0032428.jpg,ham:HAM_0004410,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,3.0
+ham-ISIC_0032496,dermatology,processed/ham10000/ISIC_0032496.jpg,ham:HAM_0005578,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,3.0
+ham-ISIC_0032787,dermatology,processed/ham10000/ISIC_0032787.jpg,ham:HAM_0001935,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,3.0
+ham-ISIC_0032838,dermatology,processed/ham10000/ISIC_0032838.jpg,ham:HAM_0001264,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,3.0
+ham-ISIC_0032885,dermatology,processed/ham10000/ISIC_0032885.jpg,ham:HAM_0003713,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,2.0
+ham-ISIC_0032899,dermatology,processed/ham10000/ISIC_0032899.jpg,ham:HAM_0002721,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,1.0
+ham-ISIC_0033113,dermatology,processed/ham10000/ISIC_0033113.jpg,ham:HAM_0001400,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,2.0
+ham-ISIC_0033365,dermatology,processed/ham10000/ISIC_0033365.jpg,ham:HAM_0006634,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,1.0
+ham-ISIC_0033657,dermatology,processed/ham10000/ISIC_0033657.jpg,ham:HAM_0006491,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,3.0,3.0
+ham-ISIC_0033665,dermatology,processed/ham10000/ISIC_0033665.jpg,ham:HAM_0002582,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,1.0
+ham-ISIC_0033825,dermatology,processed/ham10000/ISIC_0033825.jpg,ham:HAM_0007552,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,1.0,3.0
+ham-ISIC_0034226,dermatology,processed/ham10000/ISIC_0034226.jpg,ham:HAM_0001905,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,nv,2.0,2.0
+ham-ISIC_0024381,dermatology,processed/ham10000/ISIC_0024381.jpg,ham:HAM_0001057,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,1.0
+ham-ISIC_0024726,dermatology,processed/ham10000/ISIC_0024726.jpg,ham:HAM_0005125,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,1.0
+ham-ISIC_0024741,dermatology,processed/ham10000/ISIC_0024741.jpg,ham:HAM_0000770,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0024890,dermatology,processed/ham10000/ISIC_0024890.jpg,ham:HAM_0007439,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,1.0
+ham-ISIC_0025140,dermatology,processed/ham10000/ISIC_0025140.jpg,ham:HAM_0000907,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0025529,dermatology,processed/ham10000/ISIC_0025529.jpg,ham:HAM_0000898,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,3.0
+ham-ISIC_0025830,dermatology,processed/ham10000/ISIC_0025830.jpg,ham:HAM_0007232,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,3.0
+ham-ISIC_0025838,dermatology,processed/ham10000/ISIC_0025838.jpg,ham:HAM_0001362,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,1.0
+ham-ISIC_0025867,dermatology,processed/ham10000/ISIC_0025867.jpg,ham:HAM_0007220,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,3.0
+ham-ISIC_0026219,dermatology,processed/ham10000/ISIC_0026219.jpg,ham:HAM_0006399,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,1.0
+ham-ISIC_0026409,dermatology,processed/ham10000/ISIC_0026409.jpg,ham:HAM_0000893,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,1.0
+ham-ISIC_0026623,dermatology,processed/ham10000/ISIC_0026623.jpg,ham:HAM_0003800,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0026844,dermatology,processed/ham10000/ISIC_0026844.jpg,ham:HAM_0004114,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,1.0
+ham-ISIC_0026849,dermatology,processed/ham10000/ISIC_0026849.jpg,ham:HAM_0004545,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0027355,dermatology,processed/ham10000/ISIC_0027355.jpg,ham:HAM_0005968,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,2.0
+ham-ISIC_0027953,dermatology,processed/ham10000/ISIC_0027953.jpg,ham:HAM_0006907,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,3.0
+ham-ISIC_0027996,dermatology,processed/ham10000/ISIC_0027996.jpg,ham:HAM_0003152,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,1.0
+ham-ISIC_0028376,dermatology,processed/ham10000/ISIC_0028376.jpg,ham:HAM_0004630,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,1.0
+ham-ISIC_0028593,dermatology,processed/ham10000/ISIC_0028593.jpg,ham:HAM_0003120,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,2.0
+ham-ISIC_0028707,dermatology,processed/ham10000/ISIC_0028707.jpg,ham:HAM_0000920,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,3.0
+ham-ISIC_0028792,dermatology,processed/ham10000/ISIC_0028792.jpg,ham:HAM_0001608,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0029060,dermatology,processed/ham10000/ISIC_0029060.jpg,ham:HAM_0005075,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,2.0
+ham-ISIC_0029249,dermatology,processed/ham10000/ISIC_0029249.jpg,ham:HAM_0005869,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,2.0
+ham-ISIC_0029329,dermatology,processed/ham10000/ISIC_0029329.jpg,ham:HAM_0002844,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,3.0
+ham-ISIC_0029682,dermatology,processed/ham10000/ISIC_0029682.jpg,ham:HAM_0004029,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,1.0
+ham-ISIC_0029770,dermatology,processed/ham10000/ISIC_0029770.jpg,ham:HAM_0004928,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,1.0
+ham-ISIC_0029789,dermatology,processed/ham10000/ISIC_0029789.jpg,ham:HAM_0001562,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,3.0
+ham-ISIC_0030649,dermatology,processed/ham10000/ISIC_0030649.jpg,ham:HAM_0005420,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,1.0
+ham-ISIC_0030683,dermatology,processed/ham10000/ISIC_0030683.jpg,ham:HAM_0001024,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,3.0
+ham-ISIC_0030706,dermatology,processed/ham10000/ISIC_0030706.jpg,ham:HAM_0003089,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,1.0
+ham-ISIC_0030758,dermatology,processed/ham10000/ISIC_0030758.jpg,ham:HAM_0000519,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0030783,dermatology,processed/ham10000/ISIC_0030783.jpg,ham:HAM_0006513,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,2.0
+ham-ISIC_0031326,dermatology,processed/ham10000/ISIC_0031326.jpg,ham:HAM_0007207,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,1.0
+ham-ISIC_0031334,dermatology,processed/ham10000/ISIC_0031334.jpg,ham:HAM_0006310,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,2.0
+ham-ISIC_0031449,dermatology,processed/ham10000/ISIC_0031449.jpg,ham:HAM_0001536,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0031519,dermatology,processed/ham10000/ISIC_0031519.jpg,ham:HAM_0000149,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,1.0
+ham-ISIC_0031630,dermatology,processed/ham10000/ISIC_0031630.jpg,ham:HAM_0003682,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,3.0
+ham-ISIC_0031686,dermatology,processed/ham10000/ISIC_0031686.jpg,ham:HAM_0007261,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,2.0
+ham-ISIC_0031819,dermatology,processed/ham10000/ISIC_0031819.jpg,ham:HAM_0005527,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,3.0
+ham-ISIC_0032013,dermatology,processed/ham10000/ISIC_0032013.jpg,ham:HAM_0002299,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,3.0
+ham-ISIC_0032757,dermatology,processed/ham10000/ISIC_0032757.jpg,ham:HAM_0000527,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,3.0
+ham-ISIC_0033280,dermatology,processed/ham10000/ISIC_0033280.jpg,ham:HAM_0001385,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3.0,1.0
+ham-ISIC_0033523,dermatology,processed/ham10000/ISIC_0033523.jpg,ham:HAM_0003770,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,1.0,3.0
+ham-ISIC_0034011,dermatology,processed/ham10000/ISIC_0034011.jpg,ham:HAM_0006938,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,2.0,1.0

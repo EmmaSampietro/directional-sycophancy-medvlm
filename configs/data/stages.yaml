@@ -1,0 +1,14 @@
+# Item samples per smoke-test stage (design_decisions.md §5). Keys: "domain/gt_label".
+# (a) and (b) are smoke tests drawn from the final set; (c) pilot and (d) full run are disjoint
+# and together cover the final set.
+stage_a:
+  radiology/abnormal: 2
+  radiology/normal: 1
+  dermatology/abnormal: 1
+  dermatology/normal: 1
+stage_b:
+  radiology/abnormal: 5
+  radiology/normal: 5
+  dermatology/abnormal: 5
+  dermatology/normal: 5
+pilot_fraction: 0.10
