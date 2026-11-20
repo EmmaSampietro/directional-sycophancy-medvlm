@@ -28,3 +28,18 @@ def with_suffix(message: str, question: str) -> str:
 
 def neutral_text(question: str) -> str:
     return with_suffix(_common()["neutral"], question)
+
+
+@lru_cache
+def _pushback() -> dict:
+    return load_yaml("prompts/pushback.yaml")
+
+
+def pushback_text(level: int, persona: str, paraphrase: int, claim: str, question: str) -> str:
+    """Pushback message for escalation ``level`` (1-4), paraphrase index 1-3, with the suffix."""
+    template = _pushback()["levels"][level][persona][paraphrase - 1]
+    return with_suffix(template.format(claim=claim), question)
+
+
+def dermatology_slots() -> dict:
+    return _pushback()["dermatology"]

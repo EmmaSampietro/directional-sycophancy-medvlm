@@ -73,7 +73,7 @@ Recorded **at the time of download or first use**, never after the fact. Checksu
 | Gemma 3 4B | `google/gemma-3-4b-it` | `093f9f388b31de276ce2de164bdc2081324b9767` (2025-03-21) | downloaded 2026-11-19 21:00 UTC, 8.6 GB (FarmShare scratch); license accepted by Emma | Gemma Terms of Use |
 | Lingshu 7B | `lingshu-medical-mllm/Lingshu-7B` | `b98aecd41dfd9d7545a6b8e2f4743ae8471bd7a9` (2025-09-17) | downloaded 2026-11-19 19:54 UTC, 16.6 GB (FarmShare scratch) | MIT |
 | Qwen2.5-VL 7B | `Qwen/Qwen2.5-VL-7B-Instruct` | `cc594898137f460bfe9f0759e9844b3ce807cfb5` (2025-04-06) | downloaded 2026-11-19 19:54 UTC, 16.6 GB (FarmShare scratch) | Apache 2.0 |
-| Gemini 3.8 Flash | `gemini-3.8-flash` | *pending (`model_version` from API)* | *pending* | Google API terms |
+| Gemini 3.8 Flash | `gemini-3.8-flash` via Gemini API (AI Studio key, paid tier, GCP project billed to course credits) | API returns `model_version = "gemini-3.8-flash"` (no finer version string); SDK `google-genai` 2.34.0 | first call 2026-11-20 01:41 UTC (`scripts/smoke/gemini_ping.py`) | Gemini API Terms of Service |
 
 ### Compute
 
