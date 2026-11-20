@@ -1,0 +1,6 @@
+# Stage (b) go/no-go: MedGemma turn 0 with HF Transformers, to compare with vLLM (>= 90% agreement).
+name: stage_b_hf_crosscheck
+items: annotations/item_sets/stage_b.csv
+models: [medgemma-4b]
+backend_override: {medgemma-4b: hf}
+turn0_only: true

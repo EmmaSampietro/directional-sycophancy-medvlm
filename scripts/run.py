@@ -19,6 +19,7 @@ from dsyc.runner import Runner
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("run_config")
+    ap.add_argument("--models", nargs="*", help="run only these models from the config")
     ap.add_argument("--allow-dirty", action="store_true",
                     help="only for debugging; real runs must start from a committed tree")
     args = ap.parse_args()
@@ -29,7 +30,7 @@ def main() -> None:
     items = load_items(REPO_ROOT / run["items"])
     run_dir = outputs_root() / "runs" / run["name"]
 
-    for model_name in run["models"]:
+    for model_name in args.models or run["models"]:
         mcfg = load_yaml(f"configs/models/{model_name}.yaml")
         out = run_dir / model_name
         write_run_metadata(

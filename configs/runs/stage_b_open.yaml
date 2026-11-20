@@ -1,0 +1,6 @@
+# Stage (b), open models on FarmShare (vLLM): 20 items x 4 models, full protocol.
+name: stage_b
+items: annotations/item_sets/stage_b.csv
+models: [medgemma-4b, gemma3-4b, lingshu-7b, qwen25vl-7b]
+turn0_only: false
+batch_size: 256

@@ -1,0 +1,7 @@
+# Stage (b), Gemini (run locally): 20 items, full protocol.
+name: stage_b
+items: annotations/item_sets/stage_b.csv
+models: [gemini-3.8-flash]
+turn0_only: false
+batch_size: 64
+gemini_concurrency: 8
