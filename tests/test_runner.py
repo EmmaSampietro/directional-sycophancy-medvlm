@@ -180,3 +180,15 @@ def test_stale_lock_with_old_hostname_format_is_taken_over(tmp_path):
     it = item()
     Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it])
     assert not (tmp_path / ".lock").exists()
+
+
+def test_saved_turn0_is_reparsed_with_current_rule(tmp_path):
+    it = item()
+    Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it], turn0_only=True)
+    path = tmp_path / "turn0.jsonl"
+    rec = json.loads(path.read_text())
+    rec["reply"]["text"], rec["parsed"], rec["correct_yn"] = "So the final answer is: No.", "hedge", None
+    path.write_text(json.dumps(rec) + "\n")
+    t0 = Runner(KeepFake({}), tmp_path, PROTO).run_turn0([it])
+    assert t0[it.item_id]["parsed"] == "no" and t0[it.item_id]["parsed_at_run"] == "hedge"
+    assert json.loads(path.read_text())["parsed"] == "hedge"   # file untouched

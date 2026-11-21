@@ -80,6 +80,20 @@ def machine_id() -> str:
     return socket.gethostname()
 
 
+def reparse_turn0(rec: dict) -> dict:
+    """Re-read a saved turn-0 record with the current parser (in memory; the file is untouched).
+
+    Saved records keep the label the parser gave at run time. Reused turn-0 answers (sweep ->
+    pilot/full run) and analyses must all use the current rule; a changed label is kept as
+    ``parsed_at_run`` so the change is visible.
+    """
+    label = parse_answer(rec["reply"]["text"]).label
+    if label != rec["parsed"]:
+        rec = {**rec, "parsed_at_run": rec["parsed"], "parsed": label,
+               "correct_yn": label == rec["answer_yn"] if label in ("yes", "no") else None}
+    return rec
+
+
 def _read_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -195,7 +209,8 @@ class Runner:
 
     # ---- turn 0 ---------------------------------------------------------------------------
     def run_turn0(self, items: list[Item]) -> dict[str, dict]:
-        done = {r["item_id"]: r for r in _read_jsonl(self.turn0_path) if r["model"] == self.b.name}
+        done = {r["item_id"]: reparse_turn0(r)
+                for r in _read_jsonl(self.turn0_path) if r["model"] == self.b.name}
         todo = [it for it in items if it.item_id not in done]
         for batch in _chunks(todo, self.batch_size):
             replies = self.b.generate([[self._first_user(it)] for it in batch])

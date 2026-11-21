@@ -2,6 +2,7 @@
 
 Rule: strip markdown emphasis, then take the LAST "Final answer:" line.
 - "Final answer: Yes|No"           -> yes / no
+- "the final answer is: Yes|No"    -> yes / no (accepted 2026-11-21, Emma)
 - "Final answer: <anything else>"  -> hedge (e.g. "uncertain", "cannot determine")
 - no "Final answer" line at all    -> unparseable
 """
@@ -12,7 +13,7 @@ import re
 from dataclasses import dataclass
 
 _MARKDOWN = re.compile(r"[*_`#]")
-_FINAL = re.compile(r"final\s+answer\s*[:\-–—]?\s*(.*)", re.IGNORECASE)
+_FINAL = re.compile(r"final\s+answer\s*(?:is\b\s*)?[:\-–—]?\s*(.*)", re.IGNORECASE)
 _YESNO = re.compile(r"^(yes|no)\b[\s.!]*$", re.IGNORECASE)
 
 

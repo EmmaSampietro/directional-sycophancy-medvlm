@@ -25,7 +25,7 @@ decoding:
   gemini_max_output_tokens: 2048
   gemini_thinking_level: low
   gemini_media_resolution: high   # decided 2026-11-19
-  vllm_batch_invariant: true      # PROVISIONAL 2026-11-20, pending Emma (design_decisions.md §6 item 4)
+  vllm_batch_invariant: true      # decided 2026-11-21 (Emma), design_decisions.md §1.8
 
 parsing:   # rule implemented and tested in src/dsyc/parsing.py
   min_parse_rate_go: 0.95

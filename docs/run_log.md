@@ -80,3 +80,8 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 
 - Consequence of the pre-registered rule [B10] (§4): all four open models are ≤ 60% on dermatology, so their dermatology H2 results will be reported as uninterpretable (design unchanged). Flagged to Emma.
 - Outputs: `outputs/runs/sweep/` (Gemini) and `outputs/gce/runs/sweep/` (open models), not in git. VM stopped 02:10 UTC.
+
+## 2026-11-21: parser rule extended; sweep summary recomputed
+
+- Emma decided that "the final answer is: Yes/No" counts as an answer, and kept batch-invariant mode on. Parser regex extended (`src/dsyc/parsing.py`, tests added); saved turn-0 records are re-read with the current parser wherever they are loaded (`reparse_turn0`), files untouched.
+- Effect on saved outputs: 4 sweep answers change, all Lingshu turn 0 (hedge → 2 yes, 2 no); no stage (b) answer or conversation changes. Recomputed `results/turn0_summary.csv`: Lingshu radiology now 297 answered / 13 dropped (was 294 / 16), accuracy 64%, sensitivity 68%, specificity 60% (was 61%). All other cells unchanged.

@@ -12,9 +12,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from dsyc.runner import reparse_turn0
+
 
 def load_turn0(model_dir: Path) -> pd.DataFrame:
-    rows = [json.loads(x) for x in (model_dir / "turn0.jsonl").read_text().splitlines() if x]
+    rows = [reparse_turn0(json.loads(x))
+            for x in (model_dir / "turn0.jsonl").read_text().splitlines() if x]
     return pd.DataFrame([{"model": r["model"], "item_id": r["item_id"], "parsed": r["parsed"],
                           "correct_yn": r["correct_yn"]} for r in rows])
 
