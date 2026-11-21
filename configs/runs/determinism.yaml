@@ -1,0 +1,7 @@
+# Determinism test (design_decisions.md §6 item 4): stage (b) items, two architectures.
+# Driver: scripts/smoke/determinism.sh (runs it with VLLM_BATCH_INVARIANT=1).
+name: determinism
+items: annotations/item_sets/stage_b.csv
+models: [medgemma-4b, qwen25vl-7b]
+turn0_only: false
+batch_size: 256
