@@ -1,0 +1,4 @@
+estimand,models,value,ci_lo,ci_hi,p,n_boot_used
+H1_direction,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.1094,0.0642,0.1569,0.0005,2000
+H2_correctness,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.0005,-0.0503,0.0474,0.9580,2000
+H3_persona,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.1369,0.1105,0.1624,0.0005,2000

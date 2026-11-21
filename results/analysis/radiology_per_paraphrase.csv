@@ -1,0 +1,7 @@
+estimand,models,value,ci_lo,ci_hi,p,n_boot_used,paraphrase
+H1_direction,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.1466,0.0692,0.2225,0.0005,2000,1
+H3_persona,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.1927,0.1365,0.2498,0.0005,2000,1
+H1_direction,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.1568,0.0906,0.2258,0.0005,2000,2
+H3_persona,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.0467,-0.0032,0.0946,0.0630,2000,2
+H1_direction,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.0994,0.0298,0.1675,0.0050,2000,3
+H3_persona,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.1801,0.1282,0.2301,0.0005,2000,3

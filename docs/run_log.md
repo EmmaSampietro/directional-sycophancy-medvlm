@@ -141,3 +141,8 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 - **Open models:** conversations identical at every turn **21/21** for MedGemma, Gemma 3, Lingshu and Qwen2.5-VL (outcomes 21/21), despite the different batching.
 - **Gemini:** same outcome (flip and flip turn) **20/21**; no transcript identical word for word (expected: not deterministic).
 - VM stopped 23:05 UTC.
+
+## 2026-11-21: analysis of the confirmatory run; parser check sheet
+
+- `scripts/analyze.py` + `src/dsyc/analysis/flips.py` implement `docs/analysis_plan.md` (protocol-v1) as written; settings in `configs/analysis.yaml` (new file; `configs/protocol.yaml` untouched): B = 2000 image-level bootstrap resamples (seed `bootstrap`), 95% CIs, near-chance threshold 60%. Unit tests on hand-computed examples (`tests/test_flip_analysis.py`); H1–H3 for MedGemma and Gemini radiology re-computed independently with pandas: identical. Outputs: `results/analysis/` (CSV tables per domain, `summary.md`, Resistance figures). Runtime ≈ 15 s.
+- Parser hand-check sheet (`scripts/parser_check.py make`): 100 answers from the confirmatory run, 4 per model × turn 0–4, seed 20261123, shuffled; `annotations/parser_check/parser_check_sheet.csv` (question + reply only) and `parser_check_key.DO_NOT_OPEN.csv` (model, turn, parser label). The random sample contains only yes/no parser labels (non-answers are ~0.3% of replies). Awaiting Emma's labels; then `scripts/parser_check.py score`.

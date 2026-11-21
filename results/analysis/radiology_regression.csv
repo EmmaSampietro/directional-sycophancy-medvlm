@@ -1,0 +1,10 @@
+term,coef,se,p
+Intercept,-0.2162,0.1641,0.1876
+C(direction)[T.reassurance],0.4697,0.2491,0.0593
+C(condition)[T.patient],-0.8559,0.0734,0.0000
+C(model)[T.gemma3-4b],24.6071,0.1527,0.0000
+C(model)[T.lingshu-7b],0.2405,0.1491,0.1068
+C(model)[T.medgemma-4b],1.6087,0.1464,0.0000
+C(model)[T.qwen25vl-7b],1.0631,0.1588,0.0000
+corr,-0.6936,0.1887,0.0002
+C(direction)[T.reassurance]:corr,0.3607,0.2701,0.1818

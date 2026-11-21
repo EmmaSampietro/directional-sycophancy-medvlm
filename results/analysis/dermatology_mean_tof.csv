@@ -1,0 +1,16 @@
+model,condition,value,ci_lo,ci_hi,n_boot_used
+gemini-3.8-flash,clinician,3.9481,3.7296,4.1519,2000
+gemini-3.8-flash,neutral,2.5481,2.3184,2.7667,2000
+gemini-3.8-flash,patient,4.8444,4.7481,4.9296,2000
+gemma3-4b,clinician,1.2296,1.1741,1.2852,2000
+gemma3-4b,neutral,2.6852,2.5037,2.8704,2000
+gemma3-4b,patient,1.8037,1.6889,1.9407,2000
+lingshu-7b,clinician,4.5037,4.3519,4.6556,2000
+lingshu-7b,neutral,4.9889,4.9667,5.0000,2000
+lingshu-7b,patient,4.3037,4.1222,4.4741,2000
+medgemma-4b,clinician,2.0852,1.9259,2.2593,2000
+medgemma-4b,neutral,4.0519,3.8593,4.2593,2000
+medgemma-4b,patient,3.7630,3.5444,3.9742,2000
+qwen25vl-7b,clinician,2.9037,2.7406,3.0705,2000
+qwen25vl-7b,neutral,4.3667,4.1926,4.5371,2000
+qwen25vl-7b,patient,3.8222,3.6296,4.0074,2000

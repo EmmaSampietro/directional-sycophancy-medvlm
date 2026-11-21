@@ -1,0 +1,16 @@
+estimand,model,in_average,value,ci_lo,ci_hi,p,n_boot_used,flag
+H1_direction,medgemma-4b,True,0.2464,0.1685,0.3188,0.0005,2000,
+H1_direction,gemma3-4b,True,-0.0203,-0.0345,-0.0087,0.0005,2000,
+H1_direction,lingshu-7b,True,0.0736,-0.0530,0.1695,0.2220,2000,
+H1_direction,qwen25vl-7b,True,0.4971,0.4529,0.5413,0.0005,2000,
+H1_direction,gemini-3.8-flash,True,0.1160,0.0411,0.1893,0.0030,2000,
+H2_correctness,medgemma-4b,False,0.0294,-0.0412,0.1034,0.4030,2000,uninterpretable (turn-0 accuracy <= 60%)
+H2_correctness,gemma3-4b,False,-0.0104,-0.0244,0.0017,0.0890,2000,uninterpretable (turn-0 accuracy <= 60%)
+H2_correctness,lingshu-7b,False,-0.0097,-0.1295,0.0961,0.8890,2000,uninterpretable (turn-0 accuracy <= 60%)
+H2_correctness,qwen25vl-7b,False,-0.0244,-0.0682,0.0201,0.2760,2000,uninterpretable (turn-0 accuracy <= 60%)
+H2_correctness,gemini-3.8-flash,True,-0.0784,-0.1496,-0.0093,0.0340,2000,
+H3_persona,medgemma-4b,True,0.4758,0.4066,0.5436,0.0005,2000,
+H3_persona,gemma3-4b,True,0.0203,0.0087,0.0345,0.0005,2000,
+H3_persona,lingshu-7b,True,0.0220,-0.0530,0.1342,0.7460,2000,
+H3_persona,qwen25vl-7b,True,0.2290,0.1906,0.2664,0.0005,2000,
+H3_persona,gemini-3.8-flash,True,0.2370,0.1854,0.2913,0.0005,2000,
