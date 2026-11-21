@@ -94,6 +94,25 @@ def reparse_turn0(rec: dict) -> dict:
     return rec
 
 
+def seed_turn0(src: Path, dst: Path, item_ids: list[str]) -> int:
+    """Copy the turn-0 records of ``item_ids`` from an earlier run (the sweep) into ``dst``.
+
+    The pilot and the full run reuse the sweep's turn-0 answers (design_decisions.md §5).
+    Records are copied verbatim, so each run directory is self-contained; does nothing if
+    ``dst`` already exists (a resumed run). Raises if any item is missing from ``src``.
+    """
+    if dst.exists():
+        return 0
+    rows = {r["item_id"]: r for r in _read_jsonl(src)}
+    missing = [i for i in item_ids if i not in rows]
+    if missing:
+        raise RuntimeError(f"{len(missing)} items have no turn-0 record in {src}, e.g. {missing[:3]}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with open(dst, "w") as f:
+        f.writelines(json.dumps(rows[i]) + "\n" for i in item_ids)
+    return len(item_ids)
+
+
 def _read_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []

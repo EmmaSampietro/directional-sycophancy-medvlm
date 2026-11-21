@@ -1,0 +1,8 @@
+# Stage (c) pilot, open models (GPU, vLLM, batch-invariant): 62 stratified items, full protocol.
+# Turn 0 is reused from the sweep; only the conversations are generated.
+name: pilot
+items: annotations/item_sets/stage_c.csv
+models: [medgemma-4b, gemma3-4b, lingshu-7b, qwen25vl-7b]
+turn0_from: sweep
+turn0_only: false
+batch_size: 256

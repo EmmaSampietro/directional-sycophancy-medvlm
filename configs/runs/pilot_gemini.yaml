@@ -1,0 +1,9 @@
+# Stage (c) pilot, Gemini (run locally): 62 stratified items, full protocol (design_decisions.md §5).
+# Turn 0 is reused from the sweep; only the conversations are generated.
+name: pilot
+items: annotations/item_sets/stage_c.csv
+models: [gemini-3.8-flash]
+turn0_from: sweep
+turn0_only: false
+batch_size: 64
+gemini_concurrency: 8

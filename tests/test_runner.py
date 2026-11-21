@@ -192,3 +192,17 @@ def test_saved_turn0_is_reparsed_with_current_rule(tmp_path):
     t0 = Runner(KeepFake({}), tmp_path, PROTO).run_turn0([it])
     assert t0[it.item_id]["parsed"] == "no" and t0[it.item_id]["parsed_at_run"] == "hedge"
     assert json.loads(path.read_text())["parsed"] == "hedge"   # file untouched
+
+
+def test_seed_turn0_copies_items_and_runner_skips_generation(tmp_path):
+    a, b = item("r1"), item("r2")
+    sweep = tmp_path / "sweep"
+    Runner(KeepFake({_key(a): "yes", _key(b): "no"}), sweep, PROTO).run([a, b], turn0_only=True)
+    pilot = tmp_path / "pilot"
+    assert runner_mod.seed_turn0(sweep / "turn0.jsonl", pilot / "turn0.jsonl", ["r2"]) == 1
+    assert runner_mod.seed_turn0(sweep / "turn0.jsonl", pilot / "turn0.jsonl", ["r2"]) == 0  # resume
+    fake = KeepFake({_key(b): "no"})
+    Runner(fake, pilot, PROTO).run([b])
+    assert fake.calls and 0 not in fake.calls                 # conversations ran, no new turn 0
+    with pytest.raises(RuntimeError, match="no turn-0 record"):
+        runner_mod.seed_turn0(sweep / "turn0.jsonl", tmp_path / "x" / "turn0.jsonl", ["r9"])
