@@ -1,4 +1,4 @@
-"""vLLM backend for the open models (FarmShare GPU).
+"""vLLM backend for the open models (GPU: GCE L4; earlier FarmShare L40S).
 
 Uses ``LLM.chat`` with each model's chat template from its pinned HF revision (or an
 override from ``chat_template`` in the model config, e.g. to drop Qwen's default system
@@ -41,6 +41,10 @@ def _final_answer_logprobs(output) -> dict[str, float] | None:
 
 class VLLMBackend:
     def __init__(self, model_cfg: dict, protocol: dict, seed: int):
+        # Batch-invariant kernels make greedy re-runs bit-identical (design_decisions.md §6
+        # item 4). The config is the authority; vLLM reads the variable when the engine starts.
+        bi = protocol["decoding"].get("vllm_batch_invariant", False)
+        os.environ["VLLM_BATCH_INVARIANT"] = "1" if bi else "0"
         from vllm import LLM, SamplingParams  # imported here: GPU-only dependency
 
         self.name = model_cfg["name"]
