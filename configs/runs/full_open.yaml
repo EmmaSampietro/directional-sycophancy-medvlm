@@ -1,0 +1,8 @@
+# Stage (d) confirmatory run, open models (GCE L4, vLLM, batch-invariant): 548 items, full protocol.
+# Turn 0 is reused from the sweep; only the conversations are generated.
+name: full
+items: annotations/item_sets/stage_d.csv
+models: [medgemma-4b, gemma3-4b, lingshu-7b, qwen25vl-7b]
+turn0_from: sweep
+turn0_only: false
+batch_size: 256

@@ -1,6 +1,6 @@
 # Analysis plan
 
-**Status: DRAFT v2 (2026-11-21), agreed with Emma in outline; to be frozen at git tag `protocol-v1` before the confirmatory run (d).** v2 replaces the regression-based draft with a simpler, descriptive-first analysis (Emma, 2026-11-21; reasons in `design_decisions.md` §4). After the freeze, this file is the specification.
+**Status: FROZEN at git tag `protocol-v1` (approved by Emma, 2026-11-21) before the confirmatory run (d).** v2 replaces the regression-based draft with a simpler, descriptive-first analysis (Emma, 2026-11-21; reasons in `design_decisions.md` §4). After the freeze, this file is the specification.
 
 The analysis is deliberately simple: flip rates and their differences, with image-level bootstrap confidence intervals, plus the Resistance curves of Kim et al. so that our numbers are directly comparable to theirs. No regression model enters the main results.
 
