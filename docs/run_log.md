@@ -48,3 +48,18 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 - Result: **PASS.** turn0.jsonl 20 records, conversations.jsonl 60; no duplicates; all pre-kill records unchanged; same 60 conversation IDs as the uninterrupted stage (b) run.
 - Reported (not a criterion): versus the stage (b) run, turn-0 answers 20/20 equal but turn-0 texts only 16/20 identical; conversation outcomes (flipped, flip turn) 49/60 equal (39 vs 33 flips). Even conversations finished before the kill, whose turn-1 batch matched the reference, differ in wording (6/18 identical turn-1 texts), so the differences come from vLLM's run-to-run nondeterminism, not from the resume. Added as open item 4 in `design_decisions.md` §6.
 - **Stage (b) status: all go/no-go criteria met** (transcripts reviewed by Emma; kill-and-resume passed). VM stopped at 16:26 PST. Outputs in `outputs/gce/runs/stage_b_resume_test/`.
+
+## determinism (vLLM batch-invariant mode), GCE L4, 2026-11-21 00:45–01:12 UTC (2026-11-20 16:45–17:12 PST)
+
+- Code: commit `caa25d7`; `scripts/smoke/determinism.sh` with `VLLM_BATCH_INVARIANT=1`, configs `configs/runs/determinism.yaml` (batch 256) and `determinism_bs8.yaml` (batch 8); stage (b) items; MedGemma and Qwen2.5-VL. Same VM/image as stage (b).
+- A first attempt (commit `f70cf32`, 00:37 UTC) ran both models in one process, so Qwen's engine found the GPU still held by MedGemma's and failed to start; aborted, outputs kept as `determinism_bi.ABORTED` on the VM. Fixed to one process per model (`caa25d7`).
+- Results (`scripts/smoke/compare_runs.py`):
+
+| Model | rep1 vs rep2 (same config) | rep1 vs rep3 (batch 8) | Wall time rep1 / rep2 / rep3 |
+|---|---|---|---|
+| MedGemma 4B | turn-0 texts 20/20, conversations identical 60/60, outcomes 60/60 | 18/20, 52/60, outcomes 59/60 | 3.0 / 3.1 / 4.5 min |
+| Qwen2.5-VL 7B | 20/20, 60/60, 60/60 | 20/20, 60/60, 60/60 | 5.5 / 3.2 / 6.3 min |
+| *MedGemma without the mode (stage (b) vs resume test)* | *16/20, 18/60, 49/60* | | *~5 min* |
+
+- Reading: with the mode, an uninterrupted re-run of the same config is bit-identical for both architectures, with no slowdown. Changing the batching keeps Qwen identical but not MedGemma (some Gemma-3 kernels are not batch-invariant). Pre-stated criterion (identical in both comparisons) **not fully met**; mode **provisionally adopted** (`vllm_batch_invariant: true`, commit `7d6b00f`) pending Emma, see `design_decisions.md` §6 item 4.
+- The VM shut itself down after the test (auto-stop, 01:14 UTC).
