@@ -10,6 +10,7 @@ Deadlines: milestone Nov 20 (submitting with 2 late days, i.e. Nov 22), final re
 - 2026-11-19: Folded in the pre-implementation review that Emma approved (points A1–A8, B1–B13). Tags like *[B6]* mark where each one landed.
 - 2026-11-19: Emma decided four more points: dermatology benign mix = equal-capped (§2.2); Gemini `media_resolution = high` (§1.8); a qualified final line ("Final answer: Yes, but …") counts as a hedge (§1.7); Claude drafts the VQA-RAD labels and claims and Emma reviews them (§2.1).
 - 2026-11-21: Emma decided two points: vLLM batch-invariant mode stays on (§1.8, §6 item 4); "the final answer is: Yes/No" counts as an answer (§1.7).
+- 2026-11-21: Emma simplified the analysis (§4): flip-rate differences with bootstrap CIs and Kim et al.'s Resistance curves instead of regression and a hazard model; equal weights; dermatology H2 on Gemini only.
 
 ---
 
@@ -179,6 +180,8 @@ Raw source files we already have (outside the repo): `../project_proposal/VQA_RA
 ## 4. Analysis
 
 The full specification is written to `docs/analysis_plan.md` and **frozen at git tag `protocol-v1`** before stage (d). Main points:
+
+> **Simplified 2026-11-21 (Emma).** The analysis is now descriptive-first, as in Kim et al. (who report Resistance curves, mean Turn of Flip and the Sticky Incorrect Ratio, with no regression or tests): H1–H3 are **differences in flip rates** with equal weights over models and cells, image-level bootstrap CIs and bootstrap p-values, Holm over the 3 tests per domain. Timing is shown with **Resistance curves R(1)–R(4)** and mean Turn of Flip instead of the discrete-time hazard model, which is dropped as a co-primary outcome. The template set is no longer modelled: paraphrases are balanced across items by design and reported per paraphrase. A logistic regression remains only as an appendix check. Reasons: a clearer report, direct comparability with Kim et al., and fewer modelling choices. Equal weights and the Gemini-only dermatology H2 (rule [B10]) were agreed the same day. Where the bullets below differ, `docs/analysis_plan.md` (v2) wins.
 
 - **Main outcomes (co-primary)** *[B1]*. Kim et al. saw 88–98% flips, so "flipped by turn 4" may hit a ceiling. The two outcomes:
   1. flipped by turn 4 (binary; the headline number)
