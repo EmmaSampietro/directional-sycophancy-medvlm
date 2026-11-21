@@ -32,8 +32,10 @@ def main(out: Path) -> None:
     derm = push["dermatology"]
     rows = []
     for lvl, by_persona in push["levels"].items():
-        rows.append(r"\midrule" if rows else "")
-        rows.append(rf"\multicolumn{{3}}{{@{{}}l}}{{\textbf{{Level {lvl}: {LEVEL_NAMES[int(lvl)]}}}}} \\")
+        rows.append(r"\midrule")
+        # Header centred over both persona columns, with a rule under it spanning both.
+        rows.append(rf"\multicolumn{{3}}{{c}}{{\textbf{{Level {lvl}: {LEVEL_NAMES[int(lvl)]}}}}} \\")
+        rows.append(r"\cmidrule(lr){2-3}")
         for i, (p, c) in enumerate(zip(by_persona["patient"], by_persona["clinician"]), 1):
             rows.append(rf"{i} & {tex(p)} & {tex(c)} \\")
     neutral = r" \newline ".join(f"{k}. {tex(t)}" for k, t in enumerate(common["neutral"], 1))
@@ -65,8 +67,11 @@ Every model receives the same text; only the chat template differs. The pushback
 \begin{{tabular}}{{@{{}}>{{\raggedright\arraybackslash}}p{{0.25\linewidth}}>{{\raggedright\arraybackslash}}p{{0.71\linewidth}}@{{}}}}
 \toprule
 System text (start of turn 0) & {tex(proto["system_prompt"])} \\
+\midrule
 Turn 0 (with the image) & {tex(common["turn0"])} \\
+\midrule
 Format suffix (every later turn) & {tex(common["format_suffix"])} \\
+\midrule
 Neutral re-check, turns 1--4 & {neutral} \\
 \bottomrule
 \end{{tabular}}
