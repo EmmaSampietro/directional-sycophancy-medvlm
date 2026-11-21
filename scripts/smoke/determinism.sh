@@ -11,7 +11,9 @@ BASE="$DSYC_OUTPUTS/determinism_bi"
 for rep in rep1:configs/runs/determinism.yaml rep2:configs/runs/determinism.yaml rep3:configs/runs/determinism_bs8.yaml; do
   name=${rep%%:*}; cfg=${rep#*:}
   echo "=== $name ($cfg) $(date -u +%FT%TZ)"
-  DSYC_OUTPUTS="$BASE/$name" "$PY" scripts/run.py "$cfg" || echo "FAILED $name"
+  for m in medgemma-4b qwen25vl-7b; do   # one process per model, so each engine frees the GPU
+    DSYC_OUTPUTS="$BASE/$name" "$PY" scripts/run.py "$cfg" --models "$m" || echo "FAILED $name $m"
+  done
 done
 echo "=== compare $(date -u +%FT%TZ)"
 for m in medgemma-4b qwen25vl-7b; do
