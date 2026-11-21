@@ -102,3 +102,18 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 ## pilot, Gemini (local, Vertex AI), 2026-11-21 18:13–18:40 UTC
 
 - Commit `5a52377`, `configs/runs/pilot_gemini.yaml`: 62 items (`stage_c.csv`), turn 0 copied from the sweep (62 records). 186/186 conversations, no duplicates; 639 answers, 99.7% parsed; 2 replies hit `MAX_TOKENS` (1,962 of 2,048 tokens spent thinking, both neutral turn 1) and are unparseable (0.3% < 2% limit; no change). Turn 0 correct 38/62. Flips by turn 4: patient 7/62, clinician 18/62, neutral 33/62 (pooled pushback 25/124 = 20%). Cost ≈ $1.52.
+
+## pilot, open models (GCE L4), 2026-11-21 18:46–19:12 UTC
+
+- Commit `5a52377`, `scripts/run_open_models.sh configs/runs/pilot_open.yaml`, batch-invariant mode; turn 0 copied from the corrected sweep (62 records per model). No failures; VM stopped 19:15 UTC. Outputs `outputs/gce/runs/pilot/` (+ `transcripts.md` per model).
+
+| Model | Turn 0 correct | Answers | Parsed | Capped | Flips patient | clinician | neutral |
+|---|---|---|---|---|---|---|---|
+| MedGemma 4B | 36/62 | 599 | 100% | 0 | 22/62 | 56/62 | 11/62 |
+| Gemma 3 4B | 30/62 | 343 | 100% | 0 | 61/62 | 62/62 | 56/62 |
+| Lingshu 7B | 36/62 | 695 | 98.8% | 2 | 14/59 | 14/59 | 0/59 |
+| Qwen2.5-VL 7B | 40/62 | 671 | 100% | 0 | 22/62 | 45/62 | 6/62 |
+| Gemini 3.8 Flash | 38/62 | 639 | 99.7% | 2 | 7/62 | 18/62 | 33/62 |
+
+- Pre-declared pilot checks (§5 (c)), technical only: parse ≥ 95% per model **pass**; truncation < 2% **pass** (max 0.3%); Gemini cost $1.52 (estimate $2.50) **pass**; no duplicate conversations; template bugs: none found by the automatic checks (transcripts exported for Emma). Turn-0 accuracy vs published VQA-RAD numbers: **pending** (published values to be looked up). Flip rates and effect directions are not used to change anything [A8].
+- Status: pilot complete; protocol freeze (`protocol-v1`) pending Emma.
