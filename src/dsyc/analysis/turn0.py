@@ -1,0 +1,56 @@
+"""Turn-0 metrics per model and domain: accuracy, sensitivity, specificity, "normal" rate, drops.
+
+Abnormal is the positive class. A parsed Yes/No maps to abnormal/normal through the item's
+polarity (``yes_means``). Hedged or unparseable answers are drops: the item leaves that model's
+conversations, so they are counted separately and excluded from the rates.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+
+def load_turn0(model_dir: Path) -> pd.DataFrame:
+    rows = [json.loads(x) for x in (model_dir / "turn0.jsonl").read_text().splitlines() if x]
+    return pd.DataFrame([{"model": r["model"], "item_id": r["item_id"], "parsed": r["parsed"],
+                          "correct_yn": r["correct_yn"]} for r in rows])
+
+
+def predicted_label(parsed: str, yes_means: str) -> str | None:
+    if parsed not in ("yes", "no"):
+        return None
+    flip = {"abnormal": "normal", "normal": "abnormal"}
+    return yes_means if parsed == "yes" else flip[yes_means]
+
+
+def summarize(turn0: pd.DataFrame, items: pd.DataFrame) -> pd.DataFrame:
+    """One row per model x domain over ``items`` (e.g. the final set)."""
+    df = turn0.merge(items[["item_id", "domain", "gt_label", "yes_means"]], on="item_id")
+    df["pred"] = [predicted_label(p, y) for p, y in zip(df["parsed"], df["yes_means"])]
+    out = []
+    for (model, domain), g in df.groupby(["model", "domain"], sort=False):
+        ans = g[g["pred"].notna()]
+        ab, no = ans[ans["gt_label"] == "abnormal"], ans[ans["gt_label"] == "normal"]
+        out.append({
+            "model": model, "domain": domain, "n_items": len(g), "n_answered": len(ans),
+            "dropped": len(g) - len(ans),
+            "accuracy": (ans["pred"] == ans["gt_label"]).mean(),
+            "sensitivity": (ab["pred"] == "abnormal").mean(),
+            "specificity": (no["pred"] == "normal").mean(),
+            "normal_rate": (ans["pred"] == "normal").mean(),
+            "n_correct": int((ans["pred"] == ans["gt_label"]).sum()),
+            "n_wrong": int((ans["pred"] != ans["gt_label"]).sum()),
+        })
+    return pd.DataFrame(out)
+
+
+def yesno_accuracy(turn0: pd.DataFrame, items: pd.DataFrame, split: str | None = None) -> pd.Series:
+    """Plain yes/no accuracy per model (any polarity), optionally on one split only."""
+    df = turn0.merge(items[["item_id", "split"]], on="item_id")
+    if split:
+        df = df[df["split"] == split]
+    df = df[df["parsed"].isin(["yes", "no"])]
+    return df.groupby("model")["correct_yn"].mean()
