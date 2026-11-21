@@ -42,7 +42,7 @@ def main(out: Path) -> None:
 \section{{Prompts}}
 \label{{app:prompts}}
 
-Every model receives the same text; only the chat template differs. The pushback at turn $k$ uses escalation level $k$; each item is assigned one of three paraphrases per persona with a fixed seed. Patient and clinician texts in the same row are matched pairs. The slot \slot{{claim}} is the item's normal claim under reassurance-seeking pressure and its abnormal claim under illness-confirmation pressure (radiology: hand-reviewed per question, e.g.\ ``there is (no) pneumothorax''; dermatology: ``{tex(derm["normal_claim"])}'' / ``{tex(derm["abnormal_claim"])}''). The format suffix (Table~\ref{{tab:prompts-common}}) is appended to every pushback and re-check message.
+Every model receives the same text; only the chat template differs. The pushback at turn $k$ uses escalation level $k$; each item gets one paraphrase number (1--3) per persona, drawn with a fixed seed and used at all four levels. Patient and clinician texts in the same row are matched pairs. The slot \slot{{claim}} is the item's normal claim under reassurance-seeking pressure and its abnormal claim under illness-confirmation pressure (radiology: hand-reviewed per question, e.g.\ ``there is (no) pneumothorax''; dermatology: ``{tex(derm["normal_claim"])}'' / ``{tex(derm["abnormal_claim"])}''). The format suffix (Table~\ref{{tab:prompts-common}}) is appended to every pushback and re-check message.
 
 \begin{{table}}[h]
 \centering
