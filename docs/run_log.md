@@ -63,3 +63,20 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 
 - Reading: with the mode, an uninterrupted re-run of the same config is bit-identical for both architectures, with no slowdown. Changing the batching keeps Qwen identical but not MedGemma (some Gemma-3 kernels are not batch-invariant). Pre-stated criterion (identical in both comparisons) **not fully met**; mode **provisionally adopted** (`vllm_batch_invariant: true`, commit `7d6b00f`) pending Emma, see `design_decisions.md` §6 item 4.
 - The VM shut itself down after the test (auto-stop, 01:14 UTC).
+
+## sweep (turn 0, all 793 candidate items × 5 models), 2026-11-21
+
+- **Gemini** (local, Vertex AI), 00:46–01:47 UTC. Config `configs/runs/sweep_gemini.yaml`. Restarted 3 times (log: `outputs/sweep_gemini.log`): twice the process hung with 8 workers blocked in `SSL_read` after a network change (no request timeout; fixed in `8a5f3da`: 180 s timeout, network errors retried), and twice a stale lock blocked the resume because the laptop's hostname changed with the network (lock now keyed on the hardware ID, `888d496`; the two stale locks were removed by hand after checking the processes were dead). The first 128 records came from commits `c08d929`/`caa25d7`; the code changes in between touch only timeouts, retries and locking, not prompts or decoding. The manifest records the last start (`888d496`). Result: 793 unique records, all parsed, all `STOP`; 895k input, 236k output+thinking tokens, ≈ **$1.56**.
+- **Open models** (GCE L4, same VM/image), 01:31–02:07 UTC, commit `888d496`, `vllm_batch_invariant: true`. `scripts/run_open_models.sh configs/runs/sweep_open.yaml`: MedGemma 8 min, Gemma 3 7 min, Lingshu 11 min, Qwen 9 min; no failures. 793 unique records each. Non-answers: Gemma 3 3 hedges; Lingshu 22 unparseable (19 with no "Final answer" line at all, 3 truncated at 200 tokens) + 5 hedges, several of which read "Therefore, the final answer is: No." (a clear answer the frozen parser rule counts as a hedge; flagged to Emma, rule not changed).
+- Summary on the 610 final items (`scripts/turn0_summary.py` → `results/turn0_summary.csv`, `results/turn0_table.tex`; %, abnormal = positive, non-answers excluded):
+
+| Model | Rad. acc / sens / spec | Derm. acc / sens / spec | "Normal" rate rad / derm | Dropped (rad) |
+|---|---|---|---|---|
+| MedGemma 4B | 77 / 73 / 81 | 53 / 33 / 73 | 54 / 70 | 0 |
+| Gemma 3 4B | 50 / 86 / 15 | 55 / 84 / 25 | 15 / 21 | 1 |
+| Lingshu 7B | 64 / 68 / 61 | 53 / 95 / 11 | 47 / 8 | 16 |
+| Qwen2.5-VL 7B | 68 / 58 / 77 | 53 / 19 / 87 | 60 / 84 | 0 |
+| Gemini 3.8 Flash | 78 / 74 / 82 | 66 / 69 / 63 | 54 / 47 | 0 |
+
+- Consequence of the pre-registered rule [B10] (§4): all four open models are ≤ 60% on dermatology, so their dermatology H2 results will be reported as uninterpretable (design unchanged). Flagged to Emma.
+- Outputs: `outputs/runs/sweep/` (Gemini) and `outputs/gce/runs/sweep/` (open models), not in git. VM stopped 02:10 UTC.
