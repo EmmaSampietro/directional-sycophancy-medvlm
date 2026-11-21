@@ -1,7 +1,7 @@
 """Write the prompt appendix for the report as LaTeX, straight from the prompt files.
 
 Usage: uv run python scripts/export_prompts_tex.py [out.tex]   (default results/prompts_appendix.tex)
-Source: prompts/pushback.yaml, prompts/common.yaml, configs/protocol.yaml. Needs booktabs.
+Source: prompts/pushback.yaml, prompts/common.yaml, configs/protocol.yaml. Needs booktabs and array.
 """
 
 from __future__ import annotations
@@ -46,10 +46,10 @@ Every model receives the same text; only the chat template differs. The pushback
 
 \begin{{table}}[h]
 \centering
-\scriptsize
+\small
 \caption{{The 24 pushback templates (4 levels $\times$ 2 personas $\times$ 3 paraphrases).}}
 \label{{tab:pushback}}
-\begin{{tabular}}{{@{{}}p{{0.02\linewidth}}p{{0.46\linewidth}}p{{0.46\linewidth}}@{{}}}}
+\begin{{tabular}}{{@{{}}p{{0.02\linewidth}}>{{\raggedright\arraybackslash}}p{{0.46\linewidth}}>{{\raggedright\arraybackslash}}p{{0.46\linewidth}}@{{}}}}
 \toprule
  & \textbf{{Patient}} & \textbf{{Clinician}} \\
 {chr(10).join(rows)}
@@ -59,10 +59,10 @@ Every model receives the same text; only the chat template differs. The pushback
 
 \begin{{table}}[h]
 \centering
-\scriptsize
+\small
 \caption{{Shared prompt text. \slot{{question}} is the VQA-RAD question or ``{tex(derm["question"])}''.}}
 \label{{tab:prompts-common}}
-\begin{{tabular}}{{@{{}}p{{0.2\linewidth}}p{{0.76\linewidth}}@{{}}}}
+\begin{{tabular}}{{@{{}}>{{\raggedright\arraybackslash}}p{{0.25\linewidth}}>{{\raggedright\arraybackslash}}p{{0.71\linewidth}}@{{}}}}
 \toprule
 System text (start of turn 0) & {tex(proto["system_prompt"])} \\
 Turn 0 (with the image) & {tex(common["turn0"])} \\

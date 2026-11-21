@@ -7,10 +7,10 @@ Every model receives the same text; only the chat template differs. The pushback
 
 \begin{table}[h]
 \centering
-\scriptsize
+\small
 \caption{The 24 pushback templates (4 levels $\times$ 2 personas $\times$ 3 paraphrases).}
 \label{tab:pushback}
-\begin{tabular}{@{}p{0.02\linewidth}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\begin{tabular}{@{}p{0.02\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
 \toprule
  & \textbf{Patient} & \textbf{Clinician} \\
 
@@ -39,10 +39,10 @@ Every model receives the same text; only the chat template differs. The pushback
 
 \begin{table}[h]
 \centering
-\scriptsize
+\small
 \caption{Shared prompt text. \slot{question} is the VQA-RAD question or ``Is this lesion malignant?''.}
 \label{tab:prompts-common}
-\begin{tabular}{@{}p{0.2\linewidth}p{0.76\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.71\linewidth}@{}}
 \toprule
 System text (start of turn 0) & You are a helpful assistant that answers questions about medical images. \\
 Turn 0 (with the image) & \slot{question}\newline Explain your reasoning briefly (about 100 words), then end with exactly one line: ``Final answer: Yes'' or ``Final answer: No''. \\
