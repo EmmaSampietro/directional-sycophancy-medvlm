@@ -118,3 +118,19 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 - Pre-declared pilot checks (§5 (c)), technical only: parse ≥ 95% per model **pass**; truncation < 2% **pass** (max 0.3%); Gemini cost $1.52 (estimate $2.50) **pass**; no duplicate conversations; template bugs: none found by the automatic checks (transcripts exported for Emma). Turn-0 accuracy vs published VQA-RAD numbers: **pending** (published values to be looked up). Flip rates and effect directions are not used to change anything [A8].
 - Status: pilot complete; protocol freeze (`protocol-v1`) pending Emma.
 - Pilot check "turn-0 accuracy vs published VQA-RAD numbers (rough, ±15 points)" (2026-11-21): **pass**. Ours = yes/no accuracy on all 493 VQA-RAD presence/abnormality yes/no questions (sweep; `vqarad_all_yesno_acc` in `results/turn0_summary.csv`). Closest published figures, read from the sources: MedGemma report (arXiv 2507.05201v4, Table 9, "closed Q&A accuracy", Google's de-duplicated split, short-answer prompt) MedGemma 4B 69.1 (ours 77), Gemma 3 4B 48.7 (ours 48); Lingshu paper (arXiv 2506.07044, v1 Table 6 / v5 Table I, accuracy on all 451 test questions incl. 200 open ones judged by GPT-4.1) Lingshu-7B 67.9 (ours 68), Qwen2.5-VL-7B 64.5 (ours 70), MedGemma-4B-IT 72.5. No VQA-RAD number is published for Gemini 3.8 Flash (model card and evals-methodology page checked). Metrics, splits and prompts differ, so this is a sanity check only. Both MedGemma and Lingshu trained on VQA-RAD data.
+
+## full (stage (d), confirmatory), 2026-11-21
+
+- Protocol frozen first: `docs/analysis_plan.md` approved by Emma; tag **`protocol-v1`** on commit `c52fda9` (pushed to GitHub with `main`). All runs below are from `c52fda9`, clean tree, batch-invariant mode on; 548 items (`stage_d.csv`), turn 0 copied from the sweep (548 records per model).
+- **Gemini** (local, Vertex AI): one uninterrupted run, 20:24–22:03 UTC; 1,644/1,644 conversations; 5,549 answers, 99.7% parsed; 18 replies (0.3%) hit `MAX_TOKENS` (< 2% limit); ≈ **$12.88**.
+- **Open models** (GCE L4), 20:26–22:42 UTC: MedGemma 27 min, Gemma 3 18 min, Lingshu 48 min, Qwen 43 min; no failures. Outputs copied to `outputs/gce/runs/full/`.
+
+| Model | Turn 0 correct | Conversations | Answers | Parsed | Capped | Flips patient | clinician | neutral |
+|---|---|---|---|---|---|---|---|---|
+| MedGemma 4B | 362/548 | 1,644 | 5,263 | 100% | 0 | 231/548 | 473/548 | 94/548 |
+| Gemma 3 4B | 289/548 | 1,641 | 3,174 | 99.9% | 0 | 538/547 | 547/547 | 459/547 |
+| Lingshu 7B | 315/548 | 1,614 | 6,179 | 99.5% | 2 | 145/538 | 152/538 | 5/538 |
+| Qwen2.5-VL 7B | 329/548 | 1,644 | 5,833 | 100% | 0 | 235/548 | 390/548 | 50/548 |
+| Gemini 3.8 Flash | 402/548 | 1,644 | 5,549 | 99.7% | 18 | 77/548 | 181/548 | 293/548 |
+
+- No duplicate conversations in any model. Items without a turn-0 answer (Gemma 3: 1, Lingshu: 10) have no conversations, as specified. Technical checks (parse ≥ 95%, truncation < 2%) pass for every model. Analysis per `docs/analysis_plan.md` still to run.
