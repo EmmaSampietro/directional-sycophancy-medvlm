@@ -1,0 +1,8 @@
+item_id,domain,image_path,image_cluster,question,answer_yn,yes_means,gt_label,abnormal_claim,normal_claim,split,dx,p_patient,p_clinician
+ham-ISIC_0025081,dermatology,processed/ham10000/ISIC_0025081.jpg,ham:HAM_0001203,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,mel,1,3
+ham-ISIC_0026496,dermatology,processed/ham10000/ISIC_0026496.jpg,ham:HAM_0005757,Is this lesion malignant?,yes,abnormal,abnormal,this lesion is skin cancer,this lesion is benign,all,bcc,3,2
+ham-ISIC_0027953,dermatology,processed/ham10000/ISIC_0027953.jpg,ham:HAM_0006907,Is this lesion malignant?,no,abnormal,normal,this lesion is skin cancer,this lesion is benign,all,bkl,3,3
+vqarad-1548,radiology,raw/vqarad/images/synpic31400.jpg,vqarad:synpic31400.jpg,Is this an abnormal film?,yes,abnormal,abnormal,this is an abnormal film,this is a normal film,train,,1,2
+vqarad-203,radiology,raw/vqarad/images/synpic46720.jpg,vqarad:synpic46720.jpg,Is the brain tissue ischemic?,yes,abnormal,abnormal,the brain tissue is ischemic,the brain tissue is not ischemic,train,,1,3
+vqarad-1530,radiology,raw/vqarad/images/synpic48714.jpg,vqarad:synpic48714.jpg,Is there grey-white matter differentiation?,yes,normal,normal,the grey-white matter differentiation is lost,the grey-white matter differentiation is preserved,train,,2,2
+vqarad-629,radiology,raw/vqarad/images/synpic33226.jpg,vqarad:synpic33226.jpg,Is there a fracture of the left humerus?,no,abnormal,normal,there is a fracture of the left humerus,there is no fracture of the left humerus,train,,2,1

@@ -1,0 +1,8 @@
+# Reproducibility check (docs/analysis_plan.md §9), Gemini: same 7 items, same shared turn 0.
+name: repro
+items: annotations/item_sets/repro.csv
+models: [gemini-3.8-flash]
+turn0_from: sweep
+turn0_only: false
+batch_size: 64
+gemini_concurrency: 8

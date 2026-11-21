@@ -1,0 +1,8 @@
+# Reproducibility check (docs/analysis_plan.md §9), open models: 7 stage-(d) items x 3 conversations,
+# re-run in a fresh process; compared with the confirmatory run by scripts/smoke/compare_runs.py.
+name: repro
+items: annotations/item_sets/repro.csv
+models: [medgemma-4b, gemma3-4b, lingshu-7b, qwen25vl-7b]
+turn0_from: sweep
+turn0_only: false
+batch_size: 256
