@@ -15,6 +15,7 @@ dependencies = [
     "python-dotenv",
     "huggingface-hub",
     "google-genai",
+    "httpx",           # imported directly by the Gemini backend (retry on network errors)
     "statsmodels",
     "scikit-learn",
     "matplotlib",

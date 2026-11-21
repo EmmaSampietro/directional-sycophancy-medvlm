@@ -165,3 +165,12 @@ def test_stale_lock_is_taken_over(tmp_path):
     it = item()
     Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it], turn0_only=True)
     assert not (tmp_path / ".lock").exists()
+
+
+def test_gemini_network_errors_are_retried():
+    import httpx
+
+    from dsyc.backends.gemini_backend import _transient
+    assert _transient(httpx.ReadTimeout("lost reply"))
+    assert _transient(httpx.ConnectError("no network"))
+    assert not _transient(ValueError("bug"))

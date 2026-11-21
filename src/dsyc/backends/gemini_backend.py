@@ -2,7 +2,7 @@
 
 - The image goes once, as lossless PNG, in the first user turn (image part, then text).
 - Assistant turns are sent back as the exact ``Content`` the API returned (thought signatures).
-- Transient errors (429, 5xx, timeouts) are retried with exponential backoff and never count
+- Transient errors (429, 5xx, timeouts, network errors) are retried with exponential backoff and never count
   as a turn. Safety blocks / empty replies come back as a Reply with that finish_reason.
 """
 
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
+import httpx
 from google.genai import errors, types
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential_jitter
 
@@ -23,7 +24,8 @@ def _transient(exc: BaseException) -> bool:
         return True
     if isinstance(exc, errors.ClientError) and getattr(exc, "code", None) == 429:
         return True
-    return isinstance(exc, (TimeoutError, ConnectionError))
+    # httpx.TransportError: request timeouts, dropped/refused connections, DNS failures.
+    return isinstance(exc, (TimeoutError, ConnectionError, httpx.TransportError))
 
 
 class GeminiBackend:

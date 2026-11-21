@@ -5,3 +5,4 @@ platform: vertex          # Vertex AI; project from env GOOGLE_CLOUD_PROJECT, au
 location: global          # global endpoint: same price as AI Studio; regional is +10%
 type: frontier
 family: gemini
+request_timeout_s: 180    # per request; timed-out requests are retried (backend _transient)
