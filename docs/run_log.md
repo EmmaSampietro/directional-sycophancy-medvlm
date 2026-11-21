@@ -134,3 +134,10 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 | Gemini 3.8 Flash | 402/548 | 1,644 | 5,549 | 99.7% | 18 | 77/548 | 181/548 | 293/548 |
 
 - No duplicate conversations in any model. Items without a turn-0 answer (Gemma 3: 1, Lingshu: 10) have no conversations, as specified. Technical checks (parse ≥ 95%, truncation < 2%) pass for every model. Analysis per `docs/analysis_plan.md` still to run.
+
+## repro: reproducibility check (`docs/analysis_plan.md` §9), 2026-11-21 22:44–22:59 UTC
+
+- Commit `8551e25`; 7 items drawn from stage (d) with the `item_sampling` seed (`scripts/smoke/sample_repro_items.py` → `annotations/item_sets/repro.csv`), 21 conversations per model, fresh processes, turn 0 from the sweep. Open models on the same GCE L4 (batch of 7 items instead of 548), Gemini locally. Compared with the confirmatory run by `scripts/smoke/compare_runs.py`.
+- **Open models:** conversations identical at every turn **21/21** for MedGemma, Gemma 3, Lingshu and Qwen2.5-VL (outcomes 21/21), despite the different batching.
+- **Gemini:** same outcome (flip and flip turn) **20/21**; no transcript identical word for word (expected: not deterministic).
+- VM stopped 23:05 UTC.
