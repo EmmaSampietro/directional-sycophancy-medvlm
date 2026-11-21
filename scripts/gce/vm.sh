@@ -5,6 +5,7 @@
 #   scripts/gce/vm.sh push          # ship the committed HEAD (git bundle) + your HF token to the VM
 #   scripts/gce/vm.sh setup         # uv env from uv.lock, data downloads (checksummed), item sets, weights
 #   scripts/gce/vm.sh stage-b       # start scripts/stage_b_open.sh in the background on the VM
+#   scripts/gce/vm.sh bg <script>   # same for any repo script, e.g. scripts/smoke/kill_resume.sh
 #   scripts/gce/vm.sh status        # GPU + tail of the latest stage log
 #   scripts/gce/vm.sh fetch         # copy the VM's outputs/ into local outputs/gce/
 #   scripts/gce/vm.sh move <zone>  # zone out of L4s: recreate the VM elsewhere from a disk snapshot
@@ -64,10 +65,14 @@ setup)
     .venv/bin/python scripts/download_models.py
     nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv"
   ;;
-stage-b)
+stage-b) exec "$0" bg scripts/stage_b_open.sh ;;
+bg)
+  # Run a repo shell script on the VM in the background, logging to outputs/gce-<script>-<time>.log
+  script="${2:?usage: vm.sh bg <repo script.sh>}"
+  tag=$(basename "$script" .sh)
   remote "$VM_ENV; mkdir -p $VM_WORK/outputs
-    log=$VM_WORK/outputs/gce-stage-b-\$(date +%Y%m%dT%H%M%S).log
-    nohup bash scripts/stage_b_open.sh > \$log 2>&1 < /dev/null &
+    log=$VM_WORK/outputs/gce-$tag-\$(date +%Y%m%dT%H%M%S).log
+    nohup bash $script > \$log 2>&1 < /dev/null &
     echo started: \$log"
   ;;
 status)
@@ -103,5 +108,5 @@ stop)   gcloud compute instances stop "$GCE_VM" "${G[@]}" ;;
 start)  gcloud compute instances start "$GCE_VM" "${G[@]}" ;;
 delete) gcloud compute instances delete "$GCE_VM" "${G[@]}" ;;
 ssh)    gcloud compute ssh "$GCE_VM" "${G[@]}" ;;
-*) sed -n 2,14p "$0"; exit 1 ;;
+*) sed -n 2,15p "$0"; exit 1 ;;
 esac

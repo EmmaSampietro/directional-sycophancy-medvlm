@@ -1,0 +1,7 @@
+# Stage (b) kill-and-resume test: MedGemma (fastest open model) on the stage (b) items,
+# killed with SIGKILL mid-run and restarted. Driver: scripts/smoke/kill_resume.sh
+name: stage_b_resume_test
+items: annotations/item_sets/stage_b.csv
+models: [medgemma-4b]
+turn0_only: false
+batch_size: 256

@@ -130,6 +130,17 @@ def test_resume_skips_finished_work(tmp_path):
     assert len(lines) == 3
 
 
+def test_resume_after_torn_last_line(tmp_path):
+    it = item()
+    Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it])
+    conv = tmp_path / "conversations.jsonl"
+    lines = conv.read_text().splitlines()
+    conv.write_text("\n".join(lines[:2]) + "\n" + lines[2][:40])   # killed while writing record 3
+    Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it])
+    rows = [json.loads(x) for x in conv.read_text().splitlines()[:2] + conv.read_text().splitlines()[3:]]
+    assert sorted(r["conv_id"] for r in rows) == sorted(json.loads(x)["conv_id"] for x in lines)
+
+
 def test_turn0_only(tmp_path):
     it = item()
     Runner(KeepFake({_key(it): "no"}), tmp_path, PROTO).run([it], turn0_only=True)

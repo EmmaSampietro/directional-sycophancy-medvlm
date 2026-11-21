@@ -77,9 +77,18 @@ def _read_jsonl(path: Path) -> list[dict]:
 
 
 def _append(path: Path, row: dict) -> None:
+    # A job killed mid-write can leave a last line without its newline; start a fresh line so
+    # the new record is not glued onto it (the broken line is then skipped by _read_jsonl).
+    torn = path.exists() and path.stat().st_size > 0 and _last_byte(path) != b"\n"
     with open(path, "a") as f:
-        f.write(json.dumps(row) + "\n")
+        f.write(("\n" if torn else "") + json.dumps(row) + "\n")
         f.flush()
+
+
+def _last_byte(path: Path) -> bytes:
+    with open(path, "rb") as f:
+        f.seek(-1, os.SEEK_END)
+        return f.read(1)
 
 
 def _chunks(xs: list, n: int) -> Iterator[list]:
