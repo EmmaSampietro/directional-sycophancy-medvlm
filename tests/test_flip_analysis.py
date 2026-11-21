@@ -28,7 +28,7 @@ def _data():
             rr = 0.5 if (cond == "clinician" and (d, c) == ("illness", False)) else rate
             if cond == "neutral":
                 rr = 0.0
-            k = int(round(rr * 2))
+            k = round(rr * 2)
             for i in range(2):
                 rows.append(_conv("m", cond, d, c, i < k, f"img{i}", flip_turn=1))
     return pd.DataFrame(rows)
