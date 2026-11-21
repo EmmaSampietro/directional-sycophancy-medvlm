@@ -1,0 +1,6 @@
+# Turn-0 sweep, open models (GPU, vLLM): all 793 candidate items, turn 0 only (design_decisions.md §5).
+name: sweep
+items: annotations/item_sets/sweep.csv
+models: [medgemma-4b, gemma3-4b, lingshu-7b, qwen25vl-7b]
+turn0_only: true
+batch_size: 256

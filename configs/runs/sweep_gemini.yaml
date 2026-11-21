@@ -1,0 +1,8 @@
+# Turn-0 sweep, Gemini (run locally): all 793 candidate items, turn 0 only (design_decisions.md §5).
+# Its turn-0 answers are reused by the pilot (c) and the full run (d).
+name: sweep
+items: annotations/item_sets/sweep.csv
+models: [gemini-3.8-flash]
+turn0_only: true
+batch_size: 64
+gemini_concurrency: 8

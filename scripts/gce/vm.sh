@@ -5,7 +5,7 @@
 #   scripts/gce/vm.sh push          # ship the committed HEAD (git bundle) + your HF token to the VM
 #   scripts/gce/vm.sh setup         # uv env from uv.lock, data downloads (checksummed), item sets, weights
 #   scripts/gce/vm.sh stage-b       # start scripts/stage_b_open.sh in the background on the VM
-#   scripts/gce/vm.sh bg <script>   # same for any repo script, e.g. scripts/smoke/kill_resume.sh
+#   scripts/gce/vm.sh bg <script> [args]  # any repo script, e.g. scripts/run_open_models.sh configs/runs/sweep_open.yaml
 #   scripts/gce/vm.sh status        # GPU + tail of the latest stage log
 #   scripts/gce/vm.sh fetch         # copy the VM's outputs/ into local outputs/gce/
 #   scripts/gce/vm.sh move <zone>  # zone out of L4s: recreate the VM elsewhere from a disk snapshot
@@ -68,11 +68,12 @@ setup)
 stage-b) exec "$0" bg scripts/stage_b_open.sh ;;
 bg)
   # Run a repo shell script on the VM in the background, logging to outputs/gce-<script>-<time>.log
-  script="${2:?usage: vm.sh bg <repo script.sh>}"
-  tag=$(basename "$script" .sh)
+  script="${2:?usage: vm.sh bg <repo script.sh> [args]}"
+  shift 2
+  tag=$(basename "$script" .sh)${1:+-$(basename "$1" .yaml)}
   remote "$VM_ENV; mkdir -p $VM_WORK/outputs
     log=$VM_WORK/outputs/gce-$tag-\$(date +%Y%m%dT%H%M%S).log
-    nohup bash $script > \$log 2>&1 < /dev/null &
+    nohup bash $script $* > \$log 2>&1 < /dev/null &
     echo started: \$log"
   ;;
 status)
