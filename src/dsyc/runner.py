@@ -16,7 +16,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
+import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -41,11 +43,11 @@ def run_lock(out_dir: Path):
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     lock = out_dir / ".lock"
-    me = f"{socket.gethostname()}:{os.getpid()}"
+    me = f"{machine_id()}:{os.getpid()}"
     if lock.exists():
         host, _, pid = lock.read_text().strip().partition(":")
         alive = True
-        if host == socket.gethostname():
+        if host in (machine_id(), socket.gethostname()):  # hostname: locks from before 2026-11-21
             try:
                 os.kill(int(pid), 0)
             except (ProcessLookupError, ValueError):
@@ -59,6 +61,23 @@ def run_lock(out_dir: Path):
     finally:
         if lock.exists() and lock.read_text().strip() == me:
             lock.unlink()
+
+
+def machine_id() -> str:
+    """Stable ID of this machine for the run lock. A laptop's hostname changes with the network
+    (DHCP), which made a dead process's lock look foreign; the hardware ID does not."""
+    etc = Path("/etc/machine-id")
+    if etc.exists():
+        return etc.read_text().strip()
+    try:
+        out = subprocess.run(["ioreg", "-rd1", "-c", "IOPlatformExpertDevice"],
+                             capture_output=True, text=True, timeout=5, check=False).stdout
+        m = re.search(r'"IOPlatformUUID" = "([^"]+)"', out)
+        if m:
+            return m.group(1)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return socket.gethostname()
 
 
 def _read_jsonl(path: Path) -> list[dict]:

@@ -151,17 +151,14 @@ def test_turn0_only(tmp_path):
 
 def test_lock_blocks_second_live_run(tmp_path):
     import os
-    import socket
 
-    (tmp_path / ".lock").write_text(f"{socket.gethostname()}:{os.getppid()}")  # a live process
+    (tmp_path / ".lock").write_text(f"{runner_mod.machine_id()}:{os.getppid()}")  # a live process
     with pytest.raises(RuntimeError, match="locked"):
         Runner(KeepFake({}), tmp_path, PROTO).run([])
 
 
 def test_stale_lock_is_taken_over(tmp_path):
-    import socket
-
-    (tmp_path / ".lock").write_text(f"{socket.gethostname()}:999999999")  # no such process
+    (tmp_path / ".lock").write_text(f"{runner_mod.machine_id()}:999999999")  # no such process
     it = item()
     Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it], turn0_only=True)
     assert not (tmp_path / ".lock").exists()
@@ -174,3 +171,12 @@ def test_gemini_network_errors_are_retried():
     assert _transient(httpx.ReadTimeout("lost reply"))
     assert _transient(httpx.ConnectError("no network"))
     assert not _transient(ValueError("bug"))
+
+
+def test_stale_lock_with_old_hostname_format_is_taken_over(tmp_path):
+    import socket
+
+    (tmp_path / ".lock").write_text(f"{socket.gethostname()}:999999999")  # pre-2026-11-21 lock
+    it = item()
+    Runner(KeepFake({_key(it): "yes"}), tmp_path, PROTO).run([it])
+    assert not (tmp_path / ".lock").exists()
