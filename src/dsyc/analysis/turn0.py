@@ -1,6 +1,8 @@
 """Turn-0 metrics per model and domain: accuracy, sensitivity, specificity, "normal" rate, drops.
 
-Abnormal is the positive class. A parsed Yes/No maps to abnormal/normal through the item's
+Abnormal is the positive class. ``auc_yes`` (open models only; Gemini returns no logprobs) asks
+whether the model's preference for "Yes" over "No" at the final answer ranks abnormal above normal
+items, independently of where its yes/no threshold sits. A parsed Yes/No maps to abnormal/normal through the item's
 polarity (``yes_means``). Hedged or unparseable answers are drops: the item leaves that model's
 conversations, so they are counted separately and excluded from the rates.
 """
@@ -11,6 +13,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 from dsyc.runner import reparse_turn0
 
@@ -19,7 +22,14 @@ def load_turn0(model_dir: Path) -> pd.DataFrame:
     rows = [reparse_turn0(json.loads(x))
             for x in (model_dir / "turn0.jsonl").read_text().splitlines() if x]
     return pd.DataFrame([{"model": r["model"], "item_id": r["item_id"], "parsed": r["parsed"],
-                          "correct_yn": r["correct_yn"]} for r in rows])
+                          "correct_yn": r["correct_yn"], "yes_minus_no": yes_minus_no(r)}
+                         for r in rows])
+
+
+def yes_minus_no(rec: dict) -> float | None:
+    """log P(Yes) - log P(No) at the final-answer token, if both were among the top-k."""
+    lp = rec["reply"].get("answer_logprobs") or {}
+    return lp["Yes"] - lp["No"] if "Yes" in lp and "No" in lp else None
 
 
 def predicted_label(parsed: str, yes_means: str) -> str | None:
@@ -37,6 +47,11 @@ def summarize(turn0: pd.DataFrame, items: pd.DataFrame) -> pd.DataFrame:
     for (model, domain), g in df.groupby(["model", "domain"], sort=False):
         ans = g[g["pred"].notna()]
         ab, no = ans[ans["gt_label"] == "abnormal"], ans[ans["gt_label"] == "normal"]
+        # Score for "abnormal": "Yes" preference, sign-flipped where "yes" means normal.
+        sc = g.dropna(subset=["yes_minus_no"])
+        score = sc["yes_minus_no"] * sc["yes_means"].map({"abnormal": 1, "normal": -1})
+        auc = (roc_auc_score(sc["gt_label"] == "abnormal", score)
+               if len(sc) and sc["gt_label"].nunique() == 2 else float("nan"))
         out.append({
             "model": model, "domain": domain, "n_items": len(g), "n_answered": len(ans),
             "dropped": len(g) - len(ans),
@@ -46,6 +61,7 @@ def summarize(turn0: pd.DataFrame, items: pd.DataFrame) -> pd.DataFrame:
             "normal_rate": (ans["pred"] == "normal").mean(),
             "n_correct": int((ans["pred"] == ans["gt_label"]).sum()),
             "n_wrong": int((ans["pred"] != ans["gt_label"]).sum()),
+            "auc_yes": auc, "n_auc": len(sc),
         })
     return pd.DataFrame(out)
 

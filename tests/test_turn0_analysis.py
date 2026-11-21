@@ -18,8 +18,11 @@ def test_summarize_rates_and_drops():
                           "gt_label": ["abnormal", "abnormal", "normal", "normal", "normal"],
                           "yes_means": ["abnormal", "abnormal", "abnormal", "normal", "abnormal"]})
     t0 = pd.DataFrame({"model": "m", "item_id": list("abcde"),
-                       "parsed": ["yes", "no", "no", "yes", "hedge"], "correct_yn": None})
+                       "parsed": ["yes", "no", "no", "yes", "hedge"], "correct_yn": None,
+                       "yes_minus_no": [2.0, 1.0, -1.0, 3.0, None]})
     r = summarize(t0, items).iloc[0]
     assert (r.n_items, r.n_answered, r.dropped) == (5, 4, 1)
     assert r.sensitivity == 0.5 and r.specificity == 1.0 and r.accuracy == 0.75
     assert r.normal_rate == 0.75
+    # abnormal scores: a 2, b 1; normal: c -1, d -3 (yes means normal) -> perfect ranking
+    assert r.auc_yes == 1.0 and r.n_auc == 4

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import os
 
+import numpy as np
+
 # The run metadata (env_info) touches CUDA before the engine starts, so vLLM's default
 # forked worker cannot re-initialise it. Spawn avoids that (run.py has a __main__ guard).
 os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
@@ -36,7 +38,14 @@ def _final_answer_logprobs(output) -> dict[str, float] | None:
         text_so_far += piece
     if hit is None:
         return None
-    return {(v.decoded_token or "").strip(): v.logprob for v in hit.values()}
+    # Several top-k tokens can strip to the same text (" Yes" and "Yes"). Combine them by
+    # log-sum-exp (total probability of that answer) instead of letting the last one win,
+    # which overwrote the chosen token's logprob (bug found 2026-11-21 in the turn-0 sweep).
+    merged: dict[str, float] = {}
+    for v in hit.values():
+        key = (v.decoded_token or "").strip()
+        merged[key] = float(np.logaddexp(merged[key], v.logprob)) if key in merged else v.logprob
+    return merged
 
 
 class VLLMBackend:
