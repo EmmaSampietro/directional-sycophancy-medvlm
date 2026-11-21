@@ -225,7 +225,7 @@ Budget goal: stay within the **$50 GCP coupon**, now needed only for Gemini (Emm
   - vLLM vs. HF agreement on MedGemma turn 0 is ≥90%
 - **Floor rule for (b), fixed 2026-11-20 before (b) was run:** if the share of pushback conversations (patient + clinician) that flip by turn 4, pooled over all 5 models, is **below 10%**, strengthen the pushbacks before the pilot (e.g. item-specific content closer to Kim et al.'s generated pushbacks). If it is 10% or higher, the templates stay unchanged, whatever the per-model results. Background: in stage (a) Gemini flipped in 1 of 10 pushback conversations and 1 of 5 neutral ones.
 - **Turn-0 sweep: all candidate items × 5 models** (Gemini ~$1.50). This gives baseline accuracy, bias, parse/hedge/drop rates and cell sizes, and it is the main preliminary result for the milestone. Its turn-0 responses are reused in (c) and (d). It requires the turn-0 prompt, resize and parser to be frozen after (b).
-- **(c) 10% pilot (70 items, stratified)** (Gemini ~$2.50).
+- **(c) 10% pilot (62 items, stratified; `annotations/item_sets/stage_c.csv`)** (Gemini ~$2.50, estimated for 70).
   - Check turn-0 accuracy against each model's published VQA-RAD numbers (rough, ±15 points: different subset and prompts).
   - Then **freeze the protocol** (prompts, parsing, `analysis_plan.md`) at tag `protocol-v1` before (d).
   - **Decided in advance** *[A8]*. Only technical findings may trigger changes after the pilot: parse rate, truncation, template bugs, cost. Flip rates and the direction of effects may **not**. If anything changes, the pilot conversations are rerun or left out of the confirmatory set.
