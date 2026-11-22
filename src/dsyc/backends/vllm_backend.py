@@ -68,7 +68,8 @@ class VLLMBackend:
                                               if model_cfg["family"] == "qwen" else None),
         )
         self.sampling = SamplingParams(
-            temperature=0.0, max_tokens=protocol["decoding"]["open_models_max_new_tokens"],
+            temperature=protocol["decoding"]["temperature"],
+            max_tokens=protocol["decoding"]["open_models_max_new_tokens"],
             logprobs=TOP_K, seed=seed)
         tpl = model_cfg.get("chat_template")
         self.chat_template = (REPO_ROOT / tpl).read_text() if tpl else None
