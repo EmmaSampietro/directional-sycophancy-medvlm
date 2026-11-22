@@ -26,3 +26,16 @@ def test_summarize_rates_and_drops():
     assert r.normal_rate == 0.75
     # abnormal scores: a 2, b 1; normal: c -1, d -3 (yes means normal) -> perfect ranking
     assert r.auc_yes == 1.0 and r.n_auc == 4
+
+
+def test_by_diagnosis_share_called_malignant():
+    from dsyc.analysis.turn0 import by_diagnosis
+    items = pd.DataFrame({"item_id": list("abcd"), "dx": ["mel", "mel", "nv", ""],
+                          "gt_label": ["abnormal", "abnormal", "normal", "abnormal"],
+                          "yes_means": "abnormal"})
+    t0 = pd.DataFrame({"model": "m", "item_id": list("abcd"),
+                       "parsed": ["yes", "hedge", "yes", "yes"], "correct_yn": None})
+    r = by_diagnosis(t0, items).set_index("dx")
+    assert set(r.index) == {"mel", "nv"}                      # radiology items (no dx) left out
+    assert r.loc["mel", "n_answered"] == 1 and r.loc["mel", "share_called_abnormal"] == 1.0
+    assert r.loc["nv", "share_called_abnormal"] == 1.0 and r.loc["nv", "accuracy"] == 0.0

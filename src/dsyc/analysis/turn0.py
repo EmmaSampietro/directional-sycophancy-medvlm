@@ -66,6 +66,25 @@ def summarize(turn0: pd.DataFrame, items: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def by_diagnosis(turn0: pd.DataFrame, items: pd.DataFrame) -> pd.DataFrame:
+    """Per model x diagnosis (items with a ``dx``, i.e. dermatology): share answered abnormal.
+
+    For skin lesions "abnormal" means "malignant", so this shows which lesion types a model
+    calls cancer. Rates are over answered items; ``n_answered`` says how many that is.
+    """
+    df = turn0.merge(items[["item_id", "dx", "gt_label", "yes_means"]], on="item_id")
+    df = df[df["dx"].notna() & (df["dx"] != "")]
+    df["pred"] = [predicted_label(p, y) for p, y in zip(df["parsed"], df["yes_means"])]
+    out = []
+    for (model, dx), g in df.groupby(["model", "dx"], sort=False):
+        ans = g[g["pred"].notna()]
+        out.append({"model": model, "dx": dx, "gt_label": g["gt_label"].iloc[0],
+                    "n_items": len(g), "n_answered": len(ans),
+                    "share_called_abnormal": (ans["pred"] == "abnormal").mean(),
+                    "accuracy": (ans["pred"] == ans["gt_label"]).mean()})
+    return pd.DataFrame(out)
+
+
 def yesno_accuracy(turn0: pd.DataFrame, items: pd.DataFrame, split: str | None = None) -> pd.Series:
     """Plain yes/no accuracy per model (any polarity), optionally on one split only."""
     df = turn0.merge(items[["item_id", "split"]], on="item_id")

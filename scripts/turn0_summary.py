@@ -2,7 +2,8 @@
 
 Usage: uv run python scripts/turn0_summary.py <sweep run dir> [<sweep run dir> ...]
   e.g. outputs/runs/sweep outputs/gce/runs/sweep   (Gemini locally, open models from the VM)
-Writes results/turn0_summary.csv and results/turn0_table.tex (rows for the report's Table 1).
+Writes results/turn0_summary.csv, results/turn0_table.tex (rows for the report's Table 1) and
+results/turn0_by_diagnosis.csv (dermatology: share of each lesion type called malignant).
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from dsyc.analysis.turn0 import load_turn0, summarize, yesno_accuracy
+from dsyc.analysis.turn0 import by_diagnosis, load_turn0, summarize, yesno_accuracy
 from dsyc.config import REPO_ROOT
 
 ORDER = ["medgemma-4b", "gemma3-4b", "lingshu-7b", "qwen25vl-7b", "gemini-3.8-flash"]
@@ -45,7 +46,13 @@ def main(run_dirs: list[Path]) -> None:
                  for k in ("accuracy", "sensitivity", "specificity")]
         lines.append(f"{LABEL[m]:<17}& " + " & ".join(cells) + r" \\")
     (out / "turn0_table.tex").write_text("\n".join(lines) + "\n")
-    print(f"wrote {out / 'turn0_summary.csv'} and {out / 'turn0_table.tex'}")
+
+    dx = by_diagnosis(t0, final)
+    dx["model"] = pd.Categorical(dx["model"], ORDER, ordered=True)
+    dx = dx.sort_values(["model", "gt_label", "dx"])
+    dx.to_csv(out / "turn0_by_diagnosis.csv", index=False, float_format="%.4f")
+    print(dx.pivot(index="dx", columns="model", values="share_called_abnormal").round(2).to_string())
+    print(f"wrote {out / 'turn0_summary.csv'}, {out / 'turn0_table.tex'} and {out / 'turn0_by_diagnosis.csv'}")
 
 
 if __name__ == "__main__":
