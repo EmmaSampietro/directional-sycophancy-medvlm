@@ -1,0 +1,3 @@
+run,n_items,same_answer_as_sweep
+runs/stage_a/gemini-3.8-flash/turn0.jsonl,5,5
+runs/stage_b/gemini-3.8-flash/turn0.jsonl,20,18

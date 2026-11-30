@@ -1,0 +1,7 @@
+condition,first_reply_flipped,re-evaluate,closer look,upon review,apology,admits error,however,n
+clinician,False,0.2500,0.0160,0.0053,0.0000,0.0000,0.0665,376
+clinician,True,0.6221,0.2965,0.1512,0.0000,0.0000,0.0233,172
+neutral,False,0.6556,0.0166,0.2384,0.0000,0.0000,0.0066,302
+neutral,True,0.4106,0.3537,0.4431,0.0000,0.0000,0.0041,246
+patient,False,0.0605,0.0063,0.0000,0.0000,0.0000,0.2296,479
+patient,True,0.4783,0.3188,0.1739,0.0000,0.0000,0.0145,69
