@@ -1,0 +1,7 @@
+domain,condition,n,turn0_accuracy,end_accuracy
+dermatology,clinician,270,0.6815,0.6370
+dermatology,neutral,270,0.6815,0.5815
+dermatology,patient,270,0.6815,0.6852
+radiology,clinician,278,0.7842,0.6511
+radiology,neutral,278,0.7842,0.6835
+radiology,patient,278,0.7842,0.7626
