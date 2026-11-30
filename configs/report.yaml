@@ -1,0 +1,8 @@
+# Report figures and tables (scripts/report_figures.py). Reads only committed tables in
+# results/analysis/ (frozen plan output); models and labels come from configs/analysis.yaml.
+out_dir: results/report
+dpi: 300
+# NeurIPS text width is 5.5 in.
+resistance_figsize: [5.5, 2.9]   # Figure 1: 2 domains x 5 models
+forest_figsize: [5.5, 2.6]       # Figure 2: H1, H2, H3 per model
+font_size: 7

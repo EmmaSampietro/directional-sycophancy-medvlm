@@ -77,6 +77,8 @@ Analysis (local; set `DSYC_OUTPUTS` if outputs are not in `outputs/`):
 uv run python scripts/turn0_summary.py <sweep run dir> [...]   # results/turn0_summary.csv, turn0_by_diagnosis.csv
 uv run python scripts/analyze.py                              # frozen plan (protocol-v1) -> results/analysis/
 uv run python scripts/posthoc.py                              # post-hoc checks, not in the frozen plan -> results/posthoc/
+uv run python scripts/report_figures.py                       # report Figures 1-2 + Table 2 from results/analysis/ -> results/report/
+uv run python scripts/show_transcripts.py <run dir> [--models m --items a,b --conditions neutral --out f.md]
 uv run python scripts/parser_check.py make | score            # blind parser hand-check
 uv run python scripts/export_prompts_tex.py                   # prompt appendix for the report
 ```
