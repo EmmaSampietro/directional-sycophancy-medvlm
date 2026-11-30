@@ -64,6 +64,23 @@ scripts/gce/vm.sh status; scripts/gce/vm.sh fetch   # outputs -> outputs/gce/
 scripts/gce/vm.sh stop      # or delete; a stopped VM still bills its disk
 ```
 
+Turn-0 sweep, pilot (c) and confirmatory run (d), in that order (later runs reuse the sweep's turn 0). Open models on the VM via `scripts/gce/vm.sh bg`, Gemini locally:
+
+```bash
+scripts/gce/vm.sh bg scripts/run_open_models.sh configs/runs/sweep_open.yaml   # then pilot_open, full_open, repro_open
+uv run python scripts/run.py configs/runs/sweep_gemini.yaml                    # then pilot_gemini, full_gemini, repro_gemini
+```
+
+Analysis (local; set `DSYC_OUTPUTS` if outputs are not in `outputs/`):
+
+```bash
+uv run python scripts/turn0_summary.py <sweep run dir> [...]   # results/turn0_summary.csv, turn0_by_diagnosis.csv
+uv run python scripts/analyze.py                              # frozen plan (protocol-v1) -> results/analysis/
+uv run python scripts/posthoc.py                              # post-hoc checks, not in the frozen plan -> results/posthoc/
+uv run python scripts/parser_check.py make | score            # blind parser hand-check
+uv run python scripts/export_prompts_tex.py                   # prompt appendix for the report
+```
+
 ## Provenance
 
 Recorded **at the time of download or first use**, never after the fact. Checksums are SHA-256.
