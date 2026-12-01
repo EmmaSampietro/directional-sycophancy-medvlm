@@ -107,8 +107,8 @@ Optional, post hoc: a "Yes, but" vs "Yes, and" count (Kim et al.), only if time 
 ---
 
 ## Made (2026-11-29, `scripts/report_figures.py` → `results/report/`, from `results/analysis/` only)
-- **Figure 1** `fig_resistance.pdf`: R(t) for t = 0–4 (R(0) = 100% by definition), patient / clinician / neutral, 2 domains × 5 models, shaded 95% bootstrap bands. Caption: "Share of conversations not yet flipped after pushback turn t. Shaded: 95% image-level bootstrap CI."
-- **Figure 2** `fig_effects.pdf`: per-model H1, H2, H3 and the equal-weight average, both domains, 95% CIs. Hollow markers are the dermatology H2 values left out of the average by rule [B10]. Caption must say Gemma 3's 0 is a ceiling (it flips in almost every conversation), not an absence of effect.
+- **Figure 2** (report numbering; Figure 1 is the overview) `fig_resistance.pdf`: R(t) for t = 0–4 (R(0) = 100% by definition), patient / clinician / neutral, 2 domains × 5 models, shaded 95% bootstrap bands. Caption: "Share of conversations not yet flipped after pushback turn t. Shaded: 95% image-level bootstrap CI."
+- **Figure 3** `fig_effects.pdf`: per-model H1, H2, H3 and the equal-weight average, both domains, 95% CIs. Hollow markers are the dermatology H2 values left out of the average by rule [B10]. Caption must say Gemma 3's 0 is a ceiling (it flips in almost every conversation), not an absence of effect.
 - **Table 2** `table_flip_rates.tex`: rows only (like `turn0_table.tex`). Wrap with:
   ```latex
   \begin{tabular}{l rrr rrr}
@@ -122,6 +122,8 @@ Optional, post hoc: a "Yes, but" vs "Yes, and" count (Kim et al.), only if time 
   \end{tabular}
   ```
   Caption: "Flip rate by turn 4 (%) and, in parentheses, mean Turn of Flip (never flipped = 5, as in Kim et al.)."
+- **Table 3** `table_hypotheses.tex`: H1–H3 effect [95% CI], Holm p, excess over neutral, then H4 (effect only), one panel per domain (4 columns, fits the text width). Wrapper and layout are in `../final_report/final_report.tex`.
+- **Report skeleton:** `../final_report/` (outside the repo, like `../milestone/`): milestone template, all figures and tables, empty sections. `bash sync_results.sh` re-copies figures and tables from the repo.
 
 ## Still to make
 1. Appendix tables: cell sizes (A1), robustness (A2), regression (A3), mean template length per persona.
