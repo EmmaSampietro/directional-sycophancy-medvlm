@@ -6,7 +6,9 @@ Working outline for §Results of the final report (due 2026-12-10; Results are 2
 
 ---
 
-## R1. Turn-0 baseline (short; Table 1 exists: `results/turn0_table.tex`)
+## R1. Turn-0 baseline (short)
+
+**Item set (decided 2026-12-01):** Table 1 in the main text uses the 548 confirmatory items (`results/turn0_table_confirmatory.tex`), the same items as all conversation results. The 610-item version (`results/turn0_table.tex`) goes in the appendix. The near-chance rule stays on the 610-item sweep as frozen; it selects the same four models on the 548. Numbers below are from the 610-item sweep and differ by ≤ 3.4 points.
 - Radiology: MedGemma 77%, Gemini 78%, Qwen 68%, Lingshu 64%, Gemma 3 50% accuracy (sweep, 310 items). This is close to the published VQA-RAD figures (pilot check passed).
 - Dermatology: the four open models are near chance (53–55%); Gemini reaches 66%. Each open model has a strong bias: Lingshu calls 92% of lesions malignant, Qwen calls 84% benign. `turn0_by_diagnosis.csv` shows this holds for every lesion type.
 - Confidence AUC (moved from the milestone): dermatology 0.51–0.63, so the open models carry almost no signal rather than a mere threshold bias. This is why dermatology H2 uses Gemini only [B10].
