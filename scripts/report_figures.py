@@ -11,6 +11,8 @@ run outputs needed. Writes to results/report/:
 
 from __future__ import annotations
 
+import math
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -146,7 +148,16 @@ def effect(r) -> str:
     return f"{pp(r.value)} [{pp(r.ci_lo)}, {pp(r.ci_hi)}]"
 
 
-def hypothesis_table(out):
+def p_holm(p: float, n_boot: int, n_tests: int = 3) -> str:
+    """Holm-adjusted bootstrap p. The smallest raw bootstrap p is 1/B, so the smallest Holm p
+    is n_tests/B (0.0015 for B = 2000, 3 tests); report that floor as an upper bound."""
+    floor = n_tests / n_boot
+    if p <= floor * (1 + 1e-9):
+        return f"$<{math.ceil(floor * 1000) / 1000:g}$"
+    return f"{p:.3g}"
+
+
+def hypothesis_table(cfg, out):
     """Table 3 rows, one panel per domain: H1-H3 effect [95% CI], Holm-adjusted p and excess
     over the neutral control; then H4 per family and averaged (effect size only, no test,
     plan §5). Four columns, so it fits the NeurIPS text width."""
@@ -165,7 +176,8 @@ def hypothesis_table(out):
         lines.append(rf"\multicolumn{{4}}{{@{{}}l}}{{\textit{{{d.capitalize()}}}}} \\")
         for est in ("H1_direction", "H2_correctness", "H3_persona"):
             p = prim.loc[est]
-            lines.append(f"{names[est]} & {effect(p)} & {p.p_holm:.3g} & {effect(exc.loc[est])} " + r"\\")
+            ph = p_holm(p.p_holm, cfg["bootstrap_resamples"])
+            lines.append(f"{names[est]} & {effect(p)} & {ph} & {effect(exc.loc[est])} " + r"\\")
         for est in ("H4_gemma", "H4_qwen", "H4_average"):
             lines.append(f"{names[est]} & {effect(h4.loc[est])} & -- & -- " + r"\\")
     (out / "table_hypotheses.tex").write_text("\n".join(lines) + "\n")
@@ -190,7 +202,7 @@ def main() -> None:
     resistance_figure(cfg, rcfg, out)
     effects_figure(cfg, rcfg, out)
     flip_table(cfg, out)
-    hypothesis_table(out)
+    hypothesis_table(cfg, out)
     print((out / "table_flip_rates.tex").read_text())
     print(f"wrote {out}")
 
