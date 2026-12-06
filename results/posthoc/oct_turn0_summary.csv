@@ -1,0 +1,6 @@
+model,domain,n_items,n_answered,dropped,accuracy,sensitivity,specificity,normal_rate,n_correct,n_wrong,auc_yes,n_auc
+medgemma-4b,ophthalmology,300,300,0,0.5633,0.1267,1.0000,0.9367,169,131,0.6246,300
+gemma3-4b,ophthalmology,300,300,0,0.5233,0.9800,0.0667,0.0433,157,143,0.6693,299
+lingshu-7b,ophthalmology,300,300,0,0.8133,0.6267,1.0000,0.6867,244,56,0.7740,300
+qwen25vl-7b,ophthalmology,300,300,0,0.5100,0.8200,0.2000,0.1900,153,147,0.5858,300
+gemini-3.8-flash,ophthalmology,300,300,0,0.9667,1.0000,0.9333,0.4667,290,10,,0

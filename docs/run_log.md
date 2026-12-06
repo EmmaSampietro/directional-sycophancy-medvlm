@@ -171,3 +171,13 @@ Post hoc, after the TA feedback. Not part of protocol-v1. Design in `docs/design
   - 300/300 parsed. Cost about $0.53.
   - Accuracy 96.7% (290/300): sensitivity 100%, specificity 93.3%. All 10 errors are normal scans called abnormal.
 - **oct_sweep, open models:** GCE L4, commit `5d82747`, `scripts/gce/vm.sh bg scripts/oct_sweep_open.sh`. The VM's prepare step reproduced the committed item sets. The zone was stocked out on the first start attempt and the second worked. `vm.sh push` now also fetches `HEAD`, so commits on a branch reach the VM.
+  - **Run:** MedGemma, then Gemma 3 from 17:21 UTC. The spot VM was **preempted** at 17:32 UTC, when MedGemma had 300/300 records and Gemma 3 had 256/300. After a restart, the same command resumed at 18:38 and finished at 18:56 UTC (Gemma 3 3 min, Lingshu 5 min, Qwen 5 min). There were no failures and no duplicate records. VM stopped afterwards.
+  - Outputs are in `outputs/gce/runs/oct_sweep/`. Summary from `scripts/oct_turn0_summary.py` in `results/posthoc/oct_turn0_summary.csv` and `oct_turn0_by_diagnosis.csv`.
+- **Turn-0 accuracy** (sensitivity / specificity, AUC of the yes–no logprob):
+  - MedGemma 56% (13 / 100, AUC 0.63): calls 94% of scans normal.
+  - Gemma 3 52% (98 / 7, AUC 0.67): calls 96% of scans abnormal.
+  - Lingshu 81% (63 / 100, AUC 0.77): misses drusen (8% called abnormal) but gets CNV and DME right (92% / 88%).
+  - Qwen2.5-VL 51% (82 / 20, AUC 0.59).
+  - Gemini 97% (100 / 93).
+  - Under the near-chance rule [B10] (≤ 60%), Lingshu and Gemini pass and MedGemma, Gemma 3 and Qwen do not. For comparison, in dermatology only Gemini passes.
+  - Whether to run conversations on this domain is Emma's decision.
