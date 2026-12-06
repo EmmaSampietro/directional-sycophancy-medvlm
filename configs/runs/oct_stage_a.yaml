@@ -1,0 +1,8 @@
+# Post-hoc ophthalmology domain (OmniMedVQA / Kermany OCT), smoke test: 6 items x Gemini,
+# full protocol, so the new question and claims can be read in real transcripts.
+name: oct_stage_a
+items: annotations/item_sets/oct_stage_a.csv
+models: [gemini-3.8-flash]
+turn0_only: false
+batch_size: 64
+gemini_concurrency: 4

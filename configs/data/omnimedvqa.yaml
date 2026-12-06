@@ -1,0 +1,35 @@
+# OmniMedVQA (Hu et al., CVPR 2024, arXiv:2402.09181), open-access part, used for a third,
+# POST-HOC domain (not part of protocol-v1; added 2026-12-06 after TA feedback, see
+# docs/design_decisions.md change log). Only the binary normal/abnormal label of each image is
+# used (from its class folder); OmniMedVQA's multiple-choice questions are not used.
+#
+# Source subset: "OCT & X-Ray 2017" = Kermany et al. (Cell 2018), retinal OCT images only
+# (Mendeley Data doi:10.17632/rscbjbr9sj.2, CC BY 4.0; v3 of that record says "research only").
+# OmniMedVQA itself has no overall license; users must follow each source dataset's terms.
+hf_repo: foreverbeliever/OmniMedVQA
+revision: 1ba51c28fc0773bdf7efb8396e5bcfd4227e22da   # pinned 2026-12-06 (last modified 2024-04-30)
+zip_file: OmniMedVQA.zip                             # 10.7 GB; only the needed members are read (HTTP range requests)
+zip_root: OmniMedVQA
+qa_json: QA_information/Open-access/OCT & X-Ray 2017.json
+qa_json_sha256: f6a337186c13aa1381356f4cf5f6e241b2fb814ee50777c042d3ccefea8ac54b
+raw_subdir: raw/omnimedvqa          # QA JSON copy (relative to DSYC_DATA)
+processed_subdir: processed/omnimedvqa_oct   # selected images, flat, original file names
+
+domain: ophthalmology
+item_prefix: oct
+# New seed for this post-hoc domain (configs/protocol.yaml stays as frozen at protocol-v1).
+# Paraphrase assignment and stage samples reuse the protocol seeds.
+image_choice_seed: 20261206
+# Smoke-test sample (keys "domain/gt_label", as in configs/data/stages.yaml)
+stage_a:
+  ophthalmology/abnormal: 3
+  ophthalmology/normal: 3
+selection:
+  modality_prefix: OCT              # modality_type of the OCT records ("OCT (Optical Coherence Tomography")
+  filename_regex: '^(?P<cls>[A-Z]+)-(?P<patient>\d+)-(?P<idx>\d+)\.jpe?g$'
+  normal: [NORMAL]
+  abnormal: [CNV, DME, DRUSEN]
+  drop_patients_in_both_labels: true   # 13 patients have normal and disease images; ambiguous
+  one_image_per_patient: true          # image cluster = patient
+  target_per_class: 150
+  abnormal_strategy: equal_capped      # CNV/DME/DRUSEN 50 each (same rule as the HAM benign mix)
