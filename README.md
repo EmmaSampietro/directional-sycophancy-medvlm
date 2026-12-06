@@ -77,7 +77,7 @@ Post-hoc ophthalmology domain (OmniMedVQA / Kermany OCT; not part of protocol-v1
 uv run python scripts/prepare_omnimedvqa.py                    # QA JSON + 300 OCT images; annotations/item_sets/oct_*.csv
 uv run python scripts/run.py configs/runs/oct_stage_a.yaml     # smoke test: 6 items x Gemini, full protocol
 uv run python scripts/run.py configs/runs/oct_sweep_gemini.yaml
-scripts/gce/vm.sh bg scripts/run_open_models.sh configs/runs/oct_sweep_open.yaml   # needs prepare_omnimedvqa.py on the VM first
+scripts/gce/vm.sh bg scripts/oct_sweep_open.sh                 # on the VM: prepare (checked against git), then the 4 open models
 ```
 
 Analysis (local; set `DSYC_OUTPUTS` if outputs are not in `outputs/`):

@@ -49,7 +49,7 @@ push)
   gcloud compute scp "${G[@]}" "$bundle" "$GCE_VM:~/dsyc.bundle"
   gcloud compute scp "${G[@]}" "$token" "$GCE_VM:~/.cache/huggingface/token"
   remote "chmod 600 ~/.cache/huggingface/token
-    if [ -d $VM_REPO/.git ]; then git -C $VM_REPO fetch ~/dsyc.bundle main; else git clone ~/dsyc.bundle $VM_REPO; fi
+    if [ -d $VM_REPO/.git ]; then git -C $VM_REPO fetch ~/dsyc.bundle main HEAD; else git clone ~/dsyc.bundle $VM_REPO; fi
     git -C $VM_REPO checkout --detach $commit && git -C $VM_REPO log -1 --oneline"
   ;;
 setup)
