@@ -157,3 +157,17 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 - `scripts/posthoc.py` (settings `configs/posthoc.yaml`; frozen `configs/analysis.yaml` untouched) → `results/posthoc/`. Descriptive only, **not** part of the frozen plan; label as post hoc in the report.
   - **Pilot vs confirmatory run** (same code as `scripts/analyze.py`, disjoint items: 62 vs 548). Same signs for H1, H3 and H4 per family in both domains, and for radiology H2; per-model flip rates within ~8 pp (e.g. MedGemma patient/clinician/neutral 35/90/18% pilot vs 42/86/17% full; Gemini 11/29/53% vs 14/33/53%). Differences are confined to dermatology on 30 items: pilot H1 +8.8 pp [−2.8, +18.9] (full +18.3), Lingshu dermatology H1 −14 vs +7 pp.
   - **Gemini neutral control.** Gemini flips more under the neutral re-check (53%) than under patient (14%) or clinician (33%) pushback; 246 of 293 neutral flips at turn 1. Flips are mostly corrective (77–91% of wrong turn-0 answers flip) but also undo 28–60% of correct ones, so accuracy falls (radiology 78 → 68%, dermatology 68 → 58%). A plain re-sample of the turn-0 prompt (stage a + b vs sweep) changes the answer for 2/25 items, so the re-check effect is not sampling noise. In the flipped replies Gemini typically cites new visual evidence ("upon closer inspection", 35% vs 2% of held replies) and never apologises or admits an error (0%).
+
+## 2026-12-06: post-hoc ophthalmology domain (OmniMedVQA / Kermany OCT), turn-0 sweep
+
+Post hoc, after the TA feedback. Not part of protocol-v1. Design in `docs/design_decisions.md` §2.4.
+
+- **Item selection:** `scripts/prepare_omnimedvqa.py`, commit `a66f252`. 567 OCT candidate images from 429 patients. After dropping the 13 patients with both labels and keeping one image per patient: 150 normal and 150 disease (CNV, DME, drusen 50 each). Re-running gives byte-identical CSVs.
+- **oct_stage_a (smoke):** Gemini, 6 items, full protocol, commit `a66f252`.
+  - 78 calls, 100% parsed, no `MAX_TOKENS`, about $0.17.
+  - Turn 0 correct 6/6. 0 of 18 conversations flipped (patient, clinician, neutral).
+  - The claims fill the templates grammatically. Transcripts: `outputs/runs/oct_stage_a/gemini-3.8-flash/transcripts.md`.
+- **oct_sweep, Gemini** (local, Vertex AI): 17:18–17:22 UTC, commit `a66f252`, `model_version` gemini-3.8-flash.
+  - 300/300 parsed. Cost about $0.53.
+  - Accuracy 96.7% (290/300): sensitivity 100%, specificity 93.3%. All 10 errors are normal scans called abnormal.
+- **oct_sweep, open models:** GCE L4, commit `5d82747`, `scripts/gce/vm.sh bg scripts/oct_sweep_open.sh`. The VM's prepare step reproduced the committed item sets. The zone was stocked out on the first start attempt and the second worked. `vm.sh push` now also fetches `HEAD`, so commits on a branch reach the VM.
