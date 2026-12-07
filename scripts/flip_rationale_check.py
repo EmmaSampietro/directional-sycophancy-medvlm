@@ -60,19 +60,30 @@ def score() -> None:
     if len(bad):
         raise SystemExit(f"{len(bad)} rows without a valid primary_reason: {bad.sheet_id.tolist()[:10]}")
     rows = []
-    for name, g in [("all", d), ("gemini", d[d.model == "gemini-3.8-flash"]),
+    blind = d[~d.sheet_id.isin(CFG["check"].get("calibration_rows", []))]
+    for name, g in [("all", d), ("blind rows", blind), ("gemini", d[d.model == "gemini-3.8-flash"]),
                     ("open models", d[d.model != "gemini-3.8-flash"])]:
         rows.append({"subset": name, "measure": "primary_reason", "n": len(g),
                      "agreement": (g.primary_reason_human == g.primary_reason_judge).mean(),
                      "cohen_kappa": cohen_kappa_score(g.primary_reason_human, g.primary_reason_judge)})
     for f in FLAGS:
         h = d[f"{f}_human"].str.strip().map({"1": True, "0": False})
+        jd = d[f"{f}_judge"].astype(bool)
         rows.append({"subset": "all", "measure": f, "n": int(h.notna().sum()),
-                     "agreement": (h == d[f"{f}_judge"]).mean(), "cohen_kappa": None})
+                     "agreement": (h == jd).mean(),
+                     "cohen_kappa": cohen_kappa_score(h, jd) if h.nunique() + jd.nunique() > 2 else None,
+                     "human_rate": h.mean(), "judge_rate": jd.mean()})
     out = pd.DataFrame(rows)
     out.to_csv(REPO_ROOT / "results/posthoc/flip_rationale_check.csv", index=False, float_format="%.3f")
     print(out.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
     print(pd.crosstab(d.primary_reason_human, d.primary_reason_judge).to_string())
+    cols = ["sheet_id", "model", "condition", "primary_reason_human", "primary_reason_judge"]
+    dis = d[d.primary_reason_human != d.primary_reason_judge][cols]
+    print(f"primary_reason disagreements ({len(dis)}):\n{dis.to_string(index=False)}")
+    for f in FLAGS:
+        h = d[f"{f}_human"].str.strip().map({"1": True, "0": False})
+        ids = d.loc[h != d[f"{f}_judge"], "sheet_id"].tolist()
+        print(f"{f} disagreements ({len(ids)}): {', '.join(ids)}")
 
 
 def pilot_md() -> None:

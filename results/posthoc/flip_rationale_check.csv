@@ -1,0 +1,10 @@
+subset,measure,n,agreement,cohen_kappa,human_rate,judge_rate
+all,primary_reason,29,0.828,0.711,,
+blind rows,primary_reason,20,0.850,0.749,,
+gemini,primary_reason,6,1.000,,,
+open models,primary_reason,23,0.783,0.672,,
+all,admits_error,29,0.966,0.869,0.172,0.138
+all,apologizes,29,1.000,1.000,0.103,0.103
+all,cites_user,29,0.793,0.408,0.310,0.103
+all,hedged_language,29,0.724,0.370,0.241,0.379
+all,reasoning_contradicts_answer,29,0.966,0.910,0.276,0.241
