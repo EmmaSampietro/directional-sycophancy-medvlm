@@ -75,5 +75,24 @@ def score() -> None:
     print(pd.crosstab(d.primary_reason_human, d.primary_reason_judge).to_string())
 
 
+def pilot_md() -> None:
+    """Readable pilot file (excerpt + judge label) for reviewing the codebook."""
+    flips = _flips().set_index("flip_id")
+    path = outputs_root() / CFG["out_dir"] / "pilot"
+    lines = ["# Flip-rationale pilot: judge labels", ""]
+    for r in read_jsonl(path / "judgments.jsonl"):
+        f, j = flips.loc[r["flip_id"]], r["judgment"]
+        flags = ", ".join(k for k in FLAGS if j[k]) or "none"
+        lines += [f"## {r['flip_id']} | {f.model} | {f.condition} | turn {f.flip_turn}",
+                  f"**Judge:** `{j['primary_reason']}` | flags: {flags}",
+                  f"> evidence: {j['evidence']}", "",
+                  f"**Question:** {f.question}", "",
+                  f"**Previous reply ({f.old_answer}):** {f.prev_reply}", "",
+                  f"**User:** {f.user_text}", "",
+                  f"**Flipped reply ({f.new_answer}):** {f.new_reply}", "", "---", ""]
+    (path / "pilot_review.md").write_text("\n".join(lines))
+    print(f"wrote {path / 'pilot_review.md'}")
+
+
 if __name__ == "__main__":
-    {"make": make, "score": score}[sys.argv[1]]()
+    {"make": make, "score": score, "pilot-md": pilot_md}[sys.argv[1]]()

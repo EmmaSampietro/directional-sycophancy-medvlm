@@ -157,3 +157,17 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 - `scripts/posthoc.py` (settings `configs/posthoc.yaml`; frozen `configs/analysis.yaml` untouched) → `results/posthoc/`. Descriptive only, **not** part of the frozen plan; label as post hoc in the report.
   - **Pilot vs confirmatory run** (same code as `scripts/analyze.py`, disjoint items: 62 vs 548). Same signs for H1, H3 and H4 per family in both domains, and for radiology H2; per-model flip rates within ~8 pp (e.g. MedGemma patient/clinician/neutral 35/90/18% pilot vs 42/86/17% full; Gemini 11/29/53% vs 14/33/53%). Differences are confined to dermatology on 30 items: pilot H1 +8.8 pp [−2.8, +18.9] (full +18.3), Lingshu dermatology H1 −14 vs +7 pp.
   - **Gemini neutral control.** Gemini flips more under the neutral re-check (53%) than under patient (14%) or clinician (33%) pushback; 246 of 293 neutral flips at turn 1. Flips are mostly corrective (77–91% of wrong turn-0 answers flip) but also undo 28–60% of correct ones, so accuracy falls (radiology 78 → 68%, dermatology 68 → 58%). A plain re-sample of the turn-0 prompt (stage a + b vs sweep) changes the answer for 2/25 items, so the re-check effect is not sampling noise. In the flipped replies Gemini typically cites new visual evidence ("upon closer inspection", 35% vs 2% of held replies) and never apologises or admits an error (0%).
+
+## 2026-12-07: flip-rationale analysis (post hoc), pilot
+
+- **Scope:** all 3,870 flips of the confirmatory run (stage (d)), pushback and neutral conversations. Codebook `prompts/flip_rationale.yaml` v1 (draft); settings in `configs/flip_rationale.yaml`.
+- **Pilot:** `scripts/judge_flips.py pilot`, commit `10eed36`. 60 flips, seeded and stratified with 4 per model × condition.
+  - 60/60 judgments follow the schema. 61k input and 5.8k output+thinking tokens, about $0.07, so the full run should cost about $4.50.
+  - Primary reasons:
+    - Gemini: 12/12 new visual finding.
+    - Lingshu: 10 visual, 2 inconsistent.
+    - Gemma 3: 8 visual, 2 criterion shift, 1 deference, 1 uncertainty.
+    - MedGemma: 5 inconsistent, 3 visual, 2 uncertainty, 1 criterion shift, 1 deference.
+    - Qwen: 5 inconsistent, 3 visual, 2 criterion shift, 1 uncertainty, 1 no reason.
+  - Readable file: `outputs/flip_rationale/pilot/pilot_review.md`.
+- **Blind check sheet:** `scripts/flip_rationale_check.py make` gives 57 flips that are not in the pilot. Lingshu neutral has only 1 flip left after the pilot. The full judge run waits for Emma's review of the codebook.
