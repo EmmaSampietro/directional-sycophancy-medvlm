@@ -11,6 +11,10 @@ Deadlines: milestone Nov 20 (submitting with 2 late days, i.e. Nov 22), final re
 - 2026-11-19: Emma decided four more points: dermatology benign mix = equal-capped (§2.2); Gemini `media_resolution = high` (§1.8); a qualified final line ("Final answer: Yes, but …") counts as a hedge (§1.7); Claude drafts the VQA-RAD labels and claims and Emma reviews them (§2.1).
 - 2026-11-21: Emma decided two points: vLLM batch-invariant mode stays on (§1.8, §6 item 4); "the final answer is: Yes/No" counts as an answer (§1.7).
 - 2026-11-21: Emma simplified the analysis (§4): flip-rate differences with bootstrap CIs and Kim et al.'s Resistance curves instead of regression and a hazard model; equal weights; dermatology H2 on Gemini only.
+- 2026-12-07 (**post hoc**): Emma decided to add an LLM-judged analysis of flip rationales, with Gemini 3.8 Flash on Vertex as the judge, as a descriptive analysis outside protocol-v1.
+  - Codebook: `prompts/flip_rationale.yaml`, a draft for Emma's review. Each flip gets one primary reason from six categories (new visual finding, defers to user, uncertainty/limits, criterion shift, inconsistent, no reason) plus five flags.
+  - The judge sees only text (question, previous reply, user message, flipped reply), so it labels the stated justification, not whether it is true.
+  - Validation: a blind 29-flip check sheet (2 per model × condition; reduced from 57 at Emma's request) (`annotations/flip_rationale_check/`), stratified by model × condition. Cohen's κ is reported overall and for Gemini vs open models separately, because Gemini judges its own flips.
 
 ---
 
