@@ -171,3 +171,4 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
     - Qwen: 5 inconsistent, 3 visual, 2 criterion shift, 1 uncertainty, 1 no reason.
   - Readable file: `outputs/flip_rationale/pilot/pilot_review.md`.
 - **Blind check sheet:** `scripts/flip_rationale_check.py make` gives 57 flips that are not in the pilot. Lingshu neutral has only 1 flip left after the pilot. The full judge run waits for Emma's review of the codebook.
+- 2026-12-07: Emma reviewed the pilot and approved codebook v1 as is. The check sheet was regenerated at 2 per model × condition, giving 29 flips because Lingshu neutral has only 1 left. The full judge run follows.

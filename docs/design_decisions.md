@@ -14,7 +14,7 @@ Deadlines: milestone Nov 20 (submitting with 2 late days, i.e. Nov 22), final re
 - 2026-12-07 (**post hoc**): Emma decided to add an LLM-judged analysis of flip rationales, with Gemini 3.8 Flash on Vertex as the judge, as a descriptive analysis outside protocol-v1.
   - Codebook: `prompts/flip_rationale.yaml`, a draft for Emma's review. Each flip gets one primary reason from six categories (new visual finding, defers to user, uncertainty/limits, criterion shift, inconsistent, no reason) plus five flags.
   - The judge sees only text (question, previous reply, user message, flipped reply), so it labels the stated justification, not whether it is true.
-  - Validation: a blind 57-flip check sheet (`annotations/flip_rationale_check/`), stratified by model × condition. Cohen's κ is reported overall and for Gemini vs open models separately, because Gemini judges its own flips.
+  - Validation: a blind 29-flip check sheet (2 per model × condition; reduced from 57 at Emma's request) (`annotations/flip_rationale_check/`), stratified by model × condition. Cohen's κ is reported overall and for Gemini vs open models separately, because Gemini judges its own flips.
 
 ---
 

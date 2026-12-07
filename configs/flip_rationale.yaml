@@ -28,7 +28,7 @@ pilot:
 
 # Blind human check (like the parser check): seeded sample per (model, condition).
 check:
-  per_cell: 4                     # 60 flips
+  per_cell: 2                     # ~30 flips (Emma, 2026-12-07: smaller sheet)
   seed: 20261208
   sheet: annotations/flip_rationale_check/check_sheet.csv
   key: annotations/flip_rationale_check/check_key.DO_NOT_OPEN.csv
