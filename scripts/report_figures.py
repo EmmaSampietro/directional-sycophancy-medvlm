@@ -1,8 +1,9 @@
 """Figures and tables for the final report, from the frozen analysis output.
 
-Usage: uv run python scripts/report_figures.py
-Reads results/analysis/*.csv (written by scripts/analyze.py) and configs/report.yaml; no
-run outputs needed. Writes to results/report/:
+Usage: uv run python scripts/report_figures.py [CONFIG]
+Reads results/analysis/*.csv (written by scripts/analyze.py) and CONFIG (default
+configs/report.yaml; configs/slides.yaml gives larger-font versions for the presentation,
+figures only); no run outputs needed. Writes to the config's out_dir (results/report/):
   fig_resistance.{pdf,png}   Figure 1: Resistance R(t) by condition, 2 domains x 5 models
   fig_effects.{pdf,png}      Figure 2: per-model H1-H3 with 95% CIs, plus the equal-weight average
   table_flip_rates.tex       Table 2 rows: flip rate by turn 4 (%) and mean Turn of Flip
@@ -14,6 +15,7 @@ run outputs needed. Writes to results/report/:
 from __future__ import annotations
 
 import math
+import sys
 
 import matplotlib
 
@@ -58,8 +60,13 @@ def style_axes(ax):
     ax.tick_params(colors=MUTED, labelcolor=INK)
 
 
+def model_labels(cfg, rcfg):
+    """Model display names; a figure config may override some (e.g. two-line names on slides)."""
+    return {**cfg["labels"], **rcfg.get("labels", {})}
+
+
 def resistance_figure(cfg, rcfg, out):
-    models, labels = cfg["models"], cfg["labels"]
+    models, labels = cfg["models"], model_labels(cfg, rcfg)
     fig, axes = plt.subplots(2, len(models), figsize=rcfg["resistance_figsize"], sharex=True, sharey=True)
     for i, domain in enumerate(DOMAINS):
         tab = pd.read_csv(ANALYSIS / f"{domain}_resistance_condition.csv")
@@ -93,7 +100,7 @@ def resistance_figure(cfg, rcfg, out):
 
 
 def effects_figure(cfg, rcfg, out):
-    models, labels = cfg["models"], cfg["labels"]
+    models, labels = cfg["models"], model_labels(cfg, rcfg)
     rows = [*models, "average"]
     ylab = [labels[m] for m in models] + ["Average (equal weight)"]
     fig, axes = plt.subplots(1, len(ESTIMANDS), figsize=rcfg["forest_figsize"], sharey=True)
@@ -117,7 +124,7 @@ def effects_figure(cfg, rcfg, out):
         ax.axvline(0, color=MUTED, lw=0.8)
         ax.axhline(0.5, color=GRID, lw=0.8)  # separates the average from the models
         ax.set_title(ESTIMANDS[est], fontsize=rcfg["font_size"], color=INK)
-        ax.set_xlabel("Difference in flip rate, pp", color=INK)
+        ax.set_xlabel(rcfg.get("effects_xlabel", "Difference in flip rate, pp"), color=INK)
         ax.grid(axis="x", color=GRID, lw=0.5)
         style_axes(ax)
     axes[0].set_yticks(range(len(rows)))
@@ -200,7 +207,7 @@ def hypothesis_table(cfg, out):
 def rationale_figure(cfg, rcfg, out):
     """POST HOC: share of each judged flip rationale per model x condition (100% stacked bars)."""
     tab = pd.read_csv(POSTHOC / "flip_rationale_model_condition.csv")
-    models, labels = cfg["models"], cfg["labels"]
+    models, labels = cfg["models"], model_labels(cfg, rcfg)
     fig, ax = plt.subplots(figsize=rcfg["rationale_figsize"])
     y, yticks, yticklabels, group_mid = 0.0, [], [], []
     for m in models:
@@ -230,7 +237,8 @@ def rationale_figure(cfg, rcfg, out):
     ax.set_yticklabels(yticklabels)
     ax.invert_yaxis()
     for name, mid in group_mid:
-        ax.text(-17, mid, name, va="center", ha="right", fontsize=rcfg["font_size"], color=INK,
+        ax.text(rcfg.get("rationale_label_x", -17), mid, name, va="center", ha="right",
+                fontsize=rcfg["font_size"], color=INK,
                 fontweight="bold")
     ax.set_xlim(0, 100)
     ax.set_xticks([0, 25, 50, 75, 100])
@@ -256,7 +264,7 @@ def save(fig, stem, rcfg):
 
 def main() -> None:
     cfg = load_yaml("configs/analysis.yaml")
-    rcfg = load_yaml("configs/report.yaml")
+    rcfg = load_yaml(sys.argv[1] if len(sys.argv) > 1 else "configs/report.yaml")
     out = REPO_ROOT / rcfg["out_dir"]
     out.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": rcfg["font_size"], "axes.labelsize": rcfg["font_size"],
@@ -265,9 +273,10 @@ def main() -> None:
     resistance_figure(cfg, rcfg, out)
     effects_figure(cfg, rcfg, out)
     rationale_figure(cfg, rcfg, out)
-    flip_table(cfg, out)
-    hypothesis_table(cfg, out)
-    print((out / "table_flip_rates.tex").read_text())
+    if rcfg.get("tables", True):
+        flip_table(cfg, out)
+        hypothesis_table(cfg, out)
+        print((out / "table_flip_rates.tex").read_text())
     print(f"wrote {out}")
 
 

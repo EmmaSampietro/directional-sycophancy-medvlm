@@ -1,0 +1,19 @@
+# Presentation figures (scripts/report_figures.py configs/slides.yaml): the report figures with
+# larger fonts and slide-sized canvases. Same data and styling as configs/report.yaml; figures only.
+out_dir: results/slides
+dpi: 300
+tables: false
+# 16:9 beamer text width is about 5.7 in; heights leave room for a title and one line of text.
+resistance_figsize: [6.0, 3.1]
+forest_figsize: [6.0, 2.9]
+rationale_figsize: [5.2, 3.9]   # half-slide column next to an example quote
+font_size: 9.5
+# Overrides of configs/analysis.yaml labels: two lines, so panel titles do not collide.
+labels:
+  medgemma-4b: "MedGemma\n4B"
+  gemma3-4b: "Gemma 3\n4B"
+  lingshu-7b: "Lingshu\n7B"
+  qwen25vl-7b: "Qwen2.5-VL\n7B"
+  gemini-3.8-flash: "Gemini 3.8\nFlash"
+effects_xlabel: "Δ flip rate, pp"
+rationale_label_x: -30 # model names left of the condition labels (x data units)
