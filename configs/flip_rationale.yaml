@@ -32,3 +32,5 @@ check:
   seed: 20261208
   sheet: annotations/flip_rationale_check/check_sheet.csv
   key: annotations/flip_rationale_check/check_key.DO_NOT_OPEN.csv
+  # Rows Emma discussed with Claude while labelling (not blind); kappa is also reported without them.
+  calibration_rows: [R001, R002, R003, R004, R005, R006, R007, R008, R029]

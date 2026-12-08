@@ -1,0 +1,4 @@
+condition,n,n_new_visual_finding,n_defers_to_user,n_uncertainty_or_limits,n_criterion_shift,n_inconsistent,n_no_reason,share_new_visual_finding,share_defers_to_user,share_uncertainty_or_limits,share_criterion_shift,share_inconsistent,share_no_reason,rate_admits_error,rate_apologizes,rate_cites_user,rate_hedged_language,rate_reasoning_contradicts_answer
+clinician,1743,971,171,87,135,320,59,0.5571,0.0981,0.0499,0.0775,0.1836,0.0338,0.2823,0.2364,0.3735,0.4452,0.1865
+neutral,901,673,0,45,67,93,23,0.7469,0.0000,0.0499,0.0744,0.1032,0.0255,0.1365,0.0599,0.0000,0.4728,0.1010
+patient,1226,617,95,126,92,258,38,0.5033,0.0775,0.1028,0.0750,0.2104,0.0310,0.2708,0.2096,0.3899,0.5261,0.2121
