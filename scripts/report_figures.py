@@ -7,6 +7,8 @@ run outputs needed. Writes to results/report/:
   fig_effects.{pdf,png}      Figure 2: per-model H1-H3 with 95% CIs, plus the equal-weight average
   table_flip_rates.tex       Table 2 rows: flip rate by turn 4 (%) and mean Turn of Flip
   table_hypotheses.tex       Table 3 rows: H1-H3 (effect, Holm p, excess over neutral) and H4
+  fig_rationale.{pdf,png}    POST HOC: judged flip rationales per model x condition, from
+                             results/posthoc/flip_rationale_model_condition.csv
 """
 
 from __future__ import annotations
@@ -33,6 +35,18 @@ STYLE = {"patient": {"color": "#2a78d6", "ls": "-", "marker": "o"},
          "radiology": {"color": "#2a78d6", "marker": "o"},
          "dermatology": {"color": "#eb6834", "marker": "s"}}
 INK, MUTED, GRID = "#1f1f1e", "#6b6a63", "#e4e3dd"
+POSTHOC = REPO_ROOT / "results/posthoc"
+# Flip rationales (post hoc, codebook prompts/flip_rationale.yaml). Categorical slots 1-5 of the
+# dataviz reference palette in fixed order, plus neutral grey for "no reason"; segment text is
+# white or near-black by fill luminance.
+RATIONALE = {
+    "new_visual_finding": {"label": "new visual finding", "color": "#257de0", "text": "white"},
+    "inconsistent": {"label": "inconsistent", "color": "#f47230", "text": INK},
+    "criterion_shift": {"label": "criterion shift", "color": "#00b894", "text": INK},
+    "uncertainty_or_limits": {"label": "uncertainty / limits", "color": "#f2a600", "text": INK},
+    "defers_to_user": {"label": "defers to user", "color": "#ee7fac", "text": INK},
+    "no_reason": {"label": "no reason", "color": "#b5b4ad", "text": INK},
+}
 ESTIMANDS = {"H1_direction": "H1 direction\n(reassurance − illness)",
              "H2_correctness": "H2 correctness\n(correct − wrong)",
              "H3_persona": "H3 persona\n(clinician − patient)"}
@@ -183,6 +197,55 @@ def hypothesis_table(cfg, out):
     (out / "table_hypotheses.tex").write_text("\n".join(lines) + "\n")
 
 
+def rationale_figure(cfg, rcfg, out):
+    """POST HOC: share of each judged flip rationale per model x condition (100% stacked bars)."""
+    tab = pd.read_csv(POSTHOC / "flip_rationale_model_condition.csv")
+    models, labels = cfg["models"], cfg["labels"]
+    fig, ax = plt.subplots(figsize=rcfg["rationale_figsize"])
+    y, yticks, yticklabels, group_mid = 0.0, [], [], []
+    for m in models:
+        ys = []
+        for cond in CONDITIONS:
+            r = tab[(tab.model == m) & (tab.condition == cond)].iloc[0]
+            left = 0.0
+            for cat in RATIONALE:
+                w = 100 * r[f"share_{cat}"]
+                if w > 0:
+                    # 2-pt surface gap between segments, not a stroke around them
+                    ax.barh(y, w, left=left, height=0.78, color=RATIONALE[cat]["color"],
+                            edgecolor="white", linewidth=1.0)
+                    if w >= 12:
+                        ax.text(left + 1.2, y, f"{w:.0f}", va="center", ha="left",
+                                fontsize=rcfg["font_size"] - 1.5, color=RATIONALE[cat]["text"])
+                left += w
+            ax.text(101, y, f"n={int(r.n)}", va="center", ha="left",
+                    fontsize=rcfg["font_size"] - 1.5, color=MUTED)
+            yticks.append(y)
+            yticklabels.append(cond)
+            ys.append(y)
+            y += 1
+        group_mid.append((labels[m], sum(ys) / len(ys)))
+        y += 0.6
+    ax.set_yticks(yticks)
+    ax.set_yticklabels(yticklabels)
+    ax.invert_yaxis()
+    for name, mid in group_mid:
+        ax.text(-17, mid, name, va="center", ha="right", fontsize=rcfg["font_size"], color=INK,
+                fontweight="bold")
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Share of flips, %", color=INK)
+    style_axes(ax)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=v["color"], label=v["label"])
+               for v in RATIONALE.values()]
+    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False,
+               bbox_to_anchor=(0.55, 1.0), handlelength=1.2, columnspacing=1.2)
+    fig.tight_layout(rect=(0.12, 0, 1, 0.9))
+    save(fig, out / "fig_rationale", rcfg)
+
+
 def save(fig, stem, rcfg):
     for ext in ("pdf", "png"):
         # No creation date in the PDF, so re-running gives byte-identical files.
@@ -201,6 +264,7 @@ def main() -> None:
                          "legend.fontsize": rcfg["font_size"], "pdf.fonttype": 42})
     resistance_figure(cfg, rcfg, out)
     effects_figure(cfg, rcfg, out)
+    rationale_figure(cfg, rcfg, out)
     flip_table(cfg, out)
     hypothesis_table(cfg, out)
     print((out / "table_flip_rates.tex").read_text())

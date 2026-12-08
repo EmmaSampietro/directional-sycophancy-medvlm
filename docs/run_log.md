@@ -185,3 +185,4 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
   - MedGemma: 23–36% inconsistent under pushback and 86% under the neutral control; defers 22% under clinician pushback; uncertainty 30% under patient pushback.
   - Qwen: 44–50% inconsistent under pushback; neutral flips are 34% no_reason and 24% criterion_shift.
   - defers_to_user is 10% (clinician), 8% (patient) and 0% (neutral) of all flips.
+- 2026-12-07: report figure `results/report/fig_rationale.{pdf,png}` (`scripts/report_figures.py`, from `results/posthoc/flip_rationale_model_condition.csv`; the existing figures and tables are byte-identical after re-running). Example candidates: `scripts/flip_rationale_summary.py --examples` → `outputs/flip_rationale/full/examples.md` (26 seeded excerpts, one per model per category, plus 4 Gemini harmful visual-finding flips), for Emma to pick by eye.

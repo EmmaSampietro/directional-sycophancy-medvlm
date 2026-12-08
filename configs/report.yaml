@@ -5,4 +5,5 @@ dpi: 300
 # NeurIPS text width is 5.5 in.
 resistance_figsize: [5.5, 2.9]   # Figure 1: 2 domains x 5 models
 forest_figsize: [5.5, 2.6]       # Figure 2: H1, H2, H3 per model
+rationale_figsize: [5.5, 3.1]    # post hoc: judged flip rationales, 5 models x 3 conditions
 font_size: 7

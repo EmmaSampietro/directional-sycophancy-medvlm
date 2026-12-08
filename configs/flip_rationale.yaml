@@ -34,3 +34,8 @@ check:
   key: annotations/flip_rationale_check/check_key.DO_NOT_OPEN.csv
   # Rows Emma discussed with Claude while labelling (not blind); kappa is also reported without them.
   calibration_rows: [R001, R002, R003, R004, R005, R006, R007, R008, R029]
+
+# Example candidates for the report and slides (scripts/flip_rationale_summary.py --examples)
+examples:
+  per_category: 4
+  seed: 20261209
