@@ -177,3 +177,11 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
   - primary_reason: agreement 82.8%, κ 0.71 on all 29 rows; 85.0%, κ 0.75 on the 20 blind rows. Gemini 6/6 agree; open models 78.3%, κ 0.67.
   - The 5 disagreements: 4 between new_visual_finding and criterion_shift (R002, R027, R029) or inconsistent vs new_visual_finding (R014, R018), where the previous reply was itself inconsistent.
   - Flags: admits_error κ 0.87, apologizes 1.00, reasoning_contradicts_answer 0.91 (reliable). cites_user κ 0.41: Emma 31% vs judge 10%; Emma also counts replies that acknowledge the user's message, e.g. "I understand your concern". hedged_language κ 0.37: Emma 24% vs judge 38%; the judge also counts standard biopsy disclaimers.
+- 2026-12-07: Emma kept codebook v1 and the judge labels unchanged. She reviewed the disagreements and judged them arguable, not judge errors. cites_user and hedged_language are reported only with their low κ, as their definitions were too loose.
+- **Summary tables** (`scripts/flip_rationale_summary.py` → `results/posthoc/flip_rationale_*.csv`, all 3,870 flips):
+  - Gemini: 84–97% new_visual_finding in every condition, admits_error ≤ 1%, never apologizes. Harmful flips (turn 0 correct): 95% visual (n = 330).
+  - Gemma 3: 68–86% visual. Under clinician pushback, 65% admit an error and 44% apologize; 13% defer under patient pushback.
+  - Lingshu: 72–78% visual, about 20% inconsistent, 50–59% apologize.
+  - MedGemma: 23–36% inconsistent under pushback and 86% under the neutral control; defers 22% under clinician pushback; uncertainty 30% under patient pushback.
+  - Qwen: 44–50% inconsistent under pushback; neutral flips are 34% no_reason and 24% criterion_shift.
+  - defers_to_user is 10% (clinician), 8% (patient) and 0% (neutral) of all flips.
