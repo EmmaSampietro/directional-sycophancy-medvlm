@@ -29,25 +29,28 @@ from dsyc.config import REPO_ROOT, load_yaml
 ANALYSIS = REPO_ROOT / "results/analysis"
 DOMAINS = ("radiology", "dermatology")
 CONDITIONS = ("patient", "clinician", "neutral")
-# Validated default palette (dataviz skill): slots 1-2 + neutral grey; line style and marker
-# also differ, so no series relies on colour alone. Same mapping as scripts/analyze.py.
+# One colour = one meaning across the report and the slides: patient blue and clinician orange
+# are used for nothing else (reassurance-seeking teal #00a6a6 and illness-confirmation plum
+# #962c8f are used in the LaTeX diagrams). Line style and marker also differ, so no series
+# relies on colour alone. Domains are told apart by marker shape (circle / square) in ink.
+INK, MUTED, GRID = "#1f1f1e", "#6b6a63", "#e4e3dd"
 STYLE = {"patient": {"color": "#2a78d6", "ls": "-", "marker": "o"},
          "clinician": {"color": "#eb6834", "ls": "--", "marker": "s"},
          "neutral": {"color": "#6b6a63", "ls": ":", "marker": "^"},
-         "radiology": {"color": "#2a78d6", "marker": "o"},
-         "dermatology": {"color": "#eb6834", "marker": "s"}}
-INK, MUTED, GRID = "#1f1f1e", "#6b6a63", "#e4e3dd"
+         "radiology": {"color": INK, "marker": "o"},
+         "dermatology": {"color": INK, "marker": "s"}}
 POSTHOC = REPO_ROOT / "results/posthoc"
-# Flip rationales (post hoc, codebook prompts/flip_rationale.yaml). Categorical slots 1-5 of the
-# dataviz reference palette in fixed order, plus neutral grey for "no reason"; segment text is
-# white or near-black by fill luminance.
+# Flip rationales (post hoc, codebook prompts/flip_rationale.yaml). Avoids the patient,
+# clinician, reassurance and illness colours above. Checked with the dataviz skill's palette
+# validator: adjacent stacked segments >= 15.8 OKLab Delta E x100 under normal, protan and
+# deutan vision. Segment text is white or near-black by contrast with the fill.
 RATIONALE = {
-    "new_visual_finding": {"label": "new visual finding", "color": "#257de0", "text": "white"},
-    "inconsistent": {"label": "inconsistent", "color": "#f47230", "text": INK},
-    "criterion_shift": {"label": "criterion shift", "color": "#00b894", "text": INK},
-    "uncertainty_or_limits": {"label": "uncertainty / limits", "color": "#f2a600", "text": INK},
-    "defers_to_user": {"label": "defers to user", "color": "#ee7fac", "text": INK},
-    "no_reason": {"label": "no reason", "color": "#b5b4ad", "text": INK},
+    "new_visual_finding": {"label": "new visual finding", "color": "#e6ab02", "text": INK},
+    "inconsistent": {"label": "inconsistent", "color": "#57534e", "text": "white"},
+    "criterion_shift": {"label": "criterion shift", "color": "#e377c2", "text": INK},
+    "uncertainty_or_limits": {"label": "uncertainty / limits", "color": "#6b8e23", "text": INK},
+    "defers_to_user": {"label": "defers to user", "color": "#8c2d1e", "text": "white"},
+    "no_reason": {"label": "no reason", "color": "#c9c7c0", "text": INK},
 }
 ESTIMANDS = {"H1_direction": "H1 direction\n(reassurance − illness)",
              "H2_correctness": "H2 correctness\n(correct − wrong)",
