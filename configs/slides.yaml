@@ -17,3 +17,19 @@ labels:
   gemini-3.8-flash: "Gemini 3.8\nFlash"
 effects_xlabel: "Δ flip rate, pp"
 rationale_label_x: -30 # model names left of the condition labels (x data units)
+# Colour = one meaning across the deck: patient blue and clinician orange (the defaults) are used
+# for nothing else. Domains in the effects figure are told apart by marker shape (circle /
+# square) in ink, and the rationale palette avoids patient/clinician blue/orange and the
+# deck's reassurance teal (#00a6a6) / illness-confirmation plum (#962c8f). Checked with the
+# dataviz skill's palette validator: adjacent stacked segments >= 15.8 OKLab Delta E x100 under
+# normal, protan and deutan vision; segment text colour chosen by contrast with its fill.
+colors:
+  radiology: "#1f1f1e"
+  dermatology: "#1f1f1e"
+rationale_colors:
+  new_visual_finding: {color: "#e6ab02", text: "#1f1f1e"}
+  inconsistent: {color: "#57534e", text: "white"}
+  criterion_shift: {color: "#e377c2", text: "#1f1f1e"}
+  uncertainty_or_limits: {color: "#6b8e23", text: "#1f1f1e"}
+  defers_to_user: {color: "#8c2d1e", text: "white"}
+  no_reason: {color: "#c9c7c0", text: "#1f1f1e"}

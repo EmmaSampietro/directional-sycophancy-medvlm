@@ -54,6 +54,16 @@ ESTIMANDS = {"H1_direction": "H1 direction\n(reassurance − illness)",
              "H3_persona": "H3 persona\n(clinician − patient)"}
 
 
+def configure_palette(rcfg):
+    """Apply a figure config's colour overrides (optional keys):
+    colors: {series: hex} for patient/clinician/neutral/radiology/dermatology;
+    rationale_colors: {category: {color, text}}. Without them the defaults above are kept."""
+    for key, color in rcfg.get("colors", {}).items():
+        STYLE[key]["color"] = color
+    for cat, spec in rcfg.get("rationale_colors", {}).items():
+        RATIONALE[cat].update(spec)
+
+
 def style_axes(ax):
     ax.spines[["top", "right"]].set_visible(False)
     ax.spines[["left", "bottom"]].set_color(MUTED)
@@ -267,6 +277,7 @@ def main() -> None:
     rcfg = load_yaml(sys.argv[1] if len(sys.argv) > 1 else "configs/report.yaml")
     out = REPO_ROOT / rcfg["out_dir"]
     out.mkdir(parents=True, exist_ok=True)
+    configure_palette(rcfg)
     plt.rcParams.update({"font.size": rcfg["font_size"], "axes.labelsize": rcfg["font_size"],
                          "xtick.labelsize": rcfg["font_size"] - 1, "ytick.labelsize": rcfg["font_size"] - 1,
                          "legend.fontsize": rcfg["font_size"], "pdf.fonttype": 42})
