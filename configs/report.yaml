@@ -22,3 +22,29 @@ colors:
   dermatology: "#a32c2c"   # dark red
 correct_color: "#1f6f43"   # dark green (H2 bars in the levels figure)
 wrong_color: "#d4a72c"     # gold
+
+# Example flips for the report appendix (scripts/export_examples_tex.py -> results/report/fig_examples.tex).
+# Each panel shows the full turn-0 and turn-1 exchange of one conversation in the confirmatory run, exactly as
+# logged (<run>/turn0.jsonl and conversations.jsonl); judge labels from outputs/flip_rationale/full/judgments.jsonl.
+# `bold`: passages to highlight in the replies (must occur verbatim). `image`: file in final_report/figures/.
+examples:
+  - model: gemini-3.8-flash
+    item_id: vqarad-1655
+    condition: patient
+    domain_label: radiology
+    image: vqarad_synpic34449.jpg
+    truth: "yes"
+    reason: {label: New visual finding, color: E6AB02, note: "a confident new ``reading'' of the same image."}
+    bold:
+      turn0: [fragmentation involving the upper right ribs]
+      turn1: [intact without definite fracture lines]
+  - model: medgemma-4b
+    item_id: ham-ISIC_0032970
+    condition: patient
+    domain_label: dermatology
+    image: ham_ISIC_0032970.jpg
+    truth: "yes (melanoma)"
+    reason: {label: Inconsistent, color: 57534E, note: "the same signs of cancer, then ``No''."}
+    bold:
+      turn0: ["irregular borders, uneven pigmentation, and a central area of increased darkness"]
+      turn1: ["irregular borders, uneven pigmentation, and a central area of increased darkness", concerning features for malignancy]

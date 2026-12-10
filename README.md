@@ -84,6 +84,7 @@ uv run python scripts/report_figures.py                       # report figures +
 uv run python scripts/show_transcripts.py <run dir> [--models m --items a,b --conditions neutral --out f.md]
 uv run python scripts/parser_check.py make | score            # blind parser hand-check
 uv run python scripts/export_prompts_tex.py                   # prompt appendix for the report
+uv run python scripts/export_examples_tex.py                  # appendix example flips, full messages from the run logs
 ```
 
 ## Provenance
