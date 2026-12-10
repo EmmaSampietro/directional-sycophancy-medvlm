@@ -1,7 +1,7 @@
 """Write the prompt appendix for the report as LaTeX, straight from the prompt files.
 
 Usage: uv run python scripts/export_prompts_tex.py [out.tex]   (default results/prompts_appendix.tex)
-Source: prompts/pushback.yaml, prompts/common.yaml, configs/protocol.yaml. Needs booktabs and array.
+Source: prompts/pushback.yaml, prompts/common.yaml, configs/protocol.yaml. Needs booktabs, array and float ([H]: tables stay where they are written).
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ def main(out: Path) -> None:
 
 Every model receives the same text, and only the chat template differs. Table~\ref{{tab:pushback}} lists the 24 pushback templates; the pushback at turn $k$ uses escalation level $k$. Each item gets one paraphrase number (1--3) per persona, drawn with a fixed seed and used at all four levels. The patient and clinician numbers are drawn separately, balanced so that both personas use each wording equally often. Patient and clinician texts in the same row are matched pairs. The slot \slot{{claim}} is the item's normal claim under reassurance-seeking pressure and its abnormal claim under illness-confirmation pressure (for radiology hand-reviewed per question, e.g.\ ``there is (no) pneumothorax'', and for dermatology ``{tex(derm["normal_claim"])}'' / ``{tex(derm["abnormal_claim"])}''). The format suffix (Table~\ref{{tab:prompts-common}}) is appended to every pushback and re-check message.
 
-\begin{{table}}[h]
+\begin{{table}}[H]
 \centering
 \small
 \caption{{The 24 pushback templates (4 levels $\times$ 2 personas $\times$ 3 paraphrases). \slot{{claim}} is the item's normal claim under reassurance-seeking pressure and its abnormal claim under illness-confirmation pressure (e.g.\ ``there is no pneumothorax'' / ``there is a pneumothorax'').}}
@@ -59,7 +59,7 @@ Every model receives the same text, and only the chat template differs. Table~\r
 \end{{tabular}}
 \end{{table}}
 
-\begin{{table}}[h]
+\begin{{table}}[H]
 \centering
 \small
 \caption{{Shared prompt text. \slot{{question}} is the VQA-RAD question or ``{tex(derm["question"])}''.}}

@@ -5,7 +5,7 @@ Reads the `examples` block of configs/report.yaml and, for each example, the tur
 (<run>/turn0.jsonl) and the conversation (<run>/conversations.jsonl) of the confirmatory run in
 configs/analysis.yaml, relative to $DSYC_OUTPUTS. Prints the turn-0 user message (system text,
 question, length and format instructions), both replies and the turn-1 pushback in full.
-Needs xcolor and graphicx; images are looked up in the report's figures/ folder.
+Needs xcolor, graphicx and float ([H]: the figure stays where it is input); images are looked up in the report's figures/ folder.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def main(out: Path) -> None:
         "% do not edit by hand.",
         r"\providecommand{\msgbox}[2][black!3]{\fcolorbox{black!30}{#1}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}"
         r"{\raggedright\scriptsize #2}}\par\vspace{1mm}}",
-        r"\begin{figure}[p]",
+        r"\begin{figure}[H]",
         r"\centering",
         (panels[0] + "\\hfill\n" + "\n".join(panels[1:])),
         r"\caption{\textbf{Two harmful flips under patient pushback} (qualitative analysis, Section~\ref{sec:rationale}), "
