@@ -77,6 +77,7 @@ Analysis (local; set `DSYC_OUTPUTS` if outputs are not in `outputs/`):
 uv run python scripts/turn0_summary.py <sweep run dir> [...]   # results/turn0_summary.csv, turn0_by_diagnosis.csv
 uv run python scripts/analyze.py                              # frozen plan (protocol-v1) -> results/analysis/
 uv run python scripts/posthoc.py                              # post-hoc checks, not in the frozen plan -> results/posthoc/
+uv run python scripts/posthoc_persona_resistance.py           # post hoc: persona x correctness, why Lingshu resists -> results/posthoc/
 uv run python scripts/judge_flips.py pilot|full                # post hoc: Gemini labels why each flip happened (configs/flip_rationale.yaml)
 uv run python scripts/flip_rationale_check.py make|score|pilot-md   # blind human check of the judge (Cohen's kappa)
 uv run python scripts/report_figures.py                       # report figures + Tables 2-3 from results/analysis/ -> results/report/
