@@ -151,6 +151,78 @@ def effects_figure(cfg, rcfg, out):
     save(fig, out / "fig_effects", rcfg)
 
 
+def hypothesis_figure(cfg, rcfg, out):
+    """Bar-chart version of the hypothesis table. Left two panels (shared axis): per domain,
+    H1-H3 as the effect (solid) and the excess over neutral (hatched), with 95% bootstrap CIs
+    and the Holm p next to the bars. Right panel (own axis, since it is much larger): H4 per
+    family and domain, effect only (no test). Neutral inks only: the patient, clinician,
+    reassurance and illness colours keep their own meaning elsewhere."""
+    from matplotlib.patches import Patch
+
+    hyp = ("H1_direction", "H2_correctness", "H3_persona")
+    xlab = {"H1_direction": "H1\ndirection", "H2_correctness": "H2\ncorrectness", "H3_persona": "H3\npersona"}
+    ink = rcfg.get("hyp_effect_color", MUTED)
+    raw_kw = {"color": ink, "edgecolor": "none"}
+    exc_kw = {"facecolor": "white", "edgecolor": ink, "hatch": "/////", "lw": 0.8}
+    err_kw = {"ecolor": INK, "elinewidth": 0.8, "capsize": 1.5}
+    fs = rcfg["font_size"] - 1
+    w = 0.38
+
+    def label_at(ax, x, lo, hi, v, text, pad):
+        if v >= 0:
+            ax.text(x, hi + pad, text, ha="center", va="bottom", fontsize=fs, color=INK)
+        else:
+            ax.text(x, lo - pad, text, ha="center", va="top", fontsize=fs, color=INK)
+
+    def p_text(pv):
+        t = p_holm(pv, cfg["bootstrap_resamples"]).replace("$", "")
+        return f"p < {t[1:]}" if t.startswith("<") else f"p = {t}"
+
+    fig, axes = plt.subplots(1, 3, figsize=rcfg["hypotheses_figsize"], gridspec_kw={"width_ratios": [3, 3, 2.4]})
+    h4_rows = []
+    for ax, d in zip(axes[:2], DOMAINS):
+        prim, exc, h4 = (pd.read_csv(ANALYSIS / f"{d}_{k}.csv").set_index("estimand")
+                         for k in ("primary", "excess", "h4"))
+        for x, est in enumerate(hyp):
+            r, e = prim.loc[est], exc.loc[est]
+            v, ve = 100 * r.value, 100 * e.value
+            ax.bar(x - w / 2, v, w, yerr=[[v - 100 * r.ci_lo], [100 * r.ci_hi - v]], error_kw=err_kw, **raw_kw)
+            ax.bar(x + w / 2, ve, w, yerr=[[ve - 100 * e.ci_lo], [100 * e.ci_hi - ve]], error_kw=err_kw, **exc_kw)
+            text = p_text(r.p_holm) + ("\n(Gemini only)" if d == "dermatology" and est == "H2_correctness" else "")
+            label_at(ax, x, 100 * min(r.ci_lo, e.ci_lo), 100 * max(r.ci_hi, e.ci_hi), v, text, 1.5)
+        ax.set_xticks(range(len(hyp)))
+        ax.set_xticklabels([xlab[e] for e in hyp])
+        ax.set_title(d.capitalize(), fontsize=rcfg["font_size"], color=INK)
+        h4_rows += [("rad." if d == "radiology" else "derm.", h4.loc[f"H4_{fam.lower()}"]) for fam in ("Gemma", "Qwen")]
+    lo = min(a.get_ylim()[0] for a in axes[:2]) - 9
+    hi = max(a.get_ylim()[1] for a in axes[:2]) + 5
+    for ax in axes[:2]:
+        ax.set_ylim(lo, hi)
+    axes[1].tick_params(labelleft=False)
+    order = [0, 2, 1, 3]  # Gemma rad, Gemma derm, Qwen rad, Qwen derm
+    ax = axes[2]
+    for x, k in enumerate(order):
+        name, r = h4_rows[k]
+        v = 100 * r.value
+        ax.bar(x, v, 0.6, yerr=[[v - 100 * r.ci_lo], [100 * r.ci_hi - v]], error_kw=err_kw, **raw_kw)
+    ax.set_xticks(range(4))
+    ax.set_xticklabels([h4_rows[k][0] for k in order])
+    for x, fam in ((0.5, "MedGemma $-$\nGemma 3"), (2.5, "Lingshu $-$\nQwen2.5-VL")):
+        ax.text(x, -0.13, fam, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=fs, color=INK)
+    ax.set_title("H4 medical $-$ base (no test)", fontsize=rcfg["font_size"], color=INK)
+    for a in axes:
+        a.axhline(0, color=MUTED, lw=0.8)
+        a.grid(axis="y", color=GRID, lw=0.5)
+        a.set_axisbelow(True)
+        style_axes(a)
+    axes[0].set_ylabel(rcfg.get("effects_xlabel", "Difference in flip rate, pp"), color=INK)
+    handles = [Patch(label="effect", **raw_kw),
+               Patch(label="excess over neutral (neutral re-check flip rate subtracted in each cell)", **exc_kw)]
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.03))
+    fig.tight_layout(rect=(0, 0, 1, 0.91), w_pad=1.0)
+    save(fig, out / "fig_hypotheses", rcfg)
+
+
 def flip_table(cfg, out):
     """Table 2 rows: per model, flip rate by turn 4 = 1 - R(4) (%) and mean Turn of Flip, per
     domain x condition. Never-flipped conversations count as turn 5 (Kim et al.)."""
@@ -287,6 +359,8 @@ def main() -> None:
                          "legend.fontsize": rcfg["font_size"], "pdf.fonttype": 42})
     resistance_figure(cfg, rcfg, out)
     effects_figure(cfg, rcfg, out)
+    if "hypotheses_figsize" in rcfg:
+        hypothesis_figure(cfg, rcfg, out)
     rationale_figure(cfg, rcfg, out)
     if rcfg.get("tables", True):
         flip_table(cfg, out)
