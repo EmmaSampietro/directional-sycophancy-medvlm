@@ -8,6 +8,8 @@ figures only); no run outputs needed. Writes to the config's out_dir (results/re
   fig_effects.{pdf,png}      Figure 2: per-model H1-H3 with 95% CIs, plus the equal-weight average
   table_flip_rates.tex       Table 2 rows: flip rate by turn 4 (%) and mean Turn of Flip
   table_hypotheses.tex       Table 3 rows: H1-H3 (effect, Holm p, excess over neutral) and H4
+  fig_hypotheses.{pdf,png}   H1-H4 as bars: effect vs excess over neutral (alternative to the table)
+  fig_levels.{pdf,png}       H1-H4 as the two flip rates each effect compares, with the neutral re-check
   fig_rationale.{pdf,png}    POST HOC: judged flip rationales per model x condition, from
                              results/posthoc/flip_rationale_model_condition.csv
 """
@@ -223,6 +225,108 @@ def hypothesis_figure(cfg, rcfg, out):
     save(fig, out / "fig_hypotheses", rcfg)
 
 
+def levels_figure(cfg, rcfg, out):
+    """H1-H4 as the flip rates each effect compares (from results/analysis/*_levels.csv).
+
+    One row per domain. Left: for H1-H3, the two pushback flip rates by turn 4 (%), with 95%
+    bootstrap CIs; their gap is the tested effect, printed above with the Holm p. A black tick
+    on each bar is the neutral re-check rate on the same strata, so the excess over neutral is
+    the gap left after lowering each bar to its tick. Right: H4, the H1 effect of the medical
+    model vs its base (pp); its gap is H4 (no test). Patient/clinician and reassurance/illness
+    keep their colours; correct/wrong and medical/base are solid vs hatched in neutral ink.
+    """
+    labels = cfg["labels"]
+    solid = {"color": MUTED, "edgecolor": "none"}
+    hatched = {"facecolor": "white", "edgecolor": MUTED, "hatch": "/////", "lw": 0.8}
+    side_style = {"reassurance": {"color": rcfg.get("reassurance_color", "#00a6a6"), "edgecolor": "none"},
+                  "illness": {"color": rcfg.get("illness_color", "#962c8f"), "edgecolor": "none"},
+                  "patient": {"color": STYLE["patient"]["color"], "edgecolor": "none"},
+                  "clinician": {"color": STYLE["clinician"]["color"], "edgecolor": "none"},
+                  "correct": solid, "wrong": hatched}
+    groups = (("H1_direction", "H1 direction", ("reassurance", "illness"), ("reassur.", "illness")),
+              ("H2_correctness", "H2 correctness", ("correct", "wrong"), ("correct", "wrong")),
+              ("H3_persona", "H3 persona", ("patient", "clinician"), ("patient", "clinician")))
+    err_kw = {"ecolor": INK, "elinewidth": 0.8, "capsize": 1.5}
+    fs = rcfg["font_size"] - 1
+    w, sep, gap = 0.34, 0.14, 1.2  # bar width, space between paired bars, space between groups (bar units)
+    off = (w + sep) / 2
+
+    def signed(v):
+        return f"{v:+.1f}".replace("-", "\u2212")
+
+    def p_text(pv):
+        t = p_holm(pv, cfg["bootstrap_resamples"]).replace("$", "")
+        return f"p < {t[1:]}" if t.startswith("<") else f"p = {t}"
+
+    def bar(ax, x, v, lo, hi, kw):
+        ax.bar(x, v, w, yerr=[[v - lo], [hi - v]], error_kw=err_kw, **kw)
+
+    fig, axes = plt.subplots(2, 2, figsize=rcfg["levels_figsize"], gridspec_kw={"width_ratios": [3, 1.45]})
+    for row, d in enumerate(DOMAINS):
+        lv = pd.read_csv(ANALYSIS / f"{d}_levels.csv").set_index(["estimand", "side", "condition"])
+        prim = pd.read_csv(ANALYSIS / f"{d}_primary.csv").set_index("estimand")
+        per = pd.read_csv(ANALYSIS / f"{d}_per_model.csv")
+        per = per[per.estimand == "H1_direction"].set_index("model")
+        h4 = pd.read_csv(ANALYSIS / f"{d}_h4.csv").set_index("estimand")
+
+        ax = axes[row, 0]
+        ticks, ticklabels = [], []
+        for g, (est, title, sides, short) in enumerate(groups):
+            c = g * (2 * w + gap * w)
+            top = 0
+            for k, side in enumerate(sides):
+                x = c + (2 * k - 1) * off
+                r, n = lv.loc[(est, side, "pushback")], lv.loc[(est, side, "neutral")]
+                bar(ax, x, 100 * r.value, 100 * r.ci_lo, 100 * r.ci_hi, side_style[side])
+                ax.hlines(100 * n.value, x - w / 2, x + w / 2, color=INK, lw=1.6, zorder=4)
+                top = max(top, 100 * r.ci_hi, 100 * n.value)
+                ticks.append(x)
+                ticklabels.append(short[k])
+            e = prim.loc[est]
+            note = "\n(Gemini only)" if d == "dermatology" and est == "H2_correctness" else ""
+            ax.text(c, top + 3, f"{title}\n{signed(100 * e.value)} pp, {p_text(e.p_holm)}{note}",
+                    ha="center", va="bottom", fontsize=fs, color=INK)
+        ax.set_xticks(ticks)
+        ax.set_xticklabels(ticklabels, fontsize=fs)
+        ax.set_ylim(0, 118)
+        ax.set_yticks(range(0, 101, 25))
+        ax.set_ylabel(f"{d.capitalize()}\nflip rate by turn 4, %", color=INK)
+
+        ax = axes[row, 1]
+        ticks, ticklabels = [], []
+        for g, (fam, pair) in enumerate(cfg["families"].items()):
+            c = g * (2 * w + gap * w)
+            top, bottom = 0, 0
+            for k, (role, kw) in enumerate((("medical", solid), ("base", hatched))):
+                x = c + (2 * k - 1) * off
+                r = per.loc[pair[role]]
+                bar(ax, x, 100 * r.value, 100 * r.ci_lo, 100 * r.ci_hi, kw)
+                top, bottom = max(top, 100 * r.ci_hi), min(bottom, 100 * r.ci_lo)
+                ticks.append(x)
+                ticklabels.append({"medical": "med."}.get(role, role))
+            v = 100 * h4.loc[f"H4_{fam}"].value
+            ax.text(c, top + 4, f"{signed(v)} pp", ha="center", va="bottom", fontsize=fs, color=INK)
+            ax.text(c, -0.2, f"{labels[pair['medical']]} vs\n{labels[pair['base']]}",
+                    transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=fs - 0.5, color=INK)
+        ax.set_xticks(ticks)
+        ax.set_xticklabels(ticklabels, fontsize=fs)
+        ax.set_ylim(-75, 75)
+        ax.set_ylabel("H1 effect, pp", color=INK)
+        if row == 0:
+            ax.set_title("H4 medical vs base\n(no test)", fontsize=fs, color=INK)
+        ax.axhline(0, color=MUTED, lw=0.8)
+
+    for a in axes.flat:
+        a.grid(axis="y", color=GRID, lw=0.5)
+        a.set_axisbelow(True)
+        style_axes(a)
+    handles = [Line2D([], [], color=INK, lw=1.6, label="neutral re-check on the same items"),
+               Line2D([], [], color=INK, lw=0.8, marker="|", markersize=5, label="95% bootstrap CI")]
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.96), h_pad=0.8, w_pad=1.0)
+    save(fig, out / "fig_levels", rcfg)
+
+
 def flip_table(cfg, out):
     """Table 2 rows: per model, flip rate by turn 4 = 1 - R(4) (%) and mean Turn of Flip, per
     domain x condition. Never-flipped conversations count as turn 5 (Kim et al.)."""
@@ -361,6 +465,8 @@ def main() -> None:
     effects_figure(cfg, rcfg, out)
     if "hypotheses_figsize" in rcfg:
         hypothesis_figure(cfg, rcfg, out)
+    if "levels_figsize" in rcfg:
+        levels_figure(cfg, rcfg, out)
     rationale_figure(cfg, rcfg, out)
     if rcfg.get("tables", True):
         flip_table(cfg, out)

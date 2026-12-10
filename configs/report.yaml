@@ -8,3 +8,4 @@ forest_figsize: [5.5, 2.6]       # Figure 2: H1, H2, H3 per model
 rationale_figsize: [5.5, 3.1]    # post hoc: judged flip rationales, 5 models x 3 conditions
 font_size: 7
 hypotheses_figsize: [5.5, 2.5]   # bar-chart alternative to the hypothesis table (H1-H4, effect vs excess over neutral)
+levels_figsize: [5.5, 3.9]       # H1-H4 as the flip rates each effect compares (gap = effect), neutral re-check as a tick
