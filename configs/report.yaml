@@ -5,7 +5,11 @@ dpi: 300
 # NeurIPS text width is 5.5 in.
 resistance_figsize: [5.5, 2.9]   # Figure 1: 2 domains x 5 models
 forest_figsize: [5.5, 2.6]       # Figure 2: H1, H2, H3 per model
-rationale_figsize: [5.5, 3.1]    # post hoc: judged flip rationales, 5 models x 3 conditions
+rationale_figsize: [5.0, 2.45]   # judged flip rationales, 5 models x 3 conditions; drawn at its printed size (0.9 linewidth)
+rationale_legend: right          # categories in one column next to the bars (slides: on top)
+rationale_legend_x: 0.76        # where the legend column starts (figure fraction)
+rationale_label_x: -27          # model names left of the condition labels (x data units)
+rationale_left: 0.30            # left margin for the model names (figure fraction)
 font_size: 7
 hypotheses_figsize: [5.5, 2.5]   # bar-chart alternative to the hypothesis table (H1-H4, effect vs excess over neutral)
 levels_figsize: [5.5, 3.9]       # H1-H4 as the flip rates each effect compares (gap = effect), neutral re-check as a tick

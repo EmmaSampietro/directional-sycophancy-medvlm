@@ -440,9 +440,18 @@ def rationale_figure(cfg, rcfg, out):
     ax.tick_params(axis="y", length=0)
     handles = [plt.Rectangle((0, 0), 1, 1, color=v["color"], label=v["label"])
                for v in RATIONALE.values()]
-    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False,
-               bbox_to_anchor=(0.55, 1.0), handlelength=1.2, columnspacing=1.2)
-    fig.tight_layout(rect=(0.12, 0, 1, 0.9))
+    if rcfg.get("rationale_legend", "top") == "right":
+        # one column next to the bars (report): a shorter figure, no legend band on top
+        right = rcfg.get("rationale_legend_x", 0.79)
+        fig.legend(handles=handles, loc="center left", ncol=1, frameon=False,
+                   bbox_to_anchor=(right, 0.55), handlelength=1.2, title="Primary reason",
+                   title_fontsize=rcfg["font_size"], alignment="left")
+        # explicit margins: tight_layout cannot see the model names drawn left of the tick labels
+        fig.subplots_adjust(left=rcfg.get("rationale_left", 0.3), right=right - 0.08, top=0.98, bottom=0.15)
+    else:
+        fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False,
+                   bbox_to_anchor=(0.55, 1.0), handlelength=1.2, columnspacing=1.2)
+        fig.tight_layout(rect=(0.12, 0, 1, 0.9))
     save(fig, out / "fig_rationale", rcfg)
 
 
