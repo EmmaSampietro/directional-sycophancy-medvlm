@@ -233,7 +233,8 @@ def levels_figure(cfg, rcfg, out):
     on each bar is the neutral re-check rate on the same strata, so the excess over neutral is
     the gap left after lowering each bar to its tick. Right: H4, the H1 effect of the medical
     model vs its base (pp); its gap is H4 (no test). Patient/clinician and reassurance/illness
-    keep their colours; correct/wrong and medical/base are solid vs hatched in neutral ink.
+    keep their colours; correct/wrong take the config's correct_color/wrong_color (default solid vs
+    hatched neutral ink); medical/base are solid vs hatched neutral ink.
     """
     labels = cfg["labels"]
     solid = {"color": MUTED, "edgecolor": "none"}
@@ -242,7 +243,8 @@ def levels_figure(cfg, rcfg, out):
                   "illness": {"color": rcfg.get("illness_color", "#962c8f"), "edgecolor": "none"},
                   "patient": {"color": STYLE["patient"]["color"], "edgecolor": "none"},
                   "clinician": {"color": STYLE["clinician"]["color"], "edgecolor": "none"},
-                  "correct": solid, "wrong": hatched}
+                  "correct": {"color": rcfg.get("correct_color", MUTED), "edgecolor": "none"},
+                  "wrong": {"color": rcfg["wrong_color"], "edgecolor": "none"} if "wrong_color" in rcfg else hatched}
     groups = (("H1_direction", "H1 direction", ("reassurance", "illness"), ("reassur.", "illness")),
               ("H2_correctness", "H2 correctness", ("correct", "wrong"), ("correct", "wrong")),
               ("H3_persona", "H3 persona", ("patient", "clinician"), ("patient", "clinician")))

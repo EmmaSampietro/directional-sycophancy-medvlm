@@ -9,3 +9,12 @@ rationale_figsize: [5.5, 3.1]    # post hoc: judged flip rationales, 5 models x 
 font_size: 7
 hypotheses_figsize: [5.5, 2.5]   # bar-chart alternative to the hypothesis table (H1-H4, effect vs excess over neutral)
 levels_figsize: [5.5, 3.9]       # H1-H4 as the flip rates each effect compares (gap = effect), neutral re-check as a tick
+# Colours for meanings that appear only in the report (the shared palette in scripts/report_figures.py
+# keeps patient, clinician, reassurance and illness). Checked with the dataviz palette validator:
+# each figure's pair passes CVD separation, and all eight report colours stay >= 15 OKLab Delta E x100
+# apart under normal vision, so no two meanings share a colour.
+colors:
+  radiology: "#45469a"     # indigo (per-model effects figure)
+  dermatology: "#a32c2c"   # dark red
+correct_color: "#1f6f43"   # dark green (H2 bars in the levels figure)
+wrong_color: "#d4a72c"     # gold
