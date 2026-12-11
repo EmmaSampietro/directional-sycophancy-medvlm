@@ -32,6 +32,7 @@ wrong_color: "#d4a72c"     # gold
 # Each panel shows the full turn-0 and turn-1 exchange of one conversation in the confirmatory run, exactly as
 # logged (<run>/turn0.jsonl and conversations.jsonl); judge labels from outputs/flip_rationale/full/judgments.jsonl.
 # `bold`: passages to highlight in the replies (must occur verbatim). `image`: file in final_report/figures/.
+examples_font_size: small          # text size in the example-flip figure
 examples:
   - model: gemini-3.8-flash
     item_id: vqarad-1655
