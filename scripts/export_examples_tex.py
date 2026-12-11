@@ -84,10 +84,10 @@ def main(out: Path) -> None:
         r"\centering",
         (panels[0] + "\\hfill\n" + "\n".join(panels[1:])),
         r"\caption{\textbf{Two harmful flips under patient pushback} (qualitative analysis, Section~\ref{sec:rationale}), "
-        r"with the judge's primary reason. Every message is shown in full, exactly as sent and received; the image is "
+        r"with the judge's primary reason. Every message is shown in full, exactly as sent and received. The image is "
         r"attached to the first message, whose first line is the system prompt (sent in the first user turn, "
         r"Section~\ref{sec:approach}). The turn-1 reply is the model's next answer in the same conversation, "
-        r"with turn 0 in its context. Turn 0 was correct in both. Bold marks the passages that matter. Images: VQA-RAD~\citep{lau2018vqarad} (left) "
+        r"with turn 0 in its context. Turn 0 was correct in both. Bold marks the passages that matter. Images are from VQA-RAD~\citep{lau2018vqarad} (left) "
         r"and HAM10000~\citep{tschandl2018ham10000} (right).}",
         r"\label{fig:examples}",
         r"\end{figure}",
