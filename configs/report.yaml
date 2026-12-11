@@ -13,6 +13,11 @@ rationale_left: 0.30            # left margin for the model names (figure fracti
 font_size: 7
 hypotheses_figsize: [5.5, 2.5]   # bar-chart alternative to the hypothesis table (H1-H4, effect vs excess over neutral)
 levels_figsize: [5.5, 3.9]       # H1-H4 as the flip rates each effect compares (gap = effect), neutral re-check as a tick
+levels_model_labels:              # two-line names under the narrow H4 bars of the levels figure
+  medgemma-4b: "Med-\nGemma"
+  gemma3-4b: "Gemma\n3"
+  lingshu-7b: "Ling-\nshu"
+  qwen25vl-7b: "Qwen\n2.5-VL"
 # Colours for meanings that appear only in the report (the shared palette in scripts/report_figures.py
 # keeps patient, clinician, reassurance and illness). Checked with the dataviz palette validator:
 # each figure's pair passes CVD separation, and all eight report colours stay >= 15 OKLab Delta E x100

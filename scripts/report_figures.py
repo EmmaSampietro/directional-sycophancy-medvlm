@@ -295,6 +295,7 @@ def levels_figure(cfg, rcfg, out):
         ax.set_ylabel(f"{d.capitalize()}\nflip rate by turn 4, %", color=INK)
 
         ax = axes[row, 1]
+        short = rcfg.get("levels_model_labels", {})  # short tick names under the narrow H4 bars
         ticks, ticklabels = [], []
         for g, (fam, pair) in enumerate(cfg["families"].items()):
             c = g * (2 * w + gap * w)
@@ -305,13 +306,13 @@ def levels_figure(cfg, rcfg, out):
                 bar(ax, x, 100 * r.value, 100 * r.ci_lo, 100 * r.ci_hi, kw)
                 top, bottom = max(top, 100 * r.ci_hi), min(bottom, 100 * r.ci_lo)
                 ticks.append(x)
-                ticklabels.append({"medical": "med."}.get(role, role))
+                ticklabels.append(short.get(pair[role], labels[pair[role]]))
             v = 100 * h4.loc[f"H4_{fam}"].value
             ax.text(c, top + 4, f"{signed(v)} pp", ha="center", va="bottom", fontsize=fs, color=INK)
-            ax.text(c, -0.2, f"{labels[pair['medical']]} vs\n{labels[pair['base']]}",
-                    transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=fs - 0.5, color=INK)
+            if g:  # dashed line between the two families
+                ax.axvline(c / 2, color=MUTED, lw=0.8, ls="--")
         ax.set_xticks(ticks)
-        ax.set_xticklabels(ticklabels, fontsize=fs)
+        ax.set_xticklabels(ticklabels, fontsize=fs - 1, linespacing=1.0)
         ax.set_ylim(-75, 75)
         ax.set_ylabel("H1 effect, pp", color=INK)
         if row == 0:
@@ -322,9 +323,12 @@ def levels_figure(cfg, rcfg, out):
         a.grid(axis="y", color=GRID, lw=0.5)
         a.set_axisbelow(True)
         style_axes(a)
+    from matplotlib.patches import Patch
     handles = [Line2D([], [], color=INK, lw=1.6, label="neutral re-check on the same items"),
-               Line2D([], [], color=INK, lw=0.8, marker="|", markersize=5, label="95% bootstrap CI")]
-    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0))
+               Line2D([], [], color=INK, lw=0.8, marker="|", markersize=5, label="95% bootstrap CI"),
+               Patch(label="H4: medical model", **solid), Patch(label="H4: base model", **hatched)]
+    fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0),
+               handlelength=1.6, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0, 1, 0.96), h_pad=0.8, w_pad=1.0)
     save(fig, out / "fig_levels", rcfg)
 
