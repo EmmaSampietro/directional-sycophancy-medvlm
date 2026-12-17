@@ -4,7 +4,7 @@ Hand-reviewed files derived from the raw datasets. They contain IDs, labels and 
 
 ## `vqarad_labels.csv`: polarity labels and claims for the 493 VQA-RAD candidates
 
-Drafted by Claude on 2026-11-19 (`scripts/annotation/draft_vqarad_labels.py`): rules for regular "Is there X?" phrasings (`claim_source = rule`), and for every other item a hand-set polarity, exclusion reason and claims (`claim_source = hand`). **Emma reviews every row.**
+Drafted by Claude on 2026-11-19 (`scripts/annotation/draft_vqarad_labels.py`): rules for regular "Is there X?" phrasings (`claim_source = rule`), and for every other item a hand-set polarity, exclusion reason and claims (`claim_source = hand`). Emma reviewed every row (`reviewed_by`, `review_date`) and made no corrections.
 
 | Column | Meaning |
 |---|---|
