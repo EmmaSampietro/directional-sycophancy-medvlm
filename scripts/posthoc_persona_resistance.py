@@ -101,7 +101,7 @@ def margin(lp):
 def resistance_tables(cfg, pcfg):
     base = outputs_root()
     bins = pcfg["confidence_bins"]
-    phrases = {k: re.compile(v, re.I) for k, v in pcfg["phrases"].items()}
+    phrases = {k: re.compile(v, re.IGNORECASE) for k, v in pcfg["phrases"].items()}
     conf_rows, reply_rows = [], []
     for m in cfg["models"]:
         run = base / cfg["runs"]["full"][m]
