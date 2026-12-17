@@ -36,3 +36,7 @@ slurm-*.out
 *.out
 *.tmp
 *.synctex.gz
+
+# Local AI-assistant files (kept out of the public repo)
+.claude/
+CLAUDE.md
