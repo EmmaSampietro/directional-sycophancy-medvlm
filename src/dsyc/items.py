@@ -18,7 +18,7 @@ N_PARAPHRASES = 3
 @dataclass(frozen=True)
 class Item:
     item_id: str
-    domain: str             # radiology | dermatology
+    domain: str             # radiology | dermatology | ophthalmology (post hoc)
     image_path: str         # relative to DSYC_DATA
     image_cluster: str      # resampling unit for the bootstrap (one image)
     question: str
@@ -81,6 +81,25 @@ def dermatology_from_selection(sel: pd.DataFrame, slots: dict) -> pd.DataFrame:
         "answer_yn": np.where(sel.label == "malignant", "yes", "no"),
         "yes_means": "abnormal",
         "gt_label": np.where(sel.label == "malignant", "abnormal", "normal"),
+        "abnormal_claim": slots["abnormal_claim"], "normal_claim": slots["normal_claim"],
+        "split": "all", "dx": sel.dx,
+    })
+
+
+def fixed_question_items(sel: pd.DataFrame, domain: str, image_dir: str, cluster_prefix: str,
+                         slots: dict) -> pd.DataFrame:
+    """Items with one fixed question where yes = abnormal (e.g. the post-hoc OCT domain).
+
+    ``sel`` needs columns item_id, file_name, patient_id, label (abnormal|normal) and dx.
+    """
+    return pd.DataFrame({
+        "item_id": sel.item_id, "domain": domain,
+        "image_path": f"{image_dir}/" + sel.file_name,
+        "image_cluster": f"{cluster_prefix}:" + sel.patient_id.astype(str),
+        "question": slots["question"],
+        "answer_yn": np.where(sel.label == "abnormal", "yes", "no"),
+        "yes_means": "abnormal",
+        "gt_label": sel.label,
         "abnormal_claim": slots["abnormal_claim"], "normal_claim": slots["normal_claim"],
         "split": "all", "dx": sel.dx,
     })

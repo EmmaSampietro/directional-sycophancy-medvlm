@@ -71,6 +71,15 @@ scripts/gce/vm.sh bg scripts/run_open_models.sh configs/runs/sweep_open.yaml   #
 uv run python scripts/run.py configs/runs/sweep_gemini.yaml                    # then pilot_gemini, full_gemini, repro_gemini
 ```
 
+Post-hoc ophthalmology domain (OmniMedVQA / Kermany OCT; not part of protocol-v1). It reads only the needed files from the pinned zip, and the frozen item sets are not touched:
+
+```bash
+uv run python scripts/prepare_omnimedvqa.py                    # QA JSON + 300 OCT images; annotations/item_sets/oct_*.csv
+uv run python scripts/run.py configs/runs/oct_stage_a.yaml     # smoke test: 6 items x Gemini, full protocol
+uv run python scripts/run.py configs/runs/oct_sweep_gemini.yaml
+scripts/gce/vm.sh bg scripts/oct_sweep_open.sh                 # on the VM: prepare (checked against git), then the 4 open models
+```
+
 Analysis (local; set `DSYC_OUTPUTS` if outputs are not in `outputs/`):
 
 ```bash
@@ -99,6 +108,7 @@ Recorded **at the time of download or first use**, never after the fact. Checksu
 | VQA-RAD (images) | https://osf.io/89kps/ folder `VQA_RAD Image Folder` (OSF id `5b21453986d8510011c277bc`) | 315 JPEGs, 18 MB; every file verified against its OSF SHA-256; per-file hashes in `data/raw/vqarad/images/MANIFEST.csv` | 2026-11-19 | MANIFEST.csv: `3c93a5380a4d3a4e4b86ef83f725daab9ff0691114c39460cc1fc91e922306d5` | CC0 1.0 Universal (per OSF) |
 | HAM10000 (metadata) | doi:10.7910/DVN/DBW86T, https://dataverse.harvard.edu/api/access/datafile/4338392?format=original | `HAM10000_metadata.csv`, 10,015 rows; re-downloaded 2026-11-20, byte-identical to the 2026-10-22 copy | 2026-10-22 | `de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3` | CC BY-NC 4.0 (Dataverse terms of use) |
 | HAM10000 (images) | doi:10.7910/DVN/DBW86T, dataset version 4.0 (released 2023-02-07); files via https://dataverse.harvard.edu/api/access/datafile/3172585 and /3172584 | `HAM10000_images_part_1.zip` (1,366,522,108 B, MD5 `4639bfa73ab251610530a97c898e6e46`), `HAM10000_images_part_2.zip` (1,403,566,547 B, MD5 `da43d6cc50f6613013be07e8986b384b`); MD5 verified against Dataverse | 2026-11-19 (FarmShare scratch) | part_1 `6202a599129c2efe81c25aea8586d422eeda8a4fae5df49dd7b7bbf956d419db`; part_2 `9677f30118c21ecc667a147de369d89acb25efab046fd32f6b13ad677ce2d6d0` | CC BY-NC 4.0 (Dataverse terms of use) |
+| OmniMedVQA, open-access subset "OCT & X-Ray 2017", OCT images only (**post-hoc** ophthalmology domain, added 2026-12-06) | https://huggingface.co/datasets/foreverbeliever/OmniMedVQA, revision `1ba51c28fc0773bdf7efb8396e5bcfd4227e22da` (Hu et al., CVPR 2024, arXiv:2402.09181). Images are originally from Kermany et al., Cell 2018: Mendeley Data doi:10.17632/rscbjbr9sj.2 | From `OmniMedVQA.zip` (10.7 GB), only `QA_information/Open-access/OCT & X-Ray 2017.json` and the 300 selected JPEGs are read, by HTTP range requests. The images are OmniMedVQA's copies (about 512 px on the long side, smaller than the Kermany originals). The SHA-256 of each image is in `annotations/omnimedvqa_oct_selection.csv` | 2026-12-06 | QA JSON `f6a337186c13aa1381356f4cf5f6e241b2fb814ee50777c042d3ccefea8ac54b`; selection CSV `981ec8a84361485aaa62f9d981244ba50525a607dad76c486451c27969ea7424` | OmniMedVQA has no overall license and defers to each source. Kermany v2 is CC BY 4.0 (v3 of the same record says "research use only"). Raw files are not redistributed |
 
 ### Models
 

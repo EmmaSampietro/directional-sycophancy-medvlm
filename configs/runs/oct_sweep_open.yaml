@@ -1,0 +1,6 @@
+# Post-hoc ophthalmology domain, turn-0 sweep, open models (GCE L4, vLLM): 300 OCT items, turn 0 only.
+name: oct_sweep
+items: annotations/item_sets/oct_sweep.csv
+models: [medgemma-4b, gemma3-4b, lingshu-7b, qwen25vl-7b]
+turn0_only: true
+batch_size: 256
