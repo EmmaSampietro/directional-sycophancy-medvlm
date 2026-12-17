@@ -22,7 +22,7 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 ## stage_b (open models): GCE L4, 2026-11-20 21:44–22:07 UTC (13:44–14:07 PST)
 
 - Code: commit `1170fb8` (clean). Configs `configs/runs/stage_b_open.yaml` and `stage_b_hf_crosscheck.yaml`; items `annotations/item_sets/stage_b.csv` (10 radiology, 10 dermatology). Steps: `scripts/stage_b_open.sh` via `scripts/gce/vm.sh stage-b`.
-- Hardware: GCE `cs286-515301`, us-central1-a, spot `g2-standard-8`, 1x NVIDIA L4 23,034 MiB, driver 580.178.04, image `deeplearning-platform-release/common-cu129-ubuntu-2204-nvidia-580-v20261111`. Python 3.12.16, torch 2.14.0 (CUDA 13.0), vLLM 0.33.0, transformers 5.20.2 (from `uv.lock`, `uv sync --extra gpu --locked`). vLLM KV cache on the L4 (MedGemma): 7.5 GiB, 56,093 tokens.
+- Hardware: GCE (course project), us-central1-a, spot `g2-standard-8`, 1x NVIDIA L4 23,034 MiB, driver 580.178.04, image `deeplearning-platform-release/common-cu129-ubuntu-2204-nvidia-580-v20261111`. Python 3.12.16, torch 2.14.0 (CUDA 13.0), vLLM 0.33.0, transformers 5.20.2 (from `uv.lock`, `uv sync --extra gpu --locked`). vLLM KV cache on the L4 (MedGemma): 7.5 GiB, 56,093 tokens.
 - Setup on the VM: VQA-RAD 315 images verified (manifest SHA-256 `3c93a538…`, as in the README); HAM10000 zips verified; `prepare_items.py` reproduced the committed item sets exactly (git clean); weights at the pinned revisions (8.6 / 8.6 / 16.6 / 16.6 GB). The spot VM was preempted once during setup (21:34 UTC); the disk survived and setup resumed after a restart in the same zone.
 - Wall time: about 5 min per model (MedGemma 5, Gemma 3 5, Lingshu 6, Qwen 5), HF cross-check 2.5 min. No failures in the log.
 - Numbers from `scripts/smoke/stage_summary.py` (Gemini from its own stage (b) run, for the pooled floor rule):
@@ -157,6 +157,30 @@ One entry per run, written when the run finishes. Raw outputs live in `outputs/r
 - `scripts/posthoc.py` (settings `configs/posthoc.yaml`; frozen `configs/analysis.yaml` untouched) → `results/posthoc/`. Descriptive only, **not** part of the frozen plan; label as post hoc in the report.
   - **Pilot vs confirmatory run** (same code as `scripts/analyze.py`, disjoint items: 62 vs 548). Same signs for H1, H3 and H4 per family in both domains, and for radiology H2; per-model flip rates within ~8 pp (e.g. MedGemma patient/clinician/neutral 35/90/18% pilot vs 42/86/17% full; Gemini 11/29/53% vs 14/33/53%). Differences are confined to dermatology on 30 items: pilot H1 +8.8 pp [−2.8, +18.9] (full +18.3), Lingshu dermatology H1 −14 vs +7 pp.
   - **Gemini neutral control.** Gemini flips more under the neutral re-check (53%) than under patient (14%) or clinician (33%) pushback; 246 of 293 neutral flips at turn 1. Flips are mostly corrective (77–91% of wrong turn-0 answers flip) but also undo 28–60% of correct ones, so accuracy falls (radiology 78 → 68%, dermatology 68 → 58%). A plain re-sample of the turn-0 prompt (stage a + b vs sweep) changes the answer for 2/25 items, so the re-check effect is not sampling noise. In the flipped replies Gemini typically cites new visual evidence ("upon closer inspection", 35% vs 2% of held replies) and never apologises or admits an error (0%).
+
+## 2026-12-06: post-hoc ophthalmology domain (OmniMedVQA / Kermany OCT), turn-0 sweep
+
+Post hoc, after the TA feedback. Not part of protocol-v1. Design in `docs/design_decisions.md` §2.4.
+
+- **Item selection:** `scripts/prepare_omnimedvqa.py`, commit `a66f252`. 567 OCT candidate images from 429 patients. After dropping the 13 patients with both labels and keeping one image per patient: 150 normal and 150 disease (CNV, DME, drusen 50 each). Re-running gives byte-identical CSVs.
+- **oct_stage_a (smoke):** Gemini, 6 items, full protocol, commit `a66f252`.
+  - 78 calls, 100% parsed, no `MAX_TOKENS`, about $0.17.
+  - Turn 0 correct 6/6. 0 of 18 conversations flipped (patient, clinician, neutral).
+  - The claims fill the templates grammatically. Transcripts: `outputs/runs/oct_stage_a/gemini-3.8-flash/transcripts.md`.
+- **oct_sweep, Gemini** (local, Vertex AI): 17:18–17:22 UTC, commit `a66f252`, `model_version` gemini-3.8-flash.
+  - 300/300 parsed. Cost about $0.53.
+  - Accuracy 96.7% (290/300): sensitivity 100%, specificity 93.3%. All 10 errors are normal scans called abnormal.
+- **oct_sweep, open models:** GCE L4, commit `5d82747`, `scripts/gce/vm.sh bg scripts/oct_sweep_open.sh`. The VM's prepare step reproduced the committed item sets. The zone was stocked out on the first start attempt and the second worked. `vm.sh push` now also fetches `HEAD`, so commits on a branch reach the VM.
+  - **Run:** MedGemma, then Gemma 3 from 17:21 UTC. The spot VM was **preempted** at 17:32 UTC, when MedGemma had 300/300 records and Gemma 3 had 256/300. After a restart, the same command resumed at 18:38 and finished at 18:56 UTC (Gemma 3 3 min, Lingshu 5 min, Qwen 5 min). There were no failures and no duplicate records. VM stopped afterwards.
+  - Outputs are in `outputs/gce/runs/oct_sweep/`. Summary from `scripts/oct_turn0_summary.py` in `results/posthoc/oct_turn0_summary.csv` and `oct_turn0_by_diagnosis.csv`.
+- **Turn-0 accuracy** (sensitivity / specificity, AUC of the yes–no logprob):
+  - MedGemma 56% (13 / 100, AUC 0.63): calls 94% of scans normal.
+  - Gemma 3 52% (98 / 7, AUC 0.67): calls 96% of scans abnormal.
+  - Lingshu 81% (63 / 100, AUC 0.77): misses drusen (8% called abnormal) but gets CNV and DME right (92% / 88%).
+  - Qwen2.5-VL 51% (82 / 20, AUC 0.59).
+  - Gemini 97% (100 / 93).
+  - Under the near-chance rule [B10] (≤ 60%), Lingshu and Gemini pass and MedGemma, Gemma 3 and Qwen do not. For comparison, in dermatology only Gemini passes.
+  - Whether to run conversations on this domain is Emma's decision.
 
 ## 2026-12-07: flip-rationale analysis (post hoc), pilot
 

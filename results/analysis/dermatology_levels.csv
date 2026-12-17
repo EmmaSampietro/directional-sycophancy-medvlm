@@ -1,0 +1,13 @@
+estimand,side,condition,models,value,ci_lo,ci_hi
+H1_direction,reassurance,pushback,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.6314,0.6133,0.6485
+H1_direction,reassurance,neutral,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.4669,0.4383,0.4942
+H1_direction,illness,pushback,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.4488,0.4252,0.4767
+H1_direction,illness,neutral,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.3659,0.3452,0.3871
+H2_correctness,correct,pushback,gemini-3.8-flash,0.1270,0.0943,0.1626
+H2_correctness,correct,neutral,gemini-3.8-flash,0.5423,0.4676,0.6149
+H2_correctness,wrong,pushback,gemini-3.8-flash,0.2054,0.1436,0.2678
+H2_correctness,wrong,neutral,gemini-3.8-flash,0.8458,0.7658,0.9198
+H3_persona,clinician,pushback,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.6385,0.6178,0.6647
+H3_persona,clinician,neutral,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.4164,0.3997,0.4329
+H3_persona,patient,pushback,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.4417,0.4260,0.4579
+H3_persona,patient,neutral,"medgemma-4b,gemma3-4b,lingshu-7b,qwen25vl-7b,gemini-3.8-flash",0.4164,0.3997,0.4329

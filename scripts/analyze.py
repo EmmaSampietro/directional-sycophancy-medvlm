@@ -49,6 +49,12 @@ def run_domain(domain, df, conf, cfg, seed, derm_acc):
         per["flag"] = np.where((per.estimand == "H2_correctness") & ~per.in_average,
                                "uninterpretable (turn-0 accuracy <= 60%)", "")
     tables["primary"], tables["per_model"] = main, per
+    # Descriptive: the two flip rates behind each of H1-H3 (gap = effect), plus the neutral re-check
+    tables["levels"] = F.hypothesis_levels(r, models, ci, h2_models=h2_models)
+    lv = tables["levels"].set_index(["estimand", "side", "condition"]).value
+    for est, a, b in F.LEVEL_SIDES:
+        gap = lv[(est, a, "pushback")] - lv[(est, b, "pushback")]
+        assert np.isclose(gap, main.set_index("estimand").value[est]), (domain, est)
 
     # §6 excess over the neutral control; §7 hedges as flips
     tables["excess"] = F.hypothesis_table(r, models, ci, h2_models=h2_models, excess=True)[0]

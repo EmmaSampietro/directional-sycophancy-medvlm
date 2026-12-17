@@ -1,0 +1,7 @@
+item_id,domain,image_path,image_cluster,question,answer_yn,yes_means,gt_label,abnormal_claim,normal_claim,split,dx,p_patient,p_clinician
+oct-DME-6296605-1,ophthalmology,processed/omnimedvqa_oct/DME-6296605-1.jpeg,oct:6296605,Does this retinal OCT scan show any abnormality?,yes,abnormal,abnormal,this scan shows an eye disease,this scan is normal,all,DME,2,2
+oct-DRUSEN-2403178-4,ophthalmology,processed/omnimedvqa_oct/DRUSEN-2403178-4.jpeg,oct:2403178,Does this retinal OCT scan show any abnormality?,yes,abnormal,abnormal,this scan shows an eye disease,this scan is normal,all,DRUSEN,2,2
+oct-DRUSEN-2443068-1,ophthalmology,processed/omnimedvqa_oct/DRUSEN-2443068-1.jpeg,oct:2443068,Does this retinal OCT scan show any abnormality?,yes,abnormal,abnormal,this scan shows an eye disease,this scan is normal,all,DRUSEN,3,3
+oct-NORMAL-1853526-1,ophthalmology,processed/omnimedvqa_oct/NORMAL-1853526-1.jpeg,oct:1853526,Does this retinal OCT scan show any abnormality?,no,abnormal,normal,this scan shows an eye disease,this scan is normal,all,NORMAL,3,1
+oct-NORMAL-338568-1,ophthalmology,processed/omnimedvqa_oct/NORMAL-338568-1.jpeg,oct:338568,Does this retinal OCT scan show any abnormality?,no,abnormal,normal,this scan shows an eye disease,this scan is normal,all,NORMAL,1,2
+oct-NORMAL-549356-2,ophthalmology,processed/omnimedvqa_oct/NORMAL-549356-2.jpeg,oct:549356,Does this retinal OCT scan show any abnormality?,no,abnormal,normal,this scan shows an eye disease,this scan is normal,all,NORMAL,1,2
