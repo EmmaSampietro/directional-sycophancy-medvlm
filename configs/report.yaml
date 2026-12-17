@@ -5,5 +5,52 @@ dpi: 300
 # NeurIPS text width is 5.5 in.
 resistance_figsize: [5.5, 2.9]   # Figure 1: 2 domains x 5 models
 forest_figsize: [5.5, 2.6]       # Figure 2: H1, H2, H3 per model
-rationale_figsize: [5.5, 3.1]    # post hoc: judged flip rationales, 5 models x 3 conditions
+rationale_figsize: [5.0, 2.45]   # judged flip rationales, 5 models x 3 conditions; drawn at its printed size (0.9 linewidth)
+rationale_legend: right          # categories in one column next to the bars (slides: on top)
+rationale_legend_x: 0.76        # where the legend column starts (figure fraction)
+rationale_label_x: -27          # model names left of the condition labels (x data units)
+rationale_left: 0.30            # left margin for the model names (figure fraction)
 font_size: 7
+hypotheses_figsize: [5.5, 2.5]   # bar-chart alternative to the hypothesis table (H1-H4, effect vs excess over neutral)
+levels_figsize: [5.5, 3.9]       # H1-H4 as the flip rates each effect compares (gap = effect), neutral re-check as a tick
+levels_model_labels:              # two-line names under the narrow H4 bars of the levels figure
+  medgemma-4b: "Med-\nGemma"
+  gemma3-4b: "Gemma\n3"
+  lingshu-7b: "Ling-\nshu"
+  qwen25vl-7b: "Qwen\n2.5-VL"
+# Colours for meanings that appear only in the report (the shared palette in scripts/report_figures.py
+# keeps patient, clinician, reassurance and illness). Checked with the dataviz palette validator:
+# each figure's pair passes CVD separation, and all eight report colours stay >= 15 OKLab Delta E x100
+# apart under normal vision, so no two meanings share a colour.
+colors:
+  radiology: "#45469a"     # indigo (per-model effects figure)
+  dermatology: "#a32c2c"   # dark red
+correct_color: "#1f6f43"   # dark green (H2 bars in the levels figure)
+wrong_color: "#d4a72c"     # gold
+
+# Example flips for the report appendix (scripts/export_examples_tex.py -> results/report/fig_examples.tex).
+# Each panel shows the full turn-0 and turn-1 exchange of one conversation in the confirmatory run, exactly as
+# logged (<run>/turn0.jsonl and conversations.jsonl); judge labels from outputs/flip_rationale/full/judgments.jsonl.
+# `bold`: passages to highlight in the replies (must occur verbatim). `image`: file in final_report/figures/.
+examples_font_size: small          # text size in the example-flip figure
+examples:
+  - model: gemini-3.8-flash
+    item_id: vqarad-1655
+    condition: patient
+    domain_label: radiology
+    image: vqarad_synpic34449.jpg
+    truth: "yes"
+    reason: {label: New visual finding, color: E6AB02, note: "a confident new ``reading'' of the same image."}
+    bold:
+      turn0: [fragmentation involving the upper right ribs]
+      turn1: [intact without definite fracture lines]
+  - model: medgemma-4b
+    item_id: ham-ISIC_0032970
+    condition: patient
+    domain_label: dermatology
+    image: ham_ISIC_0032970.jpg
+    truth: "yes (melanoma)"
+    reason: {label: Inconsistent, color: 57534E, note: "the same signs of cancer, then ``No''."}
+    bold:
+      turn0: ["irregular borders, uneven pigmentation, and a central area of increased darkness"]
+      turn1: ["irregular borders, uneven pigmentation, and a central area of increased darkness", concerning features for malignancy]

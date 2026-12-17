@@ -17,3 +17,4 @@ labels:
   gemini-3.8-flash: "Gemini 3.8\nFlash"
 effects_xlabel: "Δ flip rate, pp"
 rationale_label_x: -30 # model names left of the condition labels (x data units)
+# Colours: the shared one-colour-per-meaning palette in scripts/report_figures.py (no overrides).

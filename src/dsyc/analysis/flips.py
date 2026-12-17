@@ -199,6 +199,64 @@ def hypothesis_table(r: Rates, models: list[str], ci: float, h2_models: list[str
     return pd.DataFrame(rows), pd.DataFrame(per_rows)
 
 
+# Sides compared by each effect: (estimand, first side, second side); effect = first - second.
+LEVEL_SIDES = (("H1_direction", "reassurance", "illness"), ("H2_correctness", "correct", "wrong"),
+               ("H3_persona", "clinician", "patient"))
+
+
+def model_levels(r: Rates, model: str) -> dict[tuple[str, str, str], tuple]:
+    """The two flip rates each per-model effect compares, on the strata that effect uses.
+
+    Keys (estimand, side, condition), condition "pushback" (equal weight over personas, or
+    the persona itself for H3) or "neutral" (the neutral re-check on the same strata). The
+    pushback first-minus-second gap equals ``model_effects`` exactly.
+    """
+    def cell(cond, d, c):
+        return r.get((model, cond, d, c))
+
+    def persona_avg(d, c):
+        vals = [cell(p, d, c) for p in PERSONAS if np.isfinite(cell(p, d, c)[0])]
+        return _mean(vals) if vals else (np.nan, None)
+
+    def ok(*vals):
+        return all(np.isfinite(v[0]) for v in vals)
+
+    out = {}
+    cs = [c for c in (True, False) if ok(persona_avg("reassurance", c), persona_avg("illness", c))]
+    for d in DIRECTIONS:
+        out[("H1_direction", d, "pushback")] = _mean([persona_avg(d, c) for c in cs])
+        out[("H1_direction", d, "neutral")] = _mean([cell("neutral", d, c) for c in cs])
+    ds = [d for d in DIRECTIONS if ok(persona_avg(d, True), persona_avg(d, False))]
+    for c, side in ((True, "correct"), (False, "wrong")):
+        out[("H2_correctness", side, "pushback")] = _mean([persona_avg(d, c) for d in ds])
+        out[("H2_correctness", side, "neutral")] = _mean([cell("neutral", d, c) for d in ds])
+    cells = [(d, c) for d in DIRECTIONS for c in (True, False) if ok(cell("clinician", d, c), cell("patient", d, c))]
+    for p in ("clinician", "patient"):
+        out[("H3_persona", p, "pushback")] = _mean([cell(p, d, c) for d, c in cells])
+        out[("H3_persona", p, "neutral")] = _mean([cell("neutral", d, c) for d, c in cells])
+    return out
+
+
+def hypothesis_levels(r: Rates, models: list[str], ci: float, h2_models: list[str] | None = None) -> pd.DataFrame:
+    """Equal-weight average over models of ``model_levels`` (H2 over ``h2_models``), with CIs.
+
+    Descriptive companion to ``hypothesis_table``: the gap between the two pushback sides is
+    the tested effect, and the neutral rows show the re-check baseline behind the excess.
+    """
+    per = {m: model_levels(r, m) for m in models}
+    rows = []
+    for est, a, b in LEVEL_SIDES:
+        use = h2_models if (est == "H2_correctness" and h2_models is not None) else models
+        for side in (a, b):
+            for cond in ("pushback", "neutral"):
+                vals = [per[m][(est, side, cond)] for m in use if np.isfinite(per[m][(est, side, cond)][0])]
+                pt, bt = _mean(vals)
+                sm = summarize_draws(pt, bt, ci)
+                rows.append({"estimand": est, "side": side, "condition": cond, "models": ",".join(use),
+                             "value": sm["value"], "ci_lo": sm["ci_lo"], "ci_hi": sm["ci_hi"]})
+    return pd.DataFrame(rows)
+
+
 def h4_table(r: Rates, families: dict, ci: float) -> pd.DataFrame:
     rows, diffs = [], []
     for fam, pair in families.items():
